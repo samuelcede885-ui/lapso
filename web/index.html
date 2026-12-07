@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lapso · Tu semana de estudio, en orden</title>
+<meta name="description" content="Lapso reúne tus evaluaciones, guías y pendientes en un solo lugar y los convierte en un plan de estudio.">
+<meta name="theme-color" content="#002EC9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Crect width='1254' height='1254' rx='280' fill='%230050F2'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='115' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M303 378A394 394 0 0 1 924 866'/%3E%3Cpath d='M415 510V905H735'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 1254 1254"><g fill="none" stroke="currentColor" stroke-width="115" stroke-linecap="round" stroke-linejoin="round"><path d="M303 378A394 394 0 0 1 924 866"/><path d="M415 510V905H735"/></g></symbol>
+    <symbol id="i-atomo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 8h7M8.5 11.5h5"/></g></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></g></symbol>
+    <symbol id="i-anillo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" opacity=".35"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></g></symbol>
+    <symbol id="i-barras" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h16M4 18h9"/></g></symbol>
+    <symbol id="i-chispa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.5 4.6 2.4 7 7.5 7.5-5.1.5-7 2.9-7.5 7.5-.5-4.6-2.4-7-7.5-7.5 5.1-.5 7-2.9 7.5-7.5zM19 15.5c.2 1.8 1 2.7 2.8 2.9-1.8.2-2.6 1.1-2.8 2.9-.2-1.8-1-2.7-2.8-2.9 1.8-.2 2.6-1.1 2.8-2.9z"/></symbol>
+    <symbol id="i-flecha-i" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-flecha-d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-sube" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 14.5 12 8.5l6 6"/></symbol>
+    <symbol id="i-baja" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5.5 12.5 4 4 9-9"/></symbol>
+    <symbol id="i-agarre" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16.5 7.5M9.5 7.5h7v7"/></symbol>
+    <symbol id="i-reiniciar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4v4.5H9"/></g></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6z"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="saltar" href="#historia">Saltar a la demostración</a>
+
+<header class="cabecera" id="cabecera">
+  <a class="marca" href="#inicio" aria-label="Lapso, inicio">
+    <span class="marca-simbolo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+    <span class="marca-nombre">Lapso</span>
+  </a>
+  <nav class="cabecera-nav" aria-label="Secciones">
+    <a href="#historia" data-ir="1">Cómo funciona</a>
+    <a href="#historia" data-ir="2">Demo</a>
+  </nav>
+  <button class="btn btn-claro btn-chico" type="button" id="btnPresentar">Ver presentación <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></button>
+</header>
+
+<main>
+  <!-- ============ PORTADA ============ -->
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <div class="cielo" aria-hidden="true">
+      <div class="nubes nubes-fondo"></div>
+      <div class="nubes nubes-frente"></div>
+      <div class="cielo-blanco"></div>
+    </div>
+
+    <div class="portada-texto">
+      <h1 id="titulo" class="entra entra-1">Tu semana de estudio,<br> en orden.</h1>
+      <p class="entra entra-2">Tus evaluaciones, guías y pendientes en un solo lugar.</p>
+      <div class="portada-acciones entra entra-3">
+        <a class="btn btn-claro" href="#historia" data-ir="1">Descubrir Lapso</a>
+        <a class="btn btn-vidrio" href="#historia" data-ir="2" data-enfocar="bloques">Probar la demo</a>
+      </div>
+    </div>
+
+    <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Funciones de Lapso">
+      <div class="pista" id="pista">
+        <!-- 0 · Biblioteca -->
+        <button class="tarjeta t-blanca" type="button" data-i="0" data-vista="biblioteca" aria-label="Biblioteca: Guía de movimiento">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Biblioteca</span>
+          <span class="t-doc" aria-hidden="true">
+            <span class="t-doc-hoja">
+              <span class="t-doc-linea l1"></span><span class="t-doc-linea l2"></span><span class="t-doc-linea l3"></span>
+              <span class="t-doc-formula">v = d / t</span>
+              <span class="t-doc-linea l2"></span><span class="t-doc-linea l4"></span>
+            </span>
+          </span>
+          <span class="t-titulo">Guía de movimiento</span>
+          <span class="t-sub"><span class="punto punto-fisica"></span>Física · Profesor</span>
+        </button>
+
+        <!-- 1 · Agenda -->
+        <button class="tarjeta t-blanca" type="button" data-i="1" data-vista="agenda" aria-label="Agenda: Prueba de Física, martes 9:00">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agenda</span>
+          <span class="t-fecha" aria-hidden="true"><span class="t-fecha-dia">08</span><span class="t-fecha-mes">DIC</span></span>
+          <span class="t-titulo">Prueba de Física</span>
+          <span class="t-sub">Martes · 9:00</span>
+          <span class="t-chip">20 % de la nota</span>
+        </button>
+
+        <!-- 2 · Plan semanal (negra) -->
+        <button class="tarjeta t-negra" type="button" data-i="2" data-vista="plan" aria-label="Plan semanal">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-anillo"/></svg>Plan semanal</span>
+          <span class="t-anillo" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle class="anillo-fondo" cx="60" cy="60" r="50"/><circle class="anillo-valor" data-anillo="semana" cx="60" cy="60" r="50" pathLength="100"/></svg>
+            <span class="t-anillo-num" data-txt="semanaPct">75 %</span>
+          </span>
+          <span class="t-titulo" data-txt="semanaLargo">9 de 12 actividades</span>
+          <span class="t-sub t-sub-claro">Esta semana</span>
+        </button>
+
+        <!-- 3 · Por materia -->
+        <button class="tarjeta t-blanca" type="button" data-i="3" data-vista="materias" aria-label="Por materia">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-barras"/></svg>Por materia</span>
+          <span class="t-barras" aria-hidden="true">
+            <span class="t-barra"><span class="t-barra-nombre">Matemática</span><span class="t-barra-riel"><span style="--v:.8"></span></span></span>
+            <span class="t-barra t-barra-fisica"><span class="t-barra-nombre">Física</span><span class="t-barra-riel"><span style="--v:.6"></span></span></span>
+            <span class="t-barra"><span class="t-barra-nombre">Química</span><span class="t-barra-riel"><span style="--v:.7"></span></span></span>
+          </span>
+          <span class="t-sub">Avance de la semana</span>
+        </button>
+
+        <!-- 4 · Agente -->
+        <button class="tarjeta t-durazno" type="button" data-i="4" data-vista="agente" aria-label="Agente Lapso: ¿Qué repaso hoy?">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-chispa"/></svg>Agente Lapso</span>
+          <span class="t-burbuja t-burbuja-yo">¿Qué repaso hoy?</span>
+          <span class="t-burbuja t-burbuja-agente">La guía de movimiento: tu prueba de Física es mañana a las 9:00.</span>
+        </button>
+      </div>
+
+      <div class="carrusel-control">
+        <button class="flecha" type="button" id="cAnterior" aria-label="Tarjeta anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
+        <button class="btn btn-tinta btn-chico" type="button" id="cAbrir">Ver plan</button>
+        <button class="flecha" type="button" id="cSiguiente" aria-label="Tarjeta siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+      </div>
+          </div>
+
+    <span class="ejemplo ejemplo-portada">Datos de ejemplo</span>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="historia" id="historia" aria-labelledby="historiaTitulo">
+    <div class="historia-marco" id="historiaMarco">
+    <div class="historia-cabeza revela">
+      <p class="antetitulo">Cómo funciona</p>
+      <h2 id="historiaTitulo">De la guía del profesor a tu plan de estudio.</h2>
+    </div>
+
+    <div class="historia-cuerpo revela">
+      <ol class="pasos" id="pasos">
+        <li><button class="paso" type="button" data-paso="1" aria-controls="app">
+          <span class="paso-num">1</span>
+          <span class="paso-texto"><span class="paso-kicker">Paso 1</span><span class="paso-titulo">Encuentra la evaluación</span><span class="paso-frase">La prueba y su guía, en un mismo lugar.</span></span>
+        </button></li>
+        <li><button class="paso" type="button" data-paso="2" aria-controls="app">
+          <span class="paso-num">2</span>
+          <span class="paso-texto"><span class="paso-kicker">Paso 2</span><span class="paso-titulo">Organiza el repaso</span><span class="paso-frase">Ordena los bloques; las horas se ajustan solas.</span></span>
+        </button></li>
+        <li><button class="paso" type="button" data-paso="3" aria-controls="app">
+          <span class="paso-num">3</span>
+          <span class="paso-texto"><span class="paso-kicker">Paso 3</span><span class="paso-titulo">Registra tu avance</span><span class="paso-frase">Marca lo que terminas y mira avanzar tu semana.</span></span>
+        </button></li>
+      </ol>
+
+      <p class="frase-movil" id="fraseMovil"></p>
+
+      <div class="app" id="app">
+        <div class="app-barra">
+          <span class="app-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
+          <span class="app-dia">Lunes 7 dic</span>
+          <span class="avatar" role="img" aria-label="Perfil de ejemplo"><svg aria-hidden="true"><use href="#i-persona"/></svg></span>
+        </div>
+
+        <!-- Escena 1 -->
+        <div class="escena" data-escena="1" tabindex="-1" aria-label="Paso 1: Encuentra la evaluación">
+          <div class="materia materia-grande" data-materia>
+            <span class="materia-icono"><svg aria-hidden="true"><use href="#i-atomo"/></svg></span>
+            <span class="materia-nombre">Física</span>
+          </div>
+          <div class="evaluacion">
+            <h3>Prueba de movimiento</h3>
+            <p class="evaluacion-cuando">Martes 8 dic · 9:00</p>
+            <span class="chip chip-peso">20 % de la nota</span>
+          </div>
+          <div class="guia" id="guia">
+            <button class="guia-boton" type="button" id="btnGuia" aria-expanded="false" aria-controls="guiaTemas">
+              <svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>
+              <span><strong>Guía de movimiento</strong><small>Publicada por el profesor</small></span>
+              <span class="guia-accion">Ver guía</span>
+            </button>
+            <div class="guia-temas" id="guiaTemas" hidden>
+              <div class="tema"><span class="tema-num">1</span><span><strong>Velocidad</strong><small>Distancia recorrida en un tiempo.</small></span><code>v = d / t</code></div>
+              <div class="tema"><span class="tema-num">2</span><span><strong>Aceleración</strong><small>Cambio de velocidad en un tiempo.</small></span><code>a = Δv / Δt</code></div>
+            </div>
+          </div>
+          <div class="escena-acciones">
+            <button class="btn btn-azul" type="button" data-ir="2" data-enfocar="bloques">Preparar repaso <svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Escena 2 -->
+        <div class="escena" data-escena="2" tabindex="-1" aria-label="Paso 2: Organiza el repaso" hidden>
+          <div class="escena-cabeza">
+            <div class="materia materia-chica" data-materia>
+              <span class="materia-icono"><svg aria-hidden="true"><use href="#i-atomo"/></svg></span>
+              <span class="materia-nombre">Física</span>
+            </div>
+            <span class="escena-contexto">Prueba de movimiento · Martes 9:00</span>
+          </div>
+          <div class="plan-cabeza">
+            <h3>Repaso del lunes</h3>
+            <span class="chip" data-txt="planTotal">35 min</span>
+          </div>
+          <ol class="bloques" id="bloques" aria-label="Bloques del repaso. Arrastra o usa las flechas para cambiar el orden."></ol>
+          <p class="pista-uso">Arrastra un bloque o usa las flechas.</p>
+          <div class="escena-acciones">
+            <button class="btn btn-azul" type="button" data-ir="3">Empezar repaso <svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Escena 3 -->
+        <div class="escena" data-escena="3" tabindex="-1" aria-label="Paso 3: Registra tu avance" hidden>
+          <div class="escena-cabeza">
+            <div class="materia materia-chica" data-materia>
+              <span class="materia-icono"><svg aria-hidden="true"><use href="#i-atomo"/></svg></span>
+              <span class="materia-nombre">Física</span>
+            </div>
+            <span class="escena-contexto">Repaso de hoy</span>
+          </div>
+          <div class="avance">
+            <div class="avance-anillo">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="anillo-fondo" cx="60" cy="60" r="50"/><circle class="anillo-valor" data-anillo="repaso" cx="60" cy="60" r="50" pathLength="100"/></svg>
+              <span class="avance-anillo-txt"><strong data-txt="repasoCorto">0 de 2</strong><small>tareas</small></span>
+            </div>
+            <ul class="tareas" id="tareas" aria-label="Tareas del repaso"></ul>
+          </div>
+          <div class="completado" id="completado" role="status" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Repaso de Física completado
+          </div>
+          <div class="resumen">
+            <div class="resumen-semana">
+              <span class="resumen-rotulo">Tu semana</span>
+              <span class="resumen-valor" data-txt="semanaLargo">9 de 12 actividades</span>
+              <span class="riel" aria-hidden="true"><span data-barra="semana"></span></span>
+            </div>
+            <div class="resumen-peso">
+              <span class="resumen-rotulo">Peso de la prueba</span>
+              <span class="resumen-valor">20 % de la nota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="historia-pie">
+      <button class="btn btn-borde btn-chico" type="button" data-reiniciar><svg class="ic" aria-hidden="true"><use href="#i-reiniciar"/></svg>Reiniciar demo</button>
+      <span class="ejemplo">Datos de ejemplo · Todo funciona en este navegador</span>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VISTA DE TARJETA ============ -->
+<dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
+  <div class="hoja-cabeza">
+    <span class="hoja-icono" id="hojaIcono"></span>
+    <h2 id="hojaTitulo"></h2>
+    <button class="hoja-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <div class="hoja-cuerpo" id="hojaCuerpo"></div>
+</dialog>
+
+<!-- ============ MODO PRESENTACIÓN ============ -->
+<div class="expo" id="expo" hidden>
+  <button class="flecha flecha-oscura" type="button" id="expoAnterior" aria-label="Escena anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
+  <div class="expo-estado">
+    <span class="expo-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="expoNombre" aria-live="polite">1 / 4 · Portada</span>
+  </div>
+  <button class="flecha flecha-oscura" type="button" id="expoSiguiente" aria-label="Escena siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+  <span class="expo-sep" aria-hidden="true"></span>
+  <button class="expo-boton" type="button" data-reiniciar title="Reiniciar demo"><svg class="ic" aria-hidden="true"><use href="#i-reiniciar"/></svg><span class="sr">Reiniciar demo</span></button>
+  <button class="expo-boton expo-salir" type="button" id="expoSalir">Salir <kbd>Esc</kbd></button>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<p class="sr" id="vivo" aria-live="polite"></p>
+
+<script src="js/app.js"></script>
+</body>
+</html>

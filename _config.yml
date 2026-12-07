@@ -4,3 +4,4 @@ exclude:
   - README.md
   - _equipo
   - _pruebas
+  - web/README.md

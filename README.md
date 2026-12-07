@@ -1,5 +1,9 @@
 # Lapso · Presentación interactiva
 
+> **Nueva web de presentación:** está en la carpeta [`web/`](web/) y es un
+> proyecto independiente de esta presentación. Instrucciones en
+> [`web/README.md`](web/README.md).
+
 **Tu semana de estudio, en orden.**
 Presentación web para el proyecto escolar «Shark Tank: Innovación, Ciencia y
 Emprendimiento para el Futuro» del Colegio El Peñón.
