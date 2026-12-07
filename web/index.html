@@ -31,6 +31,11 @@
     <symbol id="i-agarre" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></symbol>
     <symbol id="i-externo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16.5 7.5M9.5 7.5h7v7"/></symbol>
     <symbol id="i-reiniciar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4v4.5H9"/></g></symbol>
+    <filter id="vidrio-liquido" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="11" result="ruido"/>
+      <feGaussianBlur in="ruido" stdDeviation="2.5" result="ruidoSuave"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruidoSuave" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <symbol id="i-persona" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6z"/></g></symbol>
   </defs>
 </svg>
@@ -39,10 +44,10 @@
 
 <header class="cabecera" id="cabecera">
   <a class="marca" href="#inicio" aria-label="Lapso, inicio">
-    <span class="marca-simbolo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+    <span class="marca-simbolo vidrio"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
     <span class="marca-nombre">Lapso</span>
   </a>
-  <nav class="cabecera-nav" aria-label="Secciones">
+  <nav class="cabecera-nav vidrio" aria-label="Secciones">
     <a href="#historia" data-ir="1">Cómo funciona</a>
     <a href="#historia" data-ir="2">Demo</a>
   </nav>
@@ -63,7 +68,7 @@
       <p class="entra entra-2">Tus evaluaciones, guías y pendientes en un solo lugar.</p>
       <div class="portada-acciones entra entra-3">
         <a class="btn btn-claro" href="#historia" data-ir="1">Descubrir Lapso</a>
-        <a class="btn btn-vidrio" href="#historia" data-ir="2" data-enfocar="bloques">Probar la demo</a>
+        <a class="btn btn-vidrio vidrio" href="#historia" data-ir="2" data-enfocar="bloques">Probar la demo</a>
       </div>
     </div>
 
@@ -123,9 +128,9 @@
       </div>
 
       <div class="carrusel-control">
-        <button class="flecha" type="button" id="cAnterior" aria-label="Tarjeta anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
+        <button class="flecha vidrio vidrio-claro" type="button" id="cAnterior" aria-label="Tarjeta anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
         <button class="btn btn-tinta btn-chico" type="button" id="cAbrir">Ver plan</button>
-        <button class="flecha" type="button" id="cSiguiente" aria-label="Tarjeta siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+        <button class="flecha vidrio vidrio-claro" type="button" id="cSiguiente" aria-label="Tarjeta siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
       </div>
           </div>
 
@@ -266,7 +271,7 @@
 </dialog>
 
 <!-- ============ MODO PRESENTACIÓN ============ -->
-<div class="expo" id="expo" hidden>
+<div class="expo vidrio vidrio-oscuro" id="expo" hidden>
   <button class="flecha flecha-oscura" type="button" id="expoAnterior" aria-label="Escena anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
   <div class="expo-estado">
     <span class="expo-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>

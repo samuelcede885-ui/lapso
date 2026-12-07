@@ -138,6 +138,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => scrollTo(0, 0)); await espera(600);
   await p.click('#btnPresentar'); await espera(900);
   check(await p.isVisible('#expo') && (await txt('#expoNombre')) === '1 / 4 · Portada', 'Presentación: 1 / 4 Portada');
+  check(await p.evaluate(() => document.querySelector('#cAbrir').getBoundingClientRect().bottom <= document.querySelector('#expo').getBoundingClientRect().top), 'Portada: la barra no tapa los controles del carrusel');
   await shot('e-1');
   const nombres = ['2 / 4 · Evaluación', '3 / 4 · Plan', '4 / 4 · Avance'];
   for (let i = 0; i < 3; i++) {

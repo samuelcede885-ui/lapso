@@ -617,7 +617,8 @@ a { color: inherit; }
 .expo-salir { padding-right: 8px; }
 
 html.modo-expo { scroll-behavior: smooth; }
-.modo-expo .portada { padding-bottom: 76px; }
+.modo-expo { --tarjeta-h: clamp(170px, 29svh, 320px); }
+.modo-expo .portada { padding-bottom: 80px; }
 .modo-expo .ejemplo-portada { bottom: 80px; }
 .modo-expo .historia {
   min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
@@ -630,6 +631,87 @@ html.modo-expo { scroll-behavior: smooth; }
 .modo-expo .historia-pie { display: none; }
 .modo-expo .app { min-height: 0; }
 .modo-expo .revela { opacity: 1; translate: none; }
+
+/* ---------- Vidrio líquido ----------
+   Capas: tinte translúcido + desenfoque y saturación del fondo,
+   refracción con filtro SVG (navegadores Chromium), brillo especular
+   que sigue al puntero y borde luminoso con gradiente cónico. */
+.vidrio {
+  --tinte: rgba(255, 255, 255, .12);
+  --brillo: rgba(255, 255, 255, .5);
+  --borde-a: rgba(255, 255, 255, .9);
+  --borde-b: rgba(255, 255, 255, .1);
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, var(--tinte) 55%, rgba(255, 255, 255, .08) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(185%) brightness(1.05);
+  backdrop-filter: blur(12px) saturate(185%) brightness(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .6),
+    inset 0 -3px 8px rgba(255, 255, 255, .1),
+    inset 0 0 14px rgba(255, 255, 255, .08),
+    0 12px 30px -10px rgba(0, 25, 110, .45),
+    0 2px 6px rgba(0, 25, 110, .14);
+  transition: scale .45s cubic-bezier(.3, 1.6, .5, 1), background-color .3s, box-shadow .3s;
+}
+.vidrio-refracta .vidrio {
+  backdrop-filter: url(#vidrio-liquido) blur(7px) saturate(185%) brightness(1.05);
+}
+.vidrio::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(120% 110% at var(--mx, 28%) var(--my, -12%), var(--brillo), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 48%);
+}
+.vidrio::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none;
+  background: conic-gradient(from var(--ang, 210deg), var(--borde-a), var(--borde-b) 22%, var(--borde-b) 40%, rgba(255, 255, 255, .55) 52%, var(--borde-b) 66%, var(--borde-b) 84%, var(--borde-a));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.vidrio:active { scale: .96; }
+.btn.vidrio:active, .flecha.vidrio:active { transform: none; }
+
+.marca-simbolo.vidrio { --brillo: rgba(255, 255, 255, .42); }
+.cabecera-nav.vidrio { padding: 5px; border-radius: 999px; }
+.cabecera-nav.vidrio:active { scale: 1; }
+.btn-vidrio.vidrio:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .18) 55%, rgba(255, 255, 255, .12) 100%); }
+
+/* Sobre fondo claro (nubes y blanco) */
+.vidrio.vidrio-claro {
+  --brillo: rgba(255, 255, 255, .95);
+  --borde-a: #fff;
+  --borde-b: rgba(110, 140, 205, .22);
+  color: var(--tinta);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72) 0%, rgba(240, 245, 255, .42) 60%, rgba(225, 235, 255, .5) 100%);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -6px 12px rgba(0, 82, 245, .07),
+    0 12px 26px -8px rgba(0, 40, 140, .32),
+    0 1px 3px rgba(0, 40, 140, .12);
+}
+.flecha.vidrio-claro:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(240, 245, 255, .6) 100%); }
+.flecha.vidrio-claro:disabled { opacity: .45; }
+
+/* Oscuro (barra del modo presentación) */
+.vidrio.vidrio-oscuro {
+  --brillo: rgba(255, 255, 255, .2);
+  --borde-a: rgba(255, 255, 255, .5);
+  --borde-b: rgba(255, 255, 255, .06);
+  background: linear-gradient(180deg, rgba(48, 50, 58, .66) 0%, rgba(18, 19, 22, .78) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), 0 18px 44px rgba(0, 0, 0, .3);
+  transition: none;
+}
+.vidrio.vidrio-oscuro:active { scale: 1; }
+.expo.vidrio { position: fixed; }
+.flecha-oscura, .expo-boton { background: rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .vidrio:not(.vidrio-claro):not(.vidrio-oscuro) { background: rgba(0, 40, 170, .55); }
+  .vidrio.vidrio-claro { background: #fff; }
+  .vidrio.vidrio-oscuro { background: #18191c; }
+}
 
 /* Aviso */
 .aviso {

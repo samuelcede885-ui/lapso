@@ -901,6 +901,35 @@
   }
 
   /* ---------------------------------------------------------
+     Vidrio líquido: refracción (Chromium) y brillo que sigue al puntero
+     --------------------------------------------------------- */
+  const marcas = navigator.userAgentData && navigator.userAgentData.brands;
+  if (marcas && marcas.some(m => /Chromium/.test(m.brand))) raiz.classList.add('vidrio-refracta');
+
+  const vidrios = $$('.vidrio');
+  if (matchMedia('(hover: hover)').matches) {
+    let rafVidrio = null, px = 0, py = 0;
+    addEventListener('pointermove', e => {
+      if (sinMov()) return;
+      px = e.clientX; py = e.clientY;
+      if (rafVidrio) return;
+      rafVidrio = requestAnimationFrame(() => {
+        rafVidrio = null;
+        vidrios.forEach(v => {
+          const r = v.getBoundingClientRect();
+          if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+          const mx = limitar((px - r.left) / r.width * 100, -25, 125);
+          const my = limitar((py - r.top) / r.height * 100, -40, 140);
+          const ang = Math.atan2(py - (r.top + r.height / 2), px - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+          v.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+          v.style.setProperty('--my', `${my.toFixed(1)}%`);
+          v.style.setProperty('--ang', `${ang.toFixed(1)}deg`);
+        });
+      });
+    }, { passive: true });
+  }
+
+  /* ---------------------------------------------------------
      Inicio
      --------------------------------------------------------- */
   function pintarTodo() {
