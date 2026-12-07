@@ -1,0 +1,6 @@
+# GitHub Pages publica index.html y assets/ tal como están.
+# Estas rutas quedan fuera del sitio publicado:
+exclude:
+  - README.md
+  - _equipo
+  - _pruebas

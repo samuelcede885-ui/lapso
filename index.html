@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lapso · Tu semana de estudio, en orden</title>
+<meta name="description" content="Presentación de Lapso para Shark Tank: Innovación, Ciencia y Emprendimiento para el Futuro · Colegio El Peñón.">
+<meta name="theme-color" content="#004BF4">
+<link rel="icon" href="assets/img/lapso-icono.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/img/lapso-icono.jpg">
+<link rel="preload" href="assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/lapso.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="saltar" href="#s01">Saltar al contenido</a>
+
+<!-- ============ BARRA DE NAVEGACIÓN (recorrido) ============ -->
+<header class="barra" id="barra">
+  <a class="barra-firma" href="#s01" data-ir="0" aria-label="Lapso, ir a la portada">
+    <span class="barra-icono"><img src="assets/img/lapso-icono.jpg" alt="" width="28" height="28"></span>
+    <span>Lapso</span>
+  </a>
+  <div class="barra-ctrl">
+    <button type="button" class="b-ghost" id="btnIndice" aria-expanded="false" aria-controls="indice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Índice</span>
+    </button>
+    <button type="button" class="b-icono" data-nav="prev" aria-label="Lámina anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="contador" aria-live="polite"><span class="c-actual">01</span> / <span class="c-total">11</span></span>
+    <button type="button" class="b-icono" data-nav="next" aria-label="Lámina siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="b-primario b-expo" id="btnExpo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Modo exposición</span>
+    </button>
+  </div>
+  <div class="progreso" aria-hidden="true"><span id="progresoBarra"></span></div>
+</header>
+
+<!-- ============ ÍNDICE POR CAPÍTULOS ============ -->
+<nav class="indice" id="indice" aria-label="Índice de láminas" hidden>
+  <div class="indice-cab">
+    <p class="ceja">Índice · 11 capítulos</p>
+    <button type="button" class="b-icono" id="btnCerrarIndice" aria-label="Cerrar índice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ol>
+    <li><a href="#s01" data-ir="0"><b>01</b> Portada</a></li>
+    <li><a href="#s02" data-ir="1"><b>02</b> El problema y su contexto</a></li>
+    <li><a href="#s03" data-ir="2"><b>03</b> La solución en acción</a></li>
+    <li><a href="#s04" data-ir="3"><b>04</b> Ubicación, cadena e impacto ambiental</a></li>
+    <li><a href="#s05" data-ir="4"><b>05</b> Lean Canvas I: mercado y valor</a></li>
+    <li><a href="#s06" data-ir="5"><b>06</b> Lean Canvas II: sostenibilidad</a></li>
+    <li><a href="#s07" data-ir="6"><b>07</b> Viabilidad legal y formalización</a></li>
+    <li><a href="#s08" data-ir="7"><b>08</b> Identidad y propiedad intelectual</a></li>
+    <li><a href="#s09" data-ir="8"><b>09</b> Soberanía tecnológica, ética y RSE</a></li>
+    <li><a href="#s10" data-ir="9"><b>10</b> Tributación y cierre ejecutivo</a></li>
+    <li><a href="#s11" data-ir="10"><b>11</b> Referencias</a></li>
+  </ol>
+  <p class="indice-ayuda">Teclado: ← → cambian de lámina · P activa el modo exposición · N muestra notas · Esc cierra.</p>
+</nav>
+
+<main id="presentacion">
+
+<!-- =====================================================
+     01 · PORTADA
+     ===================================================== -->
+<section class="slide s-portada" id="s01" data-titulo="Portada" aria-labelledby="t01" tabindex="-1">
+  <div class="lam">
+    <div class="portada-txt">
+      <h1 class="firma" id="t01">
+        <span class="firma-icono"><img src="assets/img/lapso-icono.jpg" alt="Ícono de Lapso: una L blanca y un arco abierto sobre un cuadrado azul" width="1254" height="1254"></span>
+        <span class="firma-nombre">Lapso</span>
+      </h1>
+      <p class="eslogan">Tu semana de estudio, en orden.</p>
+      <p class="pregunta">Si mañana tienes Física, ¿cuánto tardas en encontrar la fecha, la guía y los temas que debes repasar?</p>
+      <div class="equipo" id="equipo" aria-label="Integrantes, roles y sección">
+        <ul class="equipo-lista" id="equipoLista">
+          <li><span class="campo" data-campo="nombre-0">[Integrante 1]</span> · <span class="campo" data-campo="rol-0">[Rol]</span></li>
+          <li><span class="campo" data-campo="nombre-1">[Integrante 2]</span> · <span class="campo" data-campo="rol-1">[Rol]</span></li>
+          <li><span class="campo" data-campo="nombre-2">[Integrante 3]</span> · <span class="campo" data-campo="rol-2">[Rol]</span></li>
+          <li><span class="campo" data-campo="nombre-3">[Integrante 4]</span> · <span class="campo" data-campo="rol-3">[Rol]</span></li>
+        </ul>
+        <p class="equipo-seccion">Sección: <span class="campo" data-campo="seccion">[sección]</span></p>
+      </div>
+      <a class="b-primario b-grande ctrl" href="#s02" data-ir="1">Comenzar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <figure class="portada-vista mock" aria-label="Vista previa del panel de Lapso con datos de ejemplo">
+      <div class="tel">
+        <p class="tel-titulo">Tu semana</p>
+        <p class="tel-sub">Vista de ejemplo · datos ficticios</p>
+        <div class="resumen">
+          <p class="resumen-tit">Progreso del lapso</p>
+          <div class="resumen-cuerpo">
+            <svg class="anillo" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" class="a-base"/>
+              <circle cx="60" cy="60" r="46" class="a-seg a-hecho" pathLength="100" stroke-dasharray="60 100"/>
+              <circle cx="60" cy="60" r="46" class="a-seg a-curso" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-60"/>
+              <circle cx="60" cy="60" r="46" class="a-seg a-pend" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-85"/>
+              <text x="60" y="66" text-anchor="middle">60 %</text>
+            </svg>
+            <ul class="leyenda">
+              <li><i class="p-hecho"></i>Completado 60 %</li>
+              <li><i class="p-curso"></i>En curso 25 %</li>
+              <li><i class="p-pend"></i>Pendiente 15 %</li>
+            </ul>
+          </div>
+        </div>
+        <div class="filtros" role="presentation">
+          <span class="chip chip-on">Todo</span><span class="chip">Checkpoints</span><span class="chip">Prácticas</span>
+        </div>
+        <div class="materia"><p><span>Física</span><span>60 %</span></p><span class="barra-m"><span style="width:60%"></span></span></div>
+        <div class="materia"><p><span>Matemática</span><span>75 %</span></p><span class="barra-m"><span style="width:75%"></span></span></div>
+      </div>
+    </figure>
+  </div>
+  <footer class="pie"><span>Shark Tank: Innovación, Ciencia y Emprendimiento para el Futuro · Colegio El Peñón</span><span class="pie-num">01 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Apertura (30 s).</b> Empezar con la pregunta, en voz alta y mirando al jurado: «Si mañana tienes Física, ¿cuánto tardas en encontrar la fecha, la guía y los temas que debes repasar?». Esperar dos segundos.</p>
+      <p>Presentar a cada integrante con su rol. Lapso es una propuesta de agenda académica para estudiantes de bachillerato del Colegio El Peñón: reúne pendientes, fechas y materiales autorizados en un plan semanal.</p>
+      <p>Aclarar desde el inicio: la vista de la derecha es una maqueta con datos ficticios. No muestra perfiles reales de estudiantes.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     02 · PROBLEMA
+     ===================================================== -->
+<section class="slide s-problema" id="s02" data-titulo="El problema y su contexto" aria-labelledby="t02" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>02</b> · El problema y su contexto</p>
+      <h2 id="t02">Mañana hay Física. Antes de estudiar, hay que buscar.</h2>
+    </header>
+    <div class="problema-grid">
+      <ol class="preguntas" aria-label="Tres preguntas del estudiante en Quanta">
+        <li><span class="q">¿Qué tengo pendiente?</span><span class="q-dato">fecha</span></li>
+        <li><span class="q">¿Qué estudio primero?</span><span class="q-dato">ponderación</span></li>
+        <li><span class="q">¿Dónde está la guía del profesor?</span><span class="q-dato">guía</span></li>
+      </ol>
+      <div class="actores">
+        <div class="actor">
+          <p class="actor-rol">Lo vive</p>
+          <p class="actor-quien">Estudiante de 4.º año</p>
+        </div>
+        <div class="actor actor-paga">
+          <p class="actor-rol">Decide la compra</p>
+          <p class="actor-quien">Representante</p>
+        </div>
+        <div class="encuesta" id="encuesta" aria-live="polite">
+          <p class="estado-tag">Encuesta pendiente</p>
+          <div class="encuesta-vacia" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="encuesta-campos">Pregunta · muestra · fecha · fuente: por cargar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>Escena ilustrativa · Colegio El Peñón</span><span class="pie-num">02 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Escena.</b> Es lunes en la noche. Un estudiante de 4.º año del Colegio El Peñón sabe que mañana tiene Física. Entra a Quanta y necesita reunir tres datos: la fecha de la evaluación, su ponderación y la guía del profesor. Cada dato responde una pregunta: ¿qué tengo pendiente?, ¿qué estudio primero? y ¿dónde está la guía?</p>
+      <p><b>Quién vive el problema:</b> el estudiante, usuario principal. <b>Quién decide la compra:</b> el representante, que pagaría la suscripción de USD 5,99 al mes. Por eso Lapso debe ser útil para el alumno y comprensible para la familia: de dónde viene cada nota y cada fecha.</p>
+      <p><b>Evidencia.</b> Todavía no tenemos resultados de encuesta. No mostramos porcentajes hasta tenerlos. El tiempo de búsqueda es una de las tres cosas que mediría el piloto.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     03 · SOLUCIÓN EN ACCIÓN
+     ===================================================== -->
+<section class="slide s-solucion" id="s03" data-titulo="La solución en acción" aria-labelledby="t03" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>03</b> · La solución en acción</p>
+      <h2 id="t03">De una publicación a tu agenda</h2>
+    </header>
+
+    <div class="demo" id="demo">
+      <div class="demo-lado">
+        <p class="sector"><b>Sector cuaternario:</b> software educativo hecho en Caracas</p>
+        <button type="button" class="b-primario b-grande ctrl" id="btnProbar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Probar con una guía de Física
+        </button>
+        <ol class="pasos" id="pasos">
+          <li data-p="1">Llega una publicación</li>
+          <li data-p="2">Lapso identifica materia, fecha y guía</li>
+          <li data-p="3">Se agenda la evaluación</li>
+          <li data-p="4">Abres la guía y eliges «Repasar»</li>
+        </ol>
+        <div class="demo-ctrl ctrl" role="group" aria-label="Controles de la demostración">
+          <button type="button" class="b-icono" id="demoPrev" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="b-ghost" id="demoPausa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pausar</span></button>
+          <button type="button" class="b-icono" id="demoNext" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" class="b-ghost" id="demoReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span>Reiniciar</span></button>
+        </div>
+        <p class="nota-quanta"><b>Conexión a Quanta:</b> prevista, sujeta a autorización.</p>
+      </div>
+
+      <div class="demo-escena mock" aria-describedby="demoEstado">
+        <p class="rotulo">Demostración con datos de ejemplo</p>
+        <p class="demo-inicio">Pulsa «Probar con una guía de Física»</p>
+
+        <article class="pub" id="pub">
+          <p class="pub-origen">Publicación · Física · 4.º año</p>
+          <p class="pub-tit">Prueba de <mark class="m-mat">Cinemática</mark></p>
+          <p class="pub-txt"><mark class="m-fecha">Martes</mark> · Checkpoint · <mark class="m-pond">20 %</mark></p>
+          <p class="pub-adj"><mark class="m-guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>Guía del profesor.pdf</mark></p>
+        </article>
+
+        <div class="extraccion" id="extraccion" aria-label="Datos identificados por Lapso">
+          <span class="dato"><small>Materia</small>Física</span>
+          <span class="dato"><small>Fecha</small>Martes</span>
+          <span class="dato"><small>Guía</small>Adjunta</span>
+        </div>
+
+        <div class="agenda" id="agenda">
+          <div class="agenda-cab">
+            <p>Tu semana</p>
+            <div class="filtros"><span class="chip chip-on">Todo</span><span class="chip">Checkpoints</span><span class="chip">Prácticas</span></div>
+          </div>
+          <div class="dias">
+            <div class="dia"><span>Lun</span></div>
+            <div class="dia dia-mar"><span>Mar</span>
+              <div class="evento" id="evento">
+                <b>Física</b>
+                <span>Checkpoint · 20 %</span>
+                <span class="estado est-pend" data-estado="pend"><i></i><em class="t-pend">Pendiente</em><em class="t-curso">En curso</em></span>
+              </div>
+            </div>
+            <div class="dia"><span>Mié</span></div>
+            <div class="dia"><span>Jue</span></div>
+            <div class="dia"><span>Vie</span></div>
+          </div>
+        </div>
+
+        <div class="guia" id="guia">
+          <p class="guia-tit">Guía · Cinemática</p>
+          <ul class="guia-temas"><li>MRU</li><li>MRUV</li><li>Caída libre</li></ul>
+          <div class="guia-acc"><span class="chip chip-on chip-repasar">Repasar</span><span class="chip">Más tarde</span></div>
+          <p class="practica"><b>Simulación:</b> no es nota oficial</p>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only" id="demoEstado" aria-live="polite"></p>
+  </div>
+  <footer class="pie"><span>Datos ficticios · sin perfiles reales</span><span class="pie-num">03 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Sector.</b> Lapso pertenece al sector cuaternario: produce información y conocimiento con tecnología. Es software educativo desarrollado por un equipo local en Caracas y adaptado a la planificación de un colegio venezolano; ese conocimiento local es lo que lo diferencia de una agenda genérica.</p>
+      <p><b>Demostración (pulsar «Probar con una guía de Física»).</b> 1) Llega una publicación académica de ejemplo. 2) Lapso identifica materia, fecha, ponderación y guía. 3) La evaluación aparece el martes en la agenda semanal, en estado «Pendiente». 4) El estudiante abre la guía, ve los temas y elige «Repasar»: el estado cambia a «En curso».</p>
+      <p>Se puede avanzar paso a paso con las flechas de la demostración, pausar y reiniciar.</p>
+      <p><b>Tres precisiones honestas.</b> (a) Todos los datos son de ejemplo. (b) La conexión con Quanta está prevista, pero depende de la autorización del colegio y del titular de Quanta; hoy no existe. (c) Lapso separa Checkpoints de Prácticas y distingue una nota oficial, que solo publica Quanta, de una práctica o simulación de Lapso, que nunca cuenta como nota.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     04 · UBICACIÓN, CADENA E IMPACTO AMBIENTAL
+     ===================================================== -->
+<section class="slide s-cadena" id="s04" data-titulo="Ubicación, cadena e impacto ambiental" aria-labelledby="t04" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>04</b> · Ubicación, cadena e impacto ambiental</p>
+      <h2 id="t04">Hecho en Caracas</h2>
+    </header>
+    <div class="cadena-grid">
+      <figure class="mapa" aria-labelledby="mapaCap">
+        <svg viewBox="20 14 560 186" role="img" aria-label="Mapa esquemático de la costa norte de Suramérica con Caracas marcada">
+          <rect x="0" y="0" width="600" height="400" class="mar"/>
+          <path class="tierra" d="M191.2,44.7L191.4,45.8L189.6,45.2L187.3,42.9L185,41.1L185.6,39.1L186.1,38.5L188.5,40.3L190.8,43.6ZM367,103.9L365,104.8L361.3,103.9L359.5,102.7L360.7,101.3L363.6,101.3L366.5,103ZM524.6,133.4L518.5,135.5L502.6,136L496.1,135.2L491.1,135.8L500.1,131.2L501.2,129.2L505.1,128.8L506.3,128.2L507.6,118L507,115.4L506.3,114.1L504.7,113.1L501.2,111.8L500.5,111.1L502.8,109.9L507.6,109.3L511.1,108.1L518.5,107.8L522,106.8L528.1,106.4L525.1,111.1L523.8,112.9L524.3,117.2L523.6,120.1L524.4,123.7L526.2,126.2L525,128.5L524.8,132.1ZM254.8,56.5L252.9,60.8L251.9,58.9L251.7,55.5L250.9,54.1L249.4,53.3L248.6,52.2L248.6,50.5L254.3,53.2ZM534.2,93.5L532.1,93.9L532.4,92.4L535.9,89.7L541.4,88L542.8,87.9L542,90.2ZM581.5,20.5L580.5,21.2L577.1,19.7L575.9,17.8L575.7,12L577.8,11.4L581.7,16.1L584,17.8ZM418.2,95.4L419.4,100.3L419,101.3L415.6,104.6L412.8,104.8L410.5,104.8L408.7,104.1L406.4,101.9L404.3,102.6L398.9,101.8L397.4,101.1L399.4,98.3L403.2,97.3L404.5,97L405.6,98.7L408.3,100.1L411.4,100.3L412.2,97.7L416.6,94ZM498.1,61.6L495.7,61.7L496.6,60.3L496.9,57.9L498.2,54.9L500.3,52.9L502.3,53.5L501.5,60ZM518.5,17.6L517.4,18.2L514.6,15.6L515,12.6L516.6,10.9L518.2,9.9L519.8,9.8L520.4,12.4L520,15.8ZM234.3,59.8L232.4,60.3L225.1,56.6L219.2,50.6L219.1,47.5L220.5,47.7L222.2,48.9L224.5,53.2L231.5,56ZM525.1,181.5L522.8,182.3L522.4,178.5L523.1,177.5L527.1,174.4L528.2,173.8L529,174.4L528.8,175.3L530.6,176.7L530.2,178.4L528.1,180.3ZM531.7,171.2L527.3,172.5L527.3,171.5L528.5,169.7L530.8,169.2L531.7,168.6L533.2,168.2L534,168.2L535,168.8L532.8,169.8ZM0,100.9L2.9,98.1L5.9,96.2L20.5,100.7L25.1,100.5L24.3,101.3L22.1,101.6L19,102.8L18.2,105.6L20.2,108.5L22.5,109.3L24.4,107.4L26.3,102.1L29.2,96.3L30.1,90.2L32.1,88.1L35.3,87.3L40.9,88.5L45.2,89.8L49.6,90L63.3,89L85.4,73.1L95.8,69.6L102.1,66.3L106.3,59.7L107.4,54.8L110.4,52.9L113.6,52.9L115.1,51.7L115.5,50.2L123.2,45.9L127.7,45.4L131.4,45.5L140.2,49.2L144.1,55.7L144.8,60.3L139.4,65.2L138.1,67.3L136.8,69.2L134.4,71.4L131.7,72.8L117.4,76.4L115.9,77.1L114.2,78.6L114.2,81.9L114.4,84.5L118.8,93L120.4,95.2L125.9,99.8L124.7,100.5L122.5,100.5L124.2,106.6L127.5,110.8L127.7,113.4L125.1,121.5L120.2,126.4L116.9,132.1L114.2,134.4L108.2,145.5L112.8,152.1L113.4,155.4L117.3,160.3L119.8,161.8L121.5,163.8L120.6,167L122.3,171.4L124.3,173.7L126.7,174.6L129.8,174.6L138.9,171.7L140.9,170.4L142.2,168L146.8,163.2L147.1,157.1L148,149.6L147,144.8L142.2,137.9L140.2,133L135.5,128.4L132.7,120.6L131.4,118.2L130.6,114.8L129.6,108.7L132.7,106.6L132.4,101.7L140.1,100.3L156.7,92.4L167.1,90.3L178.8,86.1L181.5,83.9L183.8,80.5L185.7,80L191.8,83.3L194.8,82.2L196,79.6L194.4,74.6L190.8,74.6L180.3,76.4L179.2,74.3L179.2,72.4L176.8,66.5L178.3,61.9L179.9,58.3L182.9,56.8L187.3,55.2L190.7,57.7L192.7,60L193.8,62.2L194.6,68.3L196.4,74.5L198.3,78.8L201.4,82L203.7,81.7L205.3,81.2L216.2,80.5L223,82.7L231.5,83.8L239.4,88.5L247.5,94.2L249.6,98.3L250.4,102.3L252.3,104.9L250.4,107.6L251.3,112.2L253.8,116.8L257.3,119.7L267.3,120.5L278.2,118.5L295.1,116.7L300.5,115.2L328.3,114.4L333.5,116.6L334.1,118.8L334.1,120.5L343.1,128.7L350.4,129.7L356.6,132.4L363.1,133.8L370.1,135.8L374.2,135.6L377.1,134.8L380.7,134.7L405.5,121L418.7,121.4L420.7,120.5L422.5,119.3L417.6,117.2L406.6,116.4L403.2,117.8L401.3,114.2L405,114.4L417.2,113.2L431.4,113.9L442.9,111.4L448.7,111L451.9,111.5L461.1,109.9L478.4,111.8L492,110.2L490.4,112.5L486,113.9L478.8,114.3L473.3,117.6L461.5,117L453.3,118.2L455.8,119.1L455.8,122.5L457.1,123.3L458.1,123.3L461,125.8L461.8,127.4L462.7,130.9L461.4,134.6L459.8,136.4L463.1,135.8L465,134L464.8,132.3L465,130.2L466.9,130.9L468.1,131.8L472.5,141.6L475.4,146.7L476.2,146.5L476.9,146.3L477.9,145.3L479.2,143L480.4,144.5L481.1,145.1L481.8,145.3L481.1,143L481.9,140.3L481.6,139.3L483,139.1L484.6,139.4L486.9,140.2L490.9,143.4L493.6,146.8L493.8,148.6L494.9,149.7L496.5,150.8L497.4,152.5L497.6,149.8L496.5,147.8L496.2,145.5L501.6,145.5L503,142.5L505.8,144.3L513.4,152.4L516.2,153.8L524.6,155.4L529.7,159.3L532.8,162.8L530.9,166.5L526.1,168.3L524.2,170.6L522.9,172.9L522.9,175.2L521.5,177.8L521.3,178.7L520.4,182.4L518.4,186.9L515.8,191.6L501.7,191.8L505.3,193.7L508.4,195.1L513.6,198.9L517.7,195.9L523.6,195.7L530.1,192.5L532.5,192L544.4,193.7L547.4,191.3L549.7,190.6L556.2,191L561.8,193.6L563.2,194.2L568.6,200.3L571.7,201.6L572.2,201.6L572.2,200L575.1,200.7L582.1,204.8L592.5,211.6L600,218.2L600,400L0,400Z"/>
+          <text x="150" y="44" class="mapa-mar">Mar Caribe</text>
+          <circle class="pin-onda" cx="303.6" cy="120.2" r="9"/>
+          <circle class="pin" cx="303.6" cy="120.2" r="7"/>
+          <text x="317.6" y="148.2" class="mapa-ccs">Caracas</text>
+        </svg>
+        <figcaption id="mapaCap"><b>Piloto:</b> Caracas, Venezuela</figcaption>
+      </figure>
+
+      <div class="cadena">
+        <ol class="eslabones" aria-label="Cadena del servicio">
+          <li class="esl esl-local"><span class="esl-n">1</span>Equipo local: desarrollo y soporte</li>
+          <li class="esl esl-ext"><span class="esl-n">2</span>Infraestructura y proveedores externos</li>
+          <li class="esl esl-local"><span class="esl-n">3</span>Distribución web</li>
+          <li class="esl esl-local esl-fin"><span class="esl-n">4</span>Estudiantes y familias</li>
+        </ol>
+        <p class="ley-cadena"><span class="k-local">Hecho localmente</span><span class="k-ext">De terceros</span></p>
+      </div>
+
+      <div class="reuso">
+        <div class="reuso-diag" role="img" aria-label="Si una guía ya procesada sigue igual, se reutiliza su resultado">
+          <span class="doc">Guía procesada</span>
+          <span class="flecha"></span>
+          <span class="huella">¿Igual?</span>
+          <span class="flecha"></span>
+          <span class="reusa">Se reutiliza</span>
+        </div>
+        <p><b>Mitigación:</b> ahorra transferencias y cómputo.</p>
+        <p class="estado-tag">Ahorro: objetivo pendiente de medición</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>Mapa: Natural Earth (dominio público) · esquema sin escala</span><span class="pie-num">04 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Ubicación.</b> El piloto se haría en Caracas, Venezuela, con estudiantes del Colegio El Peñón. El mapa es un esquema de la costa norte sin escala ni fronteras.</p>
+      <p><b>Cadena del servicio.</b> (1) El equipo local diseña, programa, adapta Lapso a la planificación del colegio y da soporte: eso se produce aquí. (2) La infraestructura depende de proveedores externos: la plataforma Base44, servidores en la nube y modelos de inteligencia artificial. (3) La distribución es web: no hay producto físico ni transporte. (4) El servicio llega a estudiantes y familias desde su teléfono o computadora.</p>
+      <p><b>Impacto ambiental.</b> El impacto de un servicio digital está en la energía de los servidores y en los datos transferidos. Mitigación concreta: cada guía procesada recibe una huella digital (un resumen de su contenido). Si la misma guía vuelve a aparecer sin cambios, Lapso reutiliza el resultado anterior en lugar de descargarla y procesarla otra vez. El ahorro real todavía no se ha medido; es un objetivo del piloto.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     05 · LEAN CANVAS I
+     ===================================================== -->
+<section class="slide s-canvas1" id="s05" data-titulo="Lean Canvas I: mercado y valor" aria-labelledby="t05" tabindex="-1">
+  <div class="lam">
+    <header class="cab cab-fila">
+      <div>
+        <p class="ceja"><b>05</b> · Lean Canvas I</p>
+        <h2 id="t05">Mercado y valor</h2>
+      </div>
+      <p class="cab-ayuda solo-pantalla">Selecciona un bloque para ver su explicación.</p>
+    </header>
+    <div class="canvas canvas-1" id="canvas1">
+      <button type="button" class="bloque b-problema" data-bloque aria-pressed="true" aria-controls="panelCanvas">
+        <span class="bloque-n">1</span><span class="bloque-tit">Problema</span>
+        <span class="bloque-res">Fecha, ponderación y guía dispersas; sin plan semanal.</span>
+        <span class="bloque-det">Para preparar una evaluación, el estudiante revisa varias publicaciones hasta reunir fecha, ponderación y guía. Hoy usa agenda en papel, chats o Quanta materia por materia. Hipótesis por validar.</span>
+      </button>
+      <button type="button" class="bloque b-solucion" data-bloque aria-pressed="false" aria-controls="panelCanvas">
+        <span class="bloque-n">4</span><span class="bloque-tit">Solución</span>
+        <span class="bloque-res">Agenda semanal, guía a un toque y avisos verificados.</span>
+        <span class="bloque-det">Agenda semanal con publicaciones autorizadas, acceso directo a la guía, progreso que separa Checkpoints de Prácticas y avisos solo con fecha y material verificados.</span>
+      </button>
+      <button type="button" class="bloque b-pvu" data-bloque aria-pressed="false" aria-controls="panelCanvas">
+        <span class="bloque-n">3</span><span class="bloque-tit">Propuesta única de valor</span>
+        <span class="bloque-res">«Tu semana de estudio, en orden.»</span>
+        <span class="bloque-det">Pendientes, fechas y materiales autorizados en un solo plan semanal, para decidir qué estudiar primero. Cada nota muestra su procedencia.</span>
+      </button>
+      <button type="button" class="bloque b-canales" data-bloque aria-pressed="false" aria-controls="panelCanvas">
+        <span class="bloque-n">5</span><span class="bloque-tit">Canales</span>
+        <span class="bloque-res">Demo escolar autorizada → piloto → recomendación.</span>
+        <span class="bloque-det">Una demo autorizada por el colegio, con datos ficticios, muestra el valor a estudiantes y representantes. Quien la ve se inscribe al piloto; sus resultados generan recomendaciones.</span>
+      </button>
+      <button type="button" class="bloque b-segmentos" data-bloque aria-pressed="false" aria-controls="panelCanvas">
+        <span class="bloque-n">2</span><span class="bloque-tit">Segmentos y usuarios iniciales</span>
+        <span class="bloque-res">Usan: estudiantes. Pagan: representantes.</span>
+        <span class="bloque-det">Usuario: estudiantes de bachillerato que consultan varias materias en Quanta. Usuarios iniciales: 4.º año del Colegio El Peñón. Comprador: el representante, que decide la suscripción.</span>
+      </button>
+      <div class="bloque bloque-luego b-metricas" aria-hidden="true"><span class="bloque-tit">Métricas clave</span><span class="bloque-res">→ lámina 06</span></div>
+      <div class="bloque bloque-luego b-ventaja" aria-hidden="true"><span class="bloque-tit">Ventaja especial</span><span class="bloque-res">→ lámina 06</span></div>
+      <div class="bloque bloque-luego b-costos" aria-hidden="true"><span class="bloque-tit">Costos</span><span class="bloque-res">→ lámina 06</span></div>
+      <div class="bloque bloque-luego b-ingresos" aria-hidden="true"><span class="bloque-tit">Ingresos</span><span class="bloque-res">→ lámina 06</span></div>
+    </div>
+    <div class="panel-canvas solo-pantalla" id="panelCanvas" aria-live="polite">
+      <p class="panel-canvas-tit">Problema</p>
+      <p class="panel-canvas-txt">Para preparar una evaluación, el estudiante revisa varias publicaciones hasta reunir fecha, ponderación y guía. Hoy usa agenda en papel, chats o Quanta materia por materia. Hipótesis por validar.</p>
+    </div>
+  </div>
+  <footer class="pie"><span>Lean Canvas · bloques 1 a 5</span><span class="pie-num">05 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p>Recorrer los bloques en orden numérico: problema, segmentos, propuesta de valor, solución y canales.</p>
+      <p><b>Canales: de demo a cliente.</b> La demostración escolar autorizada es el primer canal. Se hace con datos ficticios, ante estudiantes y representantes, con permiso del colegio. Quien la ve puede pedir entrar al piloto. Si el piloto confirma exactitud y ahorro de tiempo, esos resultados se presentan en reuniones de representantes, que son quienes pagan. La recomendación entre familias del mismo colegio es el canal de crecimiento.</p>
+      <p>El problema y los segmentos son hipótesis: la encuesta y el piloto los validan o los corrigen.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     06 · LEAN CANVAS II + SIMULADOR
+     ===================================================== -->
+<section class="slide s-canvas2" id="s06" data-titulo="Lean Canvas II: sostenibilidad" aria-labelledby="t06" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>06</b> · Lean Canvas II</p>
+      <h2 id="t06">¿Cuándo se sostiene solo?</h2>
+    </header>
+    <div class="canvas2-grid">
+      <div class="canvas canvas-2">
+        <div class="bloque b2"><span class="bloque-n">6</span><span class="bloque-tit">Ingresos</span><span class="bloque-res">Suscripción de USD 5,99 al mes por estudiante; paga el representante.</span></div>
+        <div class="bloque b2"><span class="bloque-n">7</span><span class="bloque-tit">Costos</span><span class="bloque-res">USD 75 fijos al mes + USD 0,75 por estudiante (estimados).</span></div>
+        <div class="bloque b2"><span class="bloque-n">8</span><span class="bloque-tit">Métricas clave</span><span class="bloque-res">Exactitud de los datos, tiempo ahorrado, uso semanal y renovación.</span></div>
+        <div class="bloque b2"><span class="bloque-n">9</span><span class="bloque-tit">Ventaja especial</span><span class="bloque-res">Equipo que vive el problema y conoce la planificación del colegio.</span></div>
+      </div>
+
+      <div class="sim" id="sim">
+        <p class="rotulo">Escenario hipotético, antes de salarios e impuestos</p>
+        <div class="sim-control">
+          <label for="estudiantes">Estudiantes suscritos</label>
+          <div class="sim-entrada">
+            <button type="button" class="b-icono ctrl" id="simMenos" aria-label="Un estudiante menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <input type="range" id="estudiantes" min="0" max="300" step="1" value="100" aria-describedby="simFormula">
+            <button type="button" class="b-icono ctrl" id="simMas" aria-label="Un estudiante más"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <output for="estudiantes" id="simN" class="sim-n">100</output>
+          </div>
+        </div>
+        <dl class="sim-cifras">
+          <div class="cifra"><dt>Ingresos</dt><dd id="simIng">USD 599</dd></div>
+          <div class="cifra"><dt>Costos</dt><dd id="simCos">USD 150</dd></div>
+          <div class="cifra cifra-ex" id="simExCaja"><dt id="simExTit">Excedente</dt><dd id="simEx">USD 449</dd></div>
+        </dl>
+        <div class="sim-barras" aria-hidden="true">
+          <div class="sb"><span class="sb-lab">Ingresos</span><span class="sb-pista"><span class="sb-ing" id="barIng"></span></span></div>
+          <div class="sb"><span class="sb-lab">Costos</span><span class="sb-pista"><span class="sb-fijo" id="barFijo"></span><span class="sb-var" id="barVar"></span></span></div>
+          <p class="sb-ley"><span class="k-fijo">fijos</span><span class="k-var">variables</span></p>
+        </div>
+        <div class="sim-pie">
+          <button type="button" class="b-primario ctrl" id="btnEquilibrio">Ver punto de equilibrio</button>
+          <p id="simFormula" class="sim-formula">Ingresos = estudiantes × 5,99 · Costos = 75 + estudiantes × 0,75</p>
+        </div>
+        <table class="escenarios">
+          <caption>Escenarios mensuales (USD; − = déficit)</caption>
+          <thead><tr><th scope="col">Estudiantes</th><th scope="col">Ingresos</th><th scope="col">Costos</th><th scope="col">Excedente</th></tr></thead>
+          <tbody>
+            <tr><td>14</td><td>83,86</td><td>85,50</td><td>−1,64</td></tr>
+            <tr class="fila-eq"><td>15</td><td>89,85</td><td>86,25</td><td>3,60</td></tr>
+            <tr><td>100</td><td>599</td><td>150</td><td>449</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>Supuestos del informe estratégico del equipo</span><span class="pie-num">06 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Supuestos (informe estratégico).</b> Ingresos mensuales = estudiantes × USD 5,99. Costos mensuales estimados = USD 75 fijos + USD 0,75 por estudiante. Excedente = ingresos − costos.</p>
+      <p><b>Demostrar en vivo.</b> Arrancamos con 100 estudiantes: USD 599 de ingresos, USD 150 de costos y USD 449 de excedente. Pulsar «Ver punto de equilibrio»: con 15 estudiantes el excedente es de USD 3,60. Bajar a 14: aparece un déficit de USD 1,64. Cada estudiante aporta USD 5,24 de margen (5,99 − 0,75), y se necesitan 75 / 5,24 ≈ 14,3 estudiantes para cubrir los costos fijos: por eso el equilibrio está en 15.</p>
+      <p><b>Advertencia.</b> Es un escenario hipotético, antes de salarios e impuestos. No incluye el pago al equipo ni IVA o ISLR.</p>
+      <p><b>Métricas clave:</b> exactitud (fechas, materias y guías correctas), tiempo ahorrado por semana, uso semanal activo y renovación mensual. <b>Ventaja especial:</b> somos estudiantes del mismo colegio y conocemos su planificación; una integración autorizada sería difícil de copiar.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     07 · VIABILIDAD LEGAL
+     ===================================================== -->
+<section class="slide s-legal" id="s07" data-titulo="Viabilidad legal y formalización" aria-labelledby="t07" tabindex="-1">
+  <div class="lam">
+    <header class="cab cab-fila">
+      <div>
+        <p class="ceja"><b>07</b> · Viabilidad legal y formalización</p>
+        <h2 id="t07">Formalizar, paso a paso</h2>
+      </div>
+      <p class="aviso-legal">Lapso aún no está constituida.</p>
+    </header>
+    <ol class="ruta">
+      <li class="paso-legal">
+        <p class="estado-legal e-prop">Propuesto</p>
+        <p class="pl-tit">Piloto autorizado</p>
+      </li>
+      <li class="paso-legal">
+        <p class="estado-legal e-ver">Norma verificada</p>
+        <p class="pl-tit">Registro Nacional de Emprendimientos</p>
+        <p class="pl-txt">Simplifica trámites</p>
+      </li>
+      <li class="paso-legal">
+        <p class="estado-legal e-ver">Norma verificada</p>
+        <p class="pl-tit">Sociedad mercantil registrada</p>
+        <p class="pl-txt">Permite facturar</p>
+      </li>
+      <li class="paso-legal">
+        <p class="estado-legal e-pend">Trámite pendiente</p>
+        <p class="pl-tit">RIF y facturación</p>
+      </li>
+    </ol>
+    <div class="legal-pie">
+      <p class="estado-legal e-pend">Por verificar: forma societaria, costos, capacidad de menores</p>
+    </div>
+  </div>
+  <footer class="pie"><span>Fuentes: Ley de Nuevos Emprendimientos (2021; reforma 2024) · Código de Comercio (1955)</span><span class="pie-num">07 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Lo primero:</b> Lapso no está constituida. Esta lámina presenta una ruta propuesta.</p>
+      <p><b>Propuesto.</b> (1) Hacer un piloto autorizado con 2–5 estudiantes antes de gastar en trámites. (2) Inscribir el proyecto en el Registro Nacional de Emprendimientos que creó la Ley para el Fomento y Desarrollo de Nuevos Emprendimientos (Gaceta Oficial N.º 6.656 Extraordinario, 15/10/2021; reforma parcial en Gaceta Oficial N.º 6.842 Extraordinario, 16/09/2024). (3) Constituir una sociedad mercantil, por ejemplo una compañía anónima (C.A.) o una sociedad de responsabilidad limitada (S.R.L.), y registrarla en el Registro Mercantil, según el Código de Comercio (Gaceta Oficial N.º 475 Extraordinario, 21/12/1955). (4) Inscribirse en el RIF y cumplir la facturación (lámina 10).</p>
+      <p><b>Justificación.</b> La Ley de Nuevos Emprendimientos busca simplificar trámites y prevé incentivos para emprendimientos pequeños. La sociedad mercantil da personalidad jurídica para firmar convenios con el colegio, cobrar suscripciones y facturar.</p>
+      <p><b>Verificado:</b> que esas normas existen, su número de Gaceta y su fecha, en fuentes secundarias (Acceso a la Justicia, Justia, Forvis Mazars). <b>Pendiente:</b> cotejar con la Gaceta Oficial; elegir la forma societaria; conocer requisitos y costos del Registro Mercantil; y resolver la capacidad legal, porque los integrantes son menores de edad y necesitarían a sus representantes o esperar la mayoría de edad.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     08 · IDENTIDAD Y PROPIEDAD INTELECTUAL
+     ===================================================== -->
+<section class="slide s-pi" id="s08" data-titulo="Identidad y propiedad intelectual" aria-labelledby="t08" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>08</b> · Identidad y propiedad intelectual</p>
+      <h2 id="t08">Tres activos, protecciones a investigar</h2>
+    </header>
+    <div class="pi-grid">
+      <figure class="pi-icono" aria-label="Ícono con su espacio libre mínimo de un cuarto del lado">
+        <span class="icono-zona"><img src="assets/img/lapso-icono.jpg" alt="Ícono original de Lapso" width="1254" height="1254"></span>
+      </figure>
+      <ol class="activos">
+        <li class="activo">
+          <p class="activo-que"><span class="activo-n">1</span>Nombre «Lapso»</p>
+          <p class="activo-como">Marca denominativa (SAPI)</p>
+        </li>
+        <li class="activo">
+          <p class="activo-que"><span class="activo-n">2</span>Signo gráfico</p>
+          <p class="activo-como">Marca gráfica o mixta</p>
+        </li>
+        <li class="activo">
+          <p class="activo-que"><span class="activo-n">3</span>Código y contenido propio</p>
+          <p class="activo-como">Derecho de autor</p>
+        </li>
+      </ol>
+      <div class="pi-lado">
+        <p class="estado-legal e-pend pi-marca">Disponibilidad de la marca pendiente de verificar</p>
+        <div class="pi-quanta">
+          <p class="pl-tit">Integrar Quanta</p>
+          <p>Autorización escrita del colegio y del titular</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>Ícono original aportado por el equipo</span><span class="pie-num">08 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Tres activos distintos.</b> (1) El nombre «Lapso»: se protegería como marca denominativa ante el Servicio Autónomo de la Propiedad Intelectual (SAPI), según la Ley de Propiedad Industrial (Gaceta Oficial N.º 25.227, 10/12/1956). Antes hay que hacer una búsqueda fonética. (2) El signo gráfico, este ícono: marca gráfica o mixta, con búsqueda gráfica. Además, como diseño creado por el equipo, es una obra protegida por derecho de autor. (3) El código y el contenido propio: la Ley sobre el Derecho de Autor (Gaceta Oficial N.º 4.638 Extraordinario, 01/10/1993) protege los programas de computación. Se propone investigar el registro voluntario de la obra y conservar el historial fechado del código.</p>
+      <p><b>Estado.</b> No tenemos constancia fechada de búsqueda ante el SAPI: la disponibilidad de la marca está pendiente de verificar.</p>
+      <p><b>Quanta es otro asunto.</b> Integrarla no depende de nuestra propiedad intelectual sino de un permiso: autorización escrita del colegio y del titular de Quanta. Sin ese permiso, Lapso no usa credenciales de estudiantes ni extrae datos.</p>
+      <p>Uso del ícono: siempre cuadrado, con la L y el arco blancos y un espacio libre de al menos un cuarto de su lado.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     09 · SOBERANÍA TECNOLÓGICA, ÉTICA Y RSE
+     ===================================================== -->
+<section class="slide s-etica" id="s09" data-titulo="Soberanía tecnológica, ética y RSE" aria-labelledby="t09" tabindex="-1">
+  <div class="lam">
+    <header class="cab">
+      <p class="ceja"><b>09</b> · Soberanía tecnológica, ética y RSE</p>
+      <h2 id="t09">Qué controlamos y de qué dependemos</h2>
+    </header>
+    <div class="etica-grid">
+      <div class="balanza">
+        <div class="lado lado-local">
+          <p class="lado-tit">Control del equipo venezolano</p>
+          <ul><li>Planificación académica</li><li>Reglas de cálculo</li><li>Adaptación al colegio</li><li>Soporte</li></ul>
+        </div>
+        <div class="lado lado-ext">
+          <p class="lado-tit">Dependencias externas</p>
+          <ul><li>Base44</li><li>Infraestructura</li><li>Modelos de IA</li></ul>
+        </div>
+      </div>
+      <div class="compromisos">
+        <div class="comp">
+          <p class="comp-tit">Privacidad</p>
+          <div class="mock mini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Solo ves tu perfil</div>
+        </div>
+        <div class="comp">
+          <p class="comp-tit">Procedencia</p>
+          <div class="mock mini mini-nota">Nota publicada en Quanta: 17/20<small>Física · ejemplo</small></div>
+        </div>
+        <div class="comp">
+          <p class="comp-tit">Control</p>
+          <div class="mock mini"><span class="b-ghost b-falso">Desvincular mi cuenta</span></div>
+        </div>
+      </div>
+      <p class="rse"><span class="estado-legal e-prop">Propuesto</span> Cupos para becados, lectura accesible y taller abierto de organización del estudio.</p>
+    </div>
+  </div>
+  <footer class="pie"><span>Ejemplos de interfaz con datos ficticios</span><span class="pie-num">09 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Soberanía tecnológica.</b> El equipo venezolano controlaría lo que da valor: la planificación académica, las reglas de cálculo (cómo se ordena qué estudiar primero y cómo se calcula el progreso), la adaptación al Colegio El Peñón y el soporte. Dependemos de terceros para la plataforma Base44, la infraestructura en la nube y los modelos de IA. Para reducir esa dependencia: documentar las reglas, exportar los datos y poder cambiar de proveedor de IA.</p>
+      <p><b>Ética, con ejemplos.</b> Privacidad: cada alumno ve solo su perfil. Procedencia: una nota siempre dice de dónde viene («Nota publicada en Quanta: 17/20», con materia y fecha); una simulación de Lapso nunca se confunde con una nota oficial. Control: el estudiante puede desvincular su cuenta cuando quiera. Base constitucional: artículos 28 (habeas data) y 60 (vida privada) de la Constitución.</p>
+      <p><b>RSE, como compromisos propuestos.</b> Cupos sin costo para estudiantes becados; diseño accesible (texto grande, contraste alto, opción sin animaciones, funciona en teléfonos sencillos); y un taller abierto sobre cómo organizar el estudio, útil aunque no se use Lapso.</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     10 · TRIBUTACIÓN Y CIERRE EJECUTIVO
+     ===================================================== -->
+<section class="slide s-cierre" id="s10" data-titulo="Tributación y cierre ejecutivo" aria-labelledby="t10" tabindex="-1">
+  <div class="lam">
+    <div class="cierre-grid">
+      <aside class="tributos" aria-label="Tributación">
+        <p class="ceja"><b>10</b> · Tributación y cierre</p>
+        <dl>
+          <div><dt>RIF</dt><dd>SENIAT · Prov. SNAT/2026/00080</dd></div>
+          <div><dt>Facturación</dt><dd>Prov. SNAT/2026/00093 · vigencia a los 180 días</dd></div>
+          <div><dt>IVA e ISLR</dt><dd>Confirmar con contador</dd></div>
+        </dl>
+      </aside>
+      <div class="cierre">
+        <div class="cierre-alumno mock" aria-label="El estudiante del inicio, con Lapso">
+          <p class="ca-dia">Martes · Física</p>
+          <p class="ca-ev">Checkpoint · 20 %</p>
+          <div class="ca-acc"><span class="chip">Abrir guía</span><span class="chip chip-on">Repasar</span></div>
+        </div>
+        <p class="cierre-recap">Ahora ve la evaluación, abre la guía y decide qué estudiar.</p>
+        <h2 id="t10" class="pedido">Proponemos un piloto autorizado con 2–5 estudiantes <span>para medir exactitud, tiempo ahorrado y utilidad real.</span></h2>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>Normas tributarias: fuentes en lámina 11</span><span class="pie-num">10 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p><b>Tributación (breve).</b> RIF: la empresa se inscribiría en el Registro Único de Información Fiscal del SENIAT; la norma vigente es la Providencia SNAT/2026/00080 (Gaceta Oficial N.º 43.435, 12/08/2026), que reformó el régimen del RIF. Facturación: la Providencia SNAT/2026/00093 (Gaceta Oficial N.º 43.484, 21/10/2026) crea un nuevo régimen y entra en vigencia 180 días después de su publicación; hasta entonces aplican las normas anteriores (SNAT/2011/00071 y SNAT/2024/000102). IVA e ISLR: confirmar con un contador cuáles aplican a una suscripción digital y si hay exoneraciones por la Ley de Nuevos Emprendimientos.</p>
+      <p><b>Cierre.</b> Volvemos al estudiante del inicio: el martes tiene Física. Con Lapso ve la evaluación, abre la guía y decide qué estudiar. Nuestra solicitud: «Proponemos un piloto autorizado con 2–5 estudiantes para medir exactitud, tiempo ahorrado y utilidad real».</p>
+      <p lang="en"><b>English opening (pitch).</b> “If you have Physics tomorrow, how long does it take you to find the date, the study guide and the topics to review? Lapso puts your study week in order.”</p>
+      <p lang="en"><b>English closing (pitch).</b> “Lapso turns scattered school posts into one clear weekly plan. We are asking for an authorized pilot with two to five students, to measure accuracy, time saved and real usefulness. Thank you.”</p>
+    </div>
+  </details>
+</section>
+
+<!-- =====================================================
+     11 · REFERENCIAS
+     ===================================================== -->
+<section class="slide s-refs" id="s11" data-titulo="Referencias" aria-labelledby="t11" tabindex="-1">
+  <div class="lam">
+    <header class="cab cab-fila">
+      <div>
+        <h2 id="t11">Referencias</h2>
+        <p class="ceja"><b>11</b> · APA 7</p>
+      </div>
+      <p class="estado-legal e-pend refs-estado">Enlaces: comprobación directa pendiente</p>
+      <span class="pie-num refs-num">11 / 11</span>
+    </header>
+    <div class="refs">
+      <section class="ref-grupo" aria-labelledby="rg1">
+        <h3 id="rg1">Documentación institucional venezolana</h3>
+        <ul>
+          <li>Código de Comercio. (1955, 21 de diciembre). <i>Gaceta Oficial</i>, N.º 475 (Extraordinario). https://venezuela.justia.com/federales/codigos/codigo-de-comercio/gdoc/</li>
+          <li>Constitución de la República Bolivariana de Venezuela. (2009, 19 de febrero). <i>Gaceta Oficial</i>, N.º 5.908 (Extraordinario). https://ine.gob.ve/wp-content/uploads/2024/08/1-ConstitucionVzla_GacetaOficial_5908.pdf</li>
+          <li>Ley de Propiedad Industrial. (1956, 10 de diciembre). <i>Gaceta Oficial</i>, N.º 25.227. https://venezuela.justia.com/federales/leyes/ley-de-propiedad-industrial/gdoc</li>
+          <li>Ley para el Fomento y Desarrollo de Nuevos Emprendimientos. (2021, 15 de octubre). <i>Gaceta Oficial</i>, N.º 6.656 (Extraordinario). https://accesoalajusticia.org/ley-para-el-fomento-y-desarrollo-de-nuevos-emprendimientos/</li>
+          <li>Ley de Reforma de la Ley para el Fomento y Desarrollo de Nuevos Emprendimientos. (2024, 16 de septiembre). <i>Gaceta Oficial</i>, N.º 6.842 (Extraordinario). https://accesoalajusticia.org/ley-de-reforma-de-la-ley-para-el-fomento-y-desarrollo-de-nuevos-emprendimientos/</li>
+          <li>Ley sobre el Derecho de Autor. (1993, 1 de octubre). <i>Gaceta Oficial</i>, N.º 4.638 (Extraordinario). https://venezuela.justia.com/federales/leyes/ley-sobre-derecho-de-autor/gdoc</li>
+          <li>Forvis Mazars. (2026). <i>Reforma del régimen legal aplicable al RIF</i>. https://www.forvismazars.com/ve/es/insights/forvis-mazars-insights/fmi-0826-reforma-de-regimen-legal-aplicable-al-rif</li>
+          <li>KPMG. (2026, noviembre). <i>Venezuela: New rules for invoices and tax documents</i>. https://kpmg.com/us/en/taxnewsflash/news/2026/11/venezuela-new-rules-invoices-tax-documents.html</li>
+        </ul>
+      </section>
+      <section class="ref-grupo" aria-labelledby="rg2">
+        <h3 id="rg2">Información geográfica</h3>
+        <ul>
+          <li>Natural Earth. (s. f.). <i>Land, 1:50m</i> [Conjunto de datos; dominio público]. https://www.naturalearthdata.com/</li>
+        </ul>
+        <h3 id="rg3">Documentación técnica</h3>
+        <ul>
+          <li>Base44. (s. f.). <i>Base44 documentation</i>. https://docs.base44.com/</li>
+          <li>Matteson, S. (2011). <i>Open Sans</i> [Tipografía; SIL Open Font License 1.1]. Google Fonts. https://fonts.google.com/specimen/Open+Sans</li>
+        </ul>
+        <h3 id="rg4">Evidencia propia del equipo</h3>
+        <ul>
+          <li>Equipo Lapso. (2026, diciembre). <i>Lapso: Manual de marca</i> (Ed. 01) [Documento interno].</li>
+          <li>Equipo Lapso. (s. f.). <i>Informe estratégico de Lapso</i> [Documento interno].</li>
+          <li class="ref-pend">Encuesta del equipo: pendiente (origen y fecha por registrar).</li>
+        </ul>
+        <p class="creditos"><b>Créditos visuales:</b> ícono, equipo Lapso; mapa, Natural Earth; tipografía, Open Sans (OFL) vía Fontsource.</p>
+      </section>
+    </div>
+  </div>
+  <footer class="pie"><span>Lapso · Colegio El Peñón · diciembre de 2026</span><span class="pie-num">11 / 11</span></footer>
+  <details class="notas">
+    <summary>Notas del expositor</summary>
+    <div class="notas-txt">
+      <p>Las normas se citan por su publicación en Gaceta Oficial; los enlaces llevan a copias consultables (Acceso a la Justicia, Justia, INE). Los análisis de Forvis Mazars (RIF) y KPMG (facturación) explican las providencias del SENIAT de 2026; también se revisó el análisis de Crowe Venezuela sobre la Providencia SNAT/2026/00093 (crowe.com/ve).</p>
+      <p>Evidencia pendiente: resultados de la encuesta, constancia de búsqueda ante el SAPI, autorización del colegio para el piloto y cotejo de cada norma con la Gaceta Oficial.</p>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<!-- ============ CONTROLES DEL MODO EXPOSICIÓN ============ -->
+<div class="expo-ctrl" id="expoCtrl" role="toolbar" aria-label="Controles del modo exposición">
+  <button type="button" class="b-icono" data-nav="prev" aria-label="Lámina anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="contador"><span class="c-actual">01</span> / <span class="c-total">11</span></span>
+  <button type="button" class="b-icono" data-nav="next" aria-label="Lámina siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="b-ghost" data-accion="indice">Índice</button>
+  <button type="button" class="b-ghost" data-accion="notas" aria-pressed="false">Notas</button>
+  <button type="button" class="b-ghost" data-accion="salir">Salir</button>
+</div>
+
+<aside class="panel-notas" id="panelNotas" aria-label="Notas del expositor" hidden>
+  <p class="ceja">Notas del expositor · <span id="panelNotasTit"></span></p>
+  <div id="panelNotasTxt"></div>
+</aside>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
