@@ -695,7 +695,7 @@ button.material:hover { background: var(--azul-suave); }
 .cifra-neto .cifra-rotulo { color: rgba(255, 255, 255, .7); }
 .cifra-neto[data-signo="menos"] strong { color: #ffb38a; }
 .sim-figura { margin: 14px 0 0; }
-.sim-grafico { width: 100%; height: auto; touch-action: none; cursor: ew-resize; overflow: visible; display: block; }
+.sim-grafico { width: 100%; height: auto; touch-action: pan-y; cursor: ew-resize; overflow: visible; display: block; }
 .g-rejilla { stroke: var(--linea); stroke-width: 1; }
 .g-base { stroke: var(--gris-2); stroke-width: 1.5; }
 .g-eje { font-size: 14px; fill: var(--tinta-3); font-family: var(--fuente); }
@@ -1150,6 +1150,7 @@ html.modo-expo { scroll-behavior: auto; overflow-x: clip; }
   will-change: transform;
 }
 .cursor-fantasma.visible { opacity: 1; }
+.cursor-fantasma.visible.fuera { opacity: 0; transition: none; }
 .cursor-fantasma svg {
   position: relative; width: 30px; height: 34px; overflow: visible;
   filter: drop-shadow(0 6px 10px rgba(0, 20, 80, .32));
@@ -1176,3 +1177,25 @@ html.modo-expo { scroll-behavior: auto; overflow-x: clip; }
   .cursor-fantasma { display: none; }
   .mo-oculto { transform: none; }
 }
+
+/* ---------- Demostraciones de la página: botón discreto «Repetir» ---------- */
+.demo-anfitrion { position: relative; }
+.demo-boton {
+  position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px 7px 10px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 13px/1 var(--fuente); color: var(--tinta-2);
+  background: rgba(255, 255, 255, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(22, 23, 26, .08), 0 4px 14px rgba(16, 24, 40, .08);
+  animation: demo-boton .5s var(--curva) both;
+  transition: color .2s, background-color .2s, box-shadow .2s;
+}
+.demo-boton .ic { width: 14px; height: 14px; }
+.demo-boton:hover { color: var(--azul); background: #fff; box-shadow: inset 0 0 0 1px var(--azul-borde), 0 6px 18px rgba(0, 82, 245, .12); }
+.demo-boton:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.demo-boton[hidden] { display: none; }
+.demo-arriba-der { top: 12px; right: 12px; }
+.demo-abajo-izq { bottom: 14px; left: 14px; }
+.demo-fuera-der { top: calc(100% + 10px); right: 0; }
+@keyframes demo-boton { from { opacity: 0; transform: translateY(6px); } }
+.modo-expo .demo-boton { display: none; }
+@media (prefers-reduced-motion: reduce) { .demo-boton { animation: none; } }

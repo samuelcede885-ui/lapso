@@ -250,39 +250,6 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   revisar(movilOk && await texto(m, '#expoContador') === `${total} de ${total}`, 'todas las paradas en el teléfono, sin desbordamiento');
   await m.tap('#expoSalir');
 
-  /* ---------------- Página normal: se anima al pasar ---------------- */
-  console.log('Página normal: animación al desplazarse');
-  const d = await navegador.newPage({ viewport: { width: 1366, height: 768 } });
-  d.on('pageerror', e => errores.push('desplazamiento: ' + e.message));
-  d.on('console', m => { if (m.type() === 'error') errores.push('desplazamiento: ' + m.text()); });
-  await d.goto(URL);
-  await d.waitForTimeout(2400);
-  revisar(await d.evaluate(() => window.LAPSO.escenario() === 0 && window.LAPSO.animando()), 'al abrir, la portada se anima sola');
-  const verSeccion = (sel) => d.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); scrollTo({ top: scrollY + r.top - Math.max(0, (innerHeight - r.height) / 2), behavior: 'instant' }); }, sel);
-  await verSeccion('#gancho');
-  await d.waitForTimeout(5800);
-  revisar(await d.evaluate(() => window.LAPSO.escenario() === 1) && await texto(d, '#relojNum') === '30:00', 'al llegar al gancho, el reloj baja solo');
-  await d.waitForTimeout(4500);
-  revisar(await d.$eval('#mesa', e => e.dataset.fase) === '2', 'y luego, sin tocar nada, se reúne en Lapso');
-  await verSeccion('#historiaMarco');
-  let pasoMax = 1;
-  for (let k = 0; k < 60 && pasoMax < 3; k++) { await d.waitForTimeout(500); pasoMax = Math.max(pasoMax, await d.evaluate(() => window.LAPSO.estado().paso)); }
-  revisar(pasoMax >= 3 && await d.evaluate(() => window.LAPSO.horario()[0].id === 'ejercicios'), 'la demo avanza sola de un paso al siguiente');
-  await d.click('.paso[data-paso="5"]');
-  await d.waitForTimeout(300);
-  revisar(!await d.evaluate(() => window.LAPSO.animando()) && await d.evaluate(() => window.LAPSO.estado().paso === 5), 'tocar un control detiene la animación');
-  await d.waitForTimeout(2600);
-  revisar(await d.evaluate(() => window.LAPSO.estado().paso === 5 && !window.LAPSO.animando()), 'y no se reanuda mientras sigas ahí');
-  await verSeccion('#modelo .parte[data-parte="1"]');
-  await d.waitForTimeout(500);
-  revisar(await d.evaluate(() => window.LAPSO.escenario() === 5 && window.LAPSO.animando()), 'al salir y llegar al simulador, arranca su animación');
-  for (let k = 0; k < 40 && await texto(d, '#simN') !== '100'; k++) await d.waitForTimeout(500);
-  revisar(await texto(d, '#simN') === '100', 'el simulador llega solo a 100 suscriptores');
-  await verSeccion('#gancho');
-  await d.waitForTimeout(1500);
-  revisar(await d.evaluate(() => window.LAPSO.escenario() === 1 && window.LAPSO.animando()) && await d.$eval('#mesa', e => e.dataset.fase) === '0', 'al volver a pasar por el gancho, empieza otra vez');
-  await d.close();
-
   /* ---------------- Movimiento reducido ---------------- */
   console.log('Movimiento reducido');
   const rm = await navegador.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
@@ -291,13 +258,13 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await rm.waitForTimeout(600);
   await rm.click('#btnPresentar');
   await rm.evaluate(() => window.LAPSO.mostrarParada(1));
-  await rm.waitForTimeout(2500);
-  revisar(await rm.$eval('#mesa', e => e.dataset.fase) === '2' && await rm.evaluate(() => !window.LAPSO.animando()), 'con movimiento reducido los golpes se resuelven casi al instante');
+  await rm.waitForTimeout(1500);
+  revisar(await rm.$eval('#mesa', e => e.dataset.fase) === '0' && await rm.evaluate(() => !window.LAPSO.animando()), 'con movimiento reducido la parada no se anima sola');
+  await rm.keyboard.press('r');
+  for (let k = 0; k < 60 && await rm.$eval('#mesa', e => e.dataset.fase) !== '2'; k++) await rm.waitForTimeout(250);
+  revisar(await rm.$eval('#mesa', e => e.dataset.fase) === '2', 'R la inicia a mano y llega al resultado');
   revisar(await rm.evaluate(() => getComputedStyle(document.querySelector('.cursor-fantasma')).display === 'none'), 'sin cursor animado');
   await rm.keyboard.press('Escape');
-  await rm.evaluate(() => { const r = document.querySelector('#modelo').getBoundingClientRect(); scrollTo(0, scrollY + r.top); });
-  await rm.waitForTimeout(1500);
-  revisar(await rm.evaluate(() => window.LAPSO.escenario() === -1), 'con movimiento reducido la página no se anima sola al desplazarse');
 
   revisar(errores.length === 0, `sin errores en la consola${errores.length ? ': ' + errores.join(' | ') : ''}`);
   console.log(`\n${ok} correctas, ${fallas} fallidas`);

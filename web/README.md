@@ -35,6 +35,59 @@ Luego abre <http://localhost:8765/web/> en el navegador.
 | Petición | Piloto con 2 a 5 estudiantes | — |
 | Cierre con Frank | Escena en inglés y respuesta de ejemplo | «¿Qué repaso hoy?» responde con el orden que quedó en el paso 2. |
 
+## Demostraciones al bajar por la página
+
+Un profesor entiende la aplicación con solo bajar: cada parte interactiva se
+reproduce sola, como un motion graphic, justo cuando su panel está a la vista.
+Un cursor animado hace lo mismo que haría una persona, así que cada acción se
+entiende sin sonido.
+
+| Parte | Tipo | Qué se ve | Panel que la dispara |
+| --- | --- | --- | --- |
+| Portada | Animación programada | El carrusel recorre las funciones. | Carrusel |
+| Gancho | Animación programada | «Buscar la información»: el reloj baja a 30:00 y aparecen las pistas; luego «Verlo con Lapso» las reúne. | Reloj y mesa |
+| Problema | Animación programada | Las tres preguntas aparecen en orden; se resalta la vacía. | Las tres columnas |
+| Lo que vamos a medir | Animación programada | Corre el cronómetro, se marcan fecha y rato (2 de 3). | Ficha de observación |
+| Prototipo (5 pasos) | Animación programada | Abre la guía · sube «Resolver ejercicios» y se ajustan las horas · marca la tarea (9 → 10 de 12) · meta 13 → 15 (necesita 15,5) · Focus: sesión y cuestionario. | Panel de la app |
+| Modelo financiero | Animación programada | De 14 a 15 estudiantes (de faltar USD 1,64 a quedar USD 3,60) y luego a 100. | Simulador |
+| Preguntas del piloto | Animación programada | Las tres tarjetas aparecen una a una. | Tarjetas |
+| Petición | Animación programada | Peticiones, comparación y estado actual. | Peticiones |
+| Frank IA | Animación programada | Aparece la pregunta, Frank escribe y luego responde. | Chat de Frank |
+
+El proyecto no contiene archivos de video: todas las demostraciones son
+secuencias reales de la interfaz (HTML, CSS y JavaScript). Si se agrega un
+video, basta con marcarlo así y entra en el mismo sistema:
+
+```html
+<video data-demo="nombre" src="demo.mp4"></video>
+```
+
+Se reproduce en silencio y dentro de la página (también en iPhone, con
+`playsinline`). Si el navegador bloquea la reproducción, aparece un botón
+discreto «Reproducir».
+
+Reglas del recorrido:
+
+- **Disparo:** arranca cuando su panel (no el título) ocupa la zona central de
+  la pantalla, también mientras se sigue desplazando. En el teléfono, el título
+  puede estar a la vista con el panel más abajo: la demo espera al panel.
+- **Una sola a la vez:** si el profesor baja antes de que termine, se pausa y
+  arranca la que está viendo. Si vuelve, la anterior sigue desde donde quedó.
+  Un pequeño movimiento del scroll no la reinicia.
+- **Al terminar,** el resultado queda a la vista con un botón discreto
+  «Repetir». En el gancho es su propio botón «Repetir la escena».
+- **El prototipo** recorre sus cinco pasos en orden mientras el panel esté a la
+  vista, con una pausa para leer el resultado de cada uno.
+- **Ceder el control:** elegir un paso, arrastrar un bloque, mover el simulador
+  o pulsar cualquier control detiene la demo de esa parte. Deslizar el dedo para
+  seguir bajando sigue siendo un scroll normal.
+- **Ritmo de quien presenta:** la página nunca se desplaza sola. Si la acción
+  queda fuera de la pantalla, espera a que el profesor llegue a ella (también al
+  pulsar «Repetir» con el panel fuera de la vista). Al cambiar de pestaña, todo
+  se pausa.
+- **Movimiento reducido:** el contenido se muestra completo y cada parte ofrece
+  «Ver demostración» para iniciarla a mano, sin cursor animado.
+
 ## Modo presentación
 
 Botón **Ver presentación ↗**. Recorre 13 paradas, una por momento del guion:
@@ -49,14 +102,7 @@ controles siguen funcionando.
 
 ### Animación automática
 
-Cada parte interactiva se reproduce sola como un motion graphic: un cursor
-animado pulsa los botones, arrastra el bloque, mueve el simulador o pregunta a
-Frank, y los bloques de texto aparecen en orden. Pasa en los dos modos:
-
-- **Página normal:** al bajar y detenerse en una parte, su animación arranca
-  sola; si se sigue bajando, se detiene, y al volver a pasar se repite desde el
-  inicio. En la demo recorre sola los cinco pasos, uno tras otro.
-- **Ver presentación:** al llegar a cada parada.
+En la presentación, cada parada reproduce su demostración al llegar.
 
 El gancho, el modelo financiero y el cierre tienen **dos golpes** (los puntos
 junto al contador): el segundo sigue solo tras una pausa breve (reunirlo todo en
@@ -64,11 +110,10 @@ Lapso, llevar el simulador a 100, preguntar a Frank).
 
 - **→** mientras la animación corre la completa al instante; en la pausa lanza
   ya el siguiente golpe; cuando todo terminó, pasa a la parada siguiente.
-- Tocar un botón, el deslizador o un bloque detiene la animación y deja el
-  control a quien presenta (en la presentación, cualquier toque en la parada).
-  Desplazarse con el dedo no la detiene.
-- Con movimiento reducido en el sistema, en la presentación cada golpe se
-  resuelve casi al instante y sin cursor, y la página normal no se anima sola.
+- Cualquier toque en la parada detiene la animación y deja el control a quien
+  presenta.
+- Con movimiento reducido en el sistema, la parada no se anima sola: **R** la
+  inicia a mano, sin cursor.
 
 | Tecla | Acción |
 | --- | --- |
@@ -101,8 +146,18 @@ Con el servidor local en marcha:
 
 ```bash
 node web/_pruebas/recorrido.js
+node web/_pruebas/desplazamiento.js
 SHOTS=capturas node web/_pruebas/capturas.js
 ```
+
+`desplazamiento.js` recorre la página en escritorio (1440 × 900) y en un
+teléfono (390 × 844): bajar lentamente, desplazamiento continuo, bajar rápido
+hasta Frank, volver a una sección anterior, intervenir a mitad, cambiar de
+pestaña y, en el teléfono, título visible con el panel todavía abajo. También
+prueba movimiento reducido y un video de muestra (generado con ffmpeg, si está
+instalado), incluido el caso de reproducción bloqueada. Un monitor dentro de la
+página comprueba en cada recorrido que ninguna demo corra con su panel fuera de
+la pantalla, que el cursor no salga de ella y que la página no se desplace sola.
 
 El recorrido revisa en 1366 × 768 y en un teléfono de 390 × 844 el gancho, la
 ficha de observación, los cinco pasos del prototipo, las cifras del simulador,
@@ -115,6 +170,7 @@ salida con Esc.
 ## Accesibilidad
 
 - Todo se puede hacer con controles visibles, sin necesidad de arrastrar.
-- Con «reducir movimiento» activado en el sistema, las animaciones se desactivan.
+- Con «reducir movimiento» activado en el sistema, las animaciones se desactivan
+  y las demostraciones solo se inician a mano.
 - Las vistas son diálogos nativos: atrapan el foco y se cierran con Esc.
 - Los cambios de horario, avance, metas y cifras se anuncian a lectores de pantalla.
