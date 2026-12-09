@@ -21,8 +21,11 @@ const revisar = (cond, txt) => {
 };
 
 const FOCAL = {
-  portada: '#carrusel', gancho: '#mesa', problema: '#problema .tres', medicion: '#fichaObs', demo: '#app',
-  simulador: '#modelo .simulador', preguntas: '#modelo .tarjetas-piloto', peticion: '#piloto .peticiones', frank: '#frank .frank-chat'
+  portada: '#carrusel', gancho: '#mesa', encuesta: '#encuestaFicha', cuaternario: '#cuaternario .tres',
+  identidad: '#marcaTablero', lienzo: '#lienzoTablero', comunicar: '#comunicarCuerpo', demo: '#app', proceso: '#ciclo',
+  integracion: '#integracionCuerpo', reglas: '#reglasCuerpo', errores: '#pasosError', simulador: '#modelo .simulador',
+  responsabilidad: '#fsn', materias: '#materiasMapa', reflexion: '#reflexiones',
+  frank: '#reglas .frank-chat'
 };
 
 function monitor() {
@@ -127,13 +130,13 @@ async function cierreLimpio(pg, txt) {
     /* ---------- 1 · Bajar lentamente, deteniéndose a leer ---------- */
     console.log(`\n${disp} · bajar lentamente`);
     let pg = await nuevaPagina(nav, movil);
-    const orden = ['gancho', 'problema', 'medicion', 'demo', 'simulador', 'preguntas', 'peticion', 'frank'];
+    const orden = ['gancho', 'encuesta', 'cuaternario', 'identidad', 'lienzo', 'comunicar', 'demo', 'proceso', 'integracion', 'reglas', 'errores', 'simulador', 'responsabilidad', 'materias', 'reflexion'];
     const resultado = {};
     for (const id of orden) {
       await hastaVer(pg, movil, FOCAL[id], .5, 50, 110);
       await hasta(pg, async () => ['terminada'].includes(await estadoDe(pg, id)), id === 'demo' ? 70000 : 25000, 250);
       // si su último contenido queda más abajo, el profesor sigue bajando un poco
-      if (await estadoDe(pg, id) !== 'terminada') { await bajar(pg, movil, 260, 40, 140); await hasta(pg, async () => await estadoDe(pg, id) === 'terminada', 15000, 250); }
+      for (let k = 0; k < 5 && await estadoDe(pg, id) !== 'terminada'; k++) { await bajar(pg, movil, 220, 40, 140); await hasta(pg, async () => await estadoDe(pg, id) === 'terminada', 9000, 250); }
       resultado[id] = await estadoDe(pg, id);
     }
     revisar(Object.values(resultado).every(e => e === 'terminada'), `cada demostración termina mientras se lee (${Object.entries(resultado).map(([k, v]) => k + ':' + v).join(', ')})`);
@@ -142,7 +145,7 @@ async function cierreLimpio(pg, txt) {
     revisar(tarde.length === 0, `cada una arrancó con su panel en la zona central${tarde.length ? ' → ' + tarde.map(([k, v]) => `${k} ${v.central.toFixed(2)}`).join(', ') : ''}`);
     revisar(await texto(pg, '#simN') === '100' && await pg.evaluate(() => LAPSO.horario()[0].id === 'ejercicios'), 'el plan quedó con «Resolver ejercicios» primero y el simulador en 100');
     const botones = await pg.evaluate(() => LAPSO.demos().filter(d => d.boton === 'Repetir').map(d => d.id));
-    revisar(['demo', 'simulador', 'frank'].every(id => botones.includes(id)), `al terminar queda «Repetir» (${botones.join(', ')})`);
+    revisar(['demo', 'simulador', 'reglas', 'reflexion'].every(id => botones.includes(id)), `al terminar queda «Repetir» (${botones.join(', ')})`);
     revisar(await pg.$eval('#mesa', e => e.dataset.fase) === '2' && await texto(pg, '#btnReunir') === 'Repetir la escena', 'el gancho ofrece su propio «Repetir la escena»');
     await cierreLimpio(pg, 'bajar lentamente');
 
@@ -162,16 +165,16 @@ async function cierreLimpio(pg, txt) {
     await cierreLimpio(pg, 'desplazamiento continuo');
 
     /* ---------- 2 · Bajar rápido hasta Frank ---------- */
-    console.log(`\n${disp} · bajar rápido hasta Frank`);
+    console.log(`\n${disp} · bajar rápido hasta Frank (lámina de Samuel)`);
     pg = await nuevaPagina(nav, movil);
     const destino = await pg.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; }, FOCAL.frank);
     for (let y = 0; y < destino; y += 700) { if (movil) await irA(pg, Math.min(y + 700, destino)); else await pg.mouse.wheel(0, Math.min(700, destino - y)); await pausa(pg, 35); }
     await centrar(pg, FOCAL.frank);
     await pausa(pg, 400);
     const tras = await pg.evaluate(() => LAPSO.demos());
-    revisar(tras.filter(d => d.id !== 'frank' && d.id !== 'portada').every(d => d.estado === 'nueva' || d.estado === 'pausada'), `ninguna demostración intermedia terminó sin ser vista (${tras.map(d => d.id + ':' + d.estado).join(', ')})`);
-    revisar(await activa(pg) === 'frank', 'la activa es Frank');
-    revisar(await pg.evaluate(() => [...document.querySelectorAll('.mo-oculto')].every(el => el.closest('#frank'))), 'el contenido que quedó atrás está completo y legible');
+    revisar(tras.filter(d => d.id !== 'reglas' && d.id !== 'portada').every(d => d.estado === 'nueva' || d.estado === 'pausada'), `ninguna demostración intermedia terminó sin ser vista (${tras.map(d => d.id + ':' + d.estado).join(', ')})`);
+    revisar(await activa(pg) === 'reglas', 'la activa es la de Frank (reglas o IA)');
+    revisar(await pg.evaluate(() => [...document.querySelectorAll('.mo-oculto')].every(el => el.closest('#reglas'))), 'el contenido que quedó atrás está completo y legible');
     let tPregunta = 0, tRespuesta = 0;
     const t0 = Date.now();
     await hasta(pg, async () => {
@@ -181,8 +184,8 @@ async function cierreLimpio(pg, txt) {
       return tRespuesta > 0;
     }, 20000, 100);
     revisar(tPregunta > 0 && tRespuesta - tPregunta >= 900, `Frank: primero aparece la pregunta (${(tPregunta / 1000).toFixed(1)} s) y después la respuesta (${(tRespuesta / 1000).toFixed(1)} s)`);
-    await hasta(pg, async () => await estadoDe(pg, 'frank') === 'terminada', 10000);
-    revisar((await demos(pg)).frank.boton === 'Repetir', 'Frank termina y ofrece «Repetir»');
+    await hasta(pg, async () => await estadoDe(pg, 'reglas') === 'terminada', 10000);
+    revisar((await demos(pg)).reglas.boton === 'Repetir', 'Frank termina y ofrece «Repetir»');
     await cierreLimpio(pg, 'bajar rápido');
 
     /* ---------- 3 · Volver a una sección anterior ---------- */
@@ -196,7 +199,7 @@ async function cierreLimpio(pg, txt) {
     await hasta(pg, async () => await texto(pg, '#simN') === '15', 8000, 80);
     revisar(await texto(pg, '#simN') === '15', 'luego cambia de 14 a 15 y muestra el nuevo resultado');
     const netoEn15 = await texto(pg, '#simNeto');
-    await centrar(pg, FOCAL.preguntas);
+    await centrar(pg, FOCAL.responsabilidad);
     await pausa(pg, 500);
     revisar(await estadoDe(pg, 'simulador') === 'pausada', 'al bajar a la siguiente parte, el simulador se pausa');
     const n1 = await texto(pg, '#simN');
@@ -207,7 +210,7 @@ async function cierreLimpio(pg, txt) {
     revisar(await estadoDe(pg, 'simulador') === 'corriendo' && +await texto(pg, '#simN') >= +n1, 'al volver, se reanuda desde donde quedó (no vuelve a 10)');
     revisar(await hasta(pg, async () => await estadoDe(pg, 'simulador') === 'terminada', 15000), 'y termina en 100 estudiantes');
     revisar(await texto(pg, '#simN') === '100' && netoEn15.includes('3,60'), `resultado visible (15 → ${netoEn15}; ahora ${await texto(pg, '#simNeto')})`);
-    await centrar(pg, FOCAL.preguntas);
+    await centrar(pg, FOCAL.responsabilidad);
     await pausa(pg, 400);
     await centrar(pg, FOCAL.simulador);
     await pausa(pg, 800);
@@ -306,7 +309,7 @@ async function cierreLimpio(pg, txt) {
     if (movil) {
       console.log(`\n${disp} · título visible, panel todavía abajo`);
       pg = await nuevaPagina(nav, movil);
-      for (const [id, tit] of [['demo', '#historia h2'], ['simulador', '#modelo [data-parte="1"] h2'], ['frank', '#frank h2']]) {
+      for (const [id, tit] of [['demo', '#historia h2'], ['simulador', '#modelo h2'], ['lienzo', '#lienzo h2']]) {
         // el panel empieza al final de la pantalla (su borde superior al 88 %)
         await irA(pg, await pg.evaluate(s => scrollY + document.querySelector(s).getBoundingClientRect().top - innerHeight * .88, FOCAL[id]));
         const y = await pg.evaluate(([s, t]) => {
@@ -334,9 +337,9 @@ async function cierreLimpio(pg, txt) {
   revisar(await hasta(pg, async () => await texto(pg, '#simN') === '15', 9000, 100), 'al pulsarlo, la secuencia se ejecuta (14 → 15)');
   revisar(await hasta(pg, async () => await estadoDe(pg, 'simulador') === 'terminada', 12000), 'y termina en 100 con «Repetir»');
   revisar(await pg.evaluate(() => getComputedStyle(document.querySelector('.cursor-fantasma')).display === 'none'), 'sin cursor animado');
-  await centrar(pg, FOCAL.frank);
+  await centrar(pg, FOCAL.reglas);
   await pausa(pg, 1500);
-  revisar(await estadoDe(pg, 'frank') === 'nueva' && (await demos(pg)).frank.boton === 'Ver demostración', 'Frank tampoco arranca solo y ofrece el botón');
+  revisar(await estadoDe(pg, 'reglas') === 'nueva' && (await demos(pg)).reglas.boton === 'Ver demostración', 'Frank tampoco arranca solo y ofrece el botón');
   await cierreLimpio(pg, 'movimiento reducido');
 
   /* ---------- 8 · Videos: reproducción en silencio dentro de la página ---------- */
@@ -351,10 +354,10 @@ async function cierreLimpio(pg, txt) {
     fs.cpSync(web, path.join(dir, 'web'), { recursive: true, filter: s => !s.includes('_pruebas') });
     execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=25:duration=3', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', path.join(dir, 'web', 'prueba.mp4')], { stdio: 'ignore' });
     const idx = path.join(dir, 'web', 'index.html');
-    fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('<section class="seccion frank"', '<section class="seccion" id="video-prueba" style="padding:30vh 0"><div style="max-width:640px;margin:auto"><video data-demo="video" src="prueba.mp4" width="640" height="360" preload="auto"></video></div></section>\n<section class="seccion frank"'));
+    fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('<section class="seccion lamina reglas frank"', '<section class="seccion" id="video-prueba" style="padding:30vh 0"><div style="max-width:640px;margin:auto"><video data-demo="video" src="prueba.mp4" width="640" height="360" preload="auto"></video></div></section>\n<section class="seccion lamina reglas frank"'));
     if (!fs.readFileSync(idx, 'utf8').includes('video-prueba')) {
       const t = fs.readFileSync(idx, 'utf8');
-      fs.writeFileSync(idx, t.replace(/(<section[^>]*id="frank")/, '<section class="seccion" id="video-prueba" style="padding:30vh 0"><div style="max-width:640px;margin:auto"><video data-demo="video" src="prueba.mp4" width="640" height="360" preload="auto"></video></div></section>\n$1'));
+      fs.writeFileSync(idx, t.replace(/(<section[^>]*id="reglas")/, '<section class="seccion" id="video-prueba" style="padding:30vh 0"><div style="max-width:640px;margin:auto"><video data-demo="video" src="prueba.mp4" width="640" height="360" preload="auto"></video></div></section>\n$1'));
     }
     const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mp4': 'video/mp4', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
     const srv = http.createServer((req, res) => {
@@ -380,7 +383,7 @@ async function cierreLimpio(pg, txt) {
       revisar(await pg.evaluate(() => { const v = document.querySelector('video[data-demo]'); return v.muted && v.playsInline && v.hasAttribute('playsinline') && !v.autoplay; }), `${disp}: el video queda en silencio y dentro de la página (playsinline)`);
       await centrar(pg, '#video-prueba video');
       revisar(await hasta(pg, () => pg.evaluate(() => { const v = document.querySelector('video[data-demo]'); return !v.paused && v.currentTime > .3; }), 5000), `${disp}: arranca al llegar a la zona central`);
-      await centrar(pg, FOCAL.frank);
+      await centrar(pg, FOCAL.reglas);
       await pausa(pg, 300);
       const tv = await pg.evaluate(() => document.querySelector('video[data-demo]').currentTime);
       await pausa(pg, 1000);

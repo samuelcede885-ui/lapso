@@ -1,7 +1,7 @@
 /* =========================================================
-   Lapso · Web de presentación para docentes
-   Sigue el guion: gancho, problema, prototipo, modelo financiero,
-   petición y cierre con Frank. Todo funciona en el navegador
+   Lapso · Proyecto de aprendizaje
+   Sigue el guion: origen, identidad, diseño, tecnología, finanzas
+   y reflexión en inglés. Todo funciona en el navegador
    con datos de ejemplo locales.
    ========================================================= */
 (() => {
@@ -1002,49 +1002,43 @@
   });
 
   /* ---------------------------------------------------------
-     2 · Problema: ficha de observación con cronómetro
+     01 · Encuesta a estudiantes (respuesta de ejemplo)
      --------------------------------------------------------- */
-  const cronoNum = $('#cronoNum');
-  const btnCrono = $('#btnCrono');
-  const obsResultado = $('#obsResultado');
-  let crono = { modo: 'listo', ini: 0, seg: 0, t: null };
+  const encResultado = $('#encResultado');
+  function pintarEncuesta() {
+    const n = $$('.enc-pregunta').filter(f => $$('[data-enc]', f).some(c => c.checked)).length;
+    encResultado.innerHTML = `Preguntas respondidas: <strong>${n} de 2</strong>`;
+  }
+  function reiniciarEncuesta() {
+    $$('[data-enc]').forEach(c => { c.checked = false; });
+    pintarEncuesta();
+  }
+  $$('[data-enc]').forEach(c => c.addEventListener('change', pintarEncuesta));
 
-  function pintarObs() {
-    const n = $$('[data-obs]').filter(c => c.checked).length;
-    const tiempo = crono.modo === 'parado' ? `Tiempo: <strong>${mmss(crono.seg)}</strong> · ` : '';
-    obsResultado.innerHTML = `${tiempo}Datos correctos: <strong>${n} de 3</strong>`;
+  /* ---------------------------------------------------------
+     04 · Reglas y operaciones: el promedio se calcula sin IA
+     --------------------------------------------------------- */
+  const btnPromedio = $('#btnPromedio');
+  const promedioRes = $('#promedioRes');
+  const NOTAS_PROMEDIO = [14, 16, 12];
+  let promedioHecho = false;
+  function pintarPromedio() {
+    const v = NOTAS_PROMEDIO.reduce((s, n) => s + n, 0) / NOTAS_PROMEDIO.length;
+    promedioRes.innerHTML = promedioHecho ? `= <strong>${String(Math.round(v * 10) / 10).replace('.', ',')}</strong>` : '= <strong>?</strong>';
+    $('#promedio').classList.toggle('hecho', promedioHecho);
+    btnPromedio.textContent = promedioHecho ? 'Calcular de nuevo' : 'Calcular promedio';
   }
-  function pintarCrono() {
-    cronoNum.textContent = mmss(crono.seg);
-    btnCrono.textContent = crono.modo === 'listo' ? 'Iniciar' : crono.modo === 'corriendo' ? 'Detener' : 'Nueva medición';
-    btnCrono.classList.toggle('btn-azul', crono.modo === 'corriendo');
-    btnCrono.classList.toggle('btn-tinta', crono.modo !== 'corriendo');
-    pintarObs();
+  function reiniciarPromedio() { promedioHecho = false; pintarPromedio(); }
+  function calcularPromedio() {
+    promedioHecho = true;
+    pintarPromedio();
+    const r = $('#promedio');
+    r.classList.toggle('calcula', false); void r.offsetWidth; r.classList.toggle('calcula', true);
+    anunciar('Promedio de Física: 14. Se calcula con una operación, sin inteligencia artificial.');
   }
-  function reiniciarCrono() {
-    clearInterval(crono.t);
-    crono = { modo: 'listo', ini: 0, seg: 0, t: null };
-    $$('[data-obs]').forEach(c => { c.checked = false; });
-    pintarCrono();
-  }
-  btnCrono.addEventListener('click', () => {
-    if (crono.modo === 'listo') {
-      crono.modo = 'corriendo';
-      crono.ini = Date.now();
-      crono.t = setInterval(() => { crono.seg = (Date.now() - crono.ini) / 1000; cronoNum.textContent = mmss(crono.seg); }, 250);
-      anunciar('Cronómetro iniciado.');
-    } else if (crono.modo === 'corriendo') {
-      clearInterval(crono.t);
-      crono.seg = (Date.now() - crono.ini) / 1000;
-      crono.modo = 'parado';
-      anunciar(`Tiempo: ${mmss(crono.seg)}.`);
-    } else {
-      reiniciarCrono();
-      return;
-    }
-    pintarCrono();
+  btnPromedio.addEventListener('click', () => {
+    if (promedioHecho) { reiniciarPromedio(); requestAnimationFrame(calcularPromedio); } else calcularPromedio();
   });
-  $$('[data-obs]').forEach(c => c.addEventListener('change', pintarObs));
 
   /* ---------------------------------------------------------
      4 · Modelo financiero: simulador de punto de equilibrio
@@ -1186,7 +1180,8 @@
     if (expo !== null && PARADAS[expo].paso) estado.paso = PARADAS[expo].paso;
     if (hoja.open) hoja.close();
     pararSesion(true);
-    reiniciarCrono();
+    reiniciarEncuesta();
+    reiniciarPromedio();
     faseGancho(0);
     reiniciarFrank();
     fijarSim(N_INICIAL, false);
@@ -1202,31 +1197,51 @@
      --------------------------------------------------------- */
   const PARADAS = [
     { sec: 'inicio', nombre: 'Lapso', quien: 'Equipo Lapso', t: 'Antes de empezar',
-      notas: ['Cada parada se anima sola al llegar, de principio a fin. → la completa o avanza; ← vuelve.', 'R repite la animación · A la apaga · N guion · Esc sale.'] },
-    { sec: 'gancho', nombre: 'Gancho', quien: 'José González', t: '0:00–1:00',
-      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Solo: el reloj baja a 30:00 mientras aparecen las pistas.', 'Luego, solo, lo reúne todo en Lapso: de esa escena nace Lapso.'] },
-    { sec: 'problema', parte: '1', nombre: 'El problema', quien: 'Alana', t: '1:00–2:00',
-      notas: ['Señala la fecha y la guía: ninguna dice qué hacer hoy.', 'Con otra entrega, se deja para el final lo que más cuesta.', 'Lo conocemos; falta averiguar cuánto ocurre y cuánto tiempo se pierde.'] },
-    { sec: 'problema', parte: '2', nombre: 'Lo que vamos a medir', quien: 'José González', t: '2:00–2:30',
-      notas: ['Solo: corre el cronómetro y se marcan fecha y rato; los temas quedan mal.', 'Medimos el tiempo y si los tres datos quedaron correctos.', 'Rápido pero con el tema equivocado: el problema sigue ahí.'] },
-    { sec: 'historia', paso: 1, nombre: 'Demo · La evaluación', quien: 'Clover', t: '2:30',
-      notas: ['Mañana a las 9:00, vale 20 %.', 'Solo: se abre la guía con velocidad y aceleración.'] },
-    { sec: 'historia', paso: 2, nombre: 'Demo · El plan', quien: 'Clover',
-      notas: ['De 4:00 a 4:35: 15 min de fórmulas y 20 de práctica.', 'Ayer expliqué las fórmulas, pero elegí mal en un problema.', 'Solo: «Resolver ejercicios» sube; la guía pasa a las 4:20 y sigo terminando a las 4:35.'] },
-    { sec: 'historia', paso: 3, nombre: 'Demo · El avance', quien: 'Tú',
-      notas: ['Solo: se marca «Resolver ejercicios»; la semana pasa de 9 a 10 de 12.', 'Esa cifra cuenta tareas terminadas.'] },
-    { sec: 'historia', paso: 4, nombre: 'Demo · Calificaciones', quien: 'Tú',
-      notas: ['Para saber cómo voy en Física, consulto mis notas.', 'Solo: la meta sube de 13 a 15 y aparece la nota necesaria: 15,5.', 'Semana ocupada no es lo mismo que semana en la que mejoré.'] },
-    { sec: 'historia', paso: 5, nombre: 'Demo · Focus', quien: 'Tú', t: 'hasta 5:00',
-      notas: ['Materia y tema; los materiales están a mano.', 'Solo: inicia la sesión y responde a = Δv / Δt y luego 30 m/s.', 'Recuerdo la fórmula, pero confundo Δv con la velocidad final.'] },
-    { sec: 'modelo', parte: '1', nombre: 'Modelo financiero', quien: 'José González → Alana', t: '5:00–6:00',
-      notas: ['José. Solo: 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana. Luego, solo, el simulador llega a 100: 599 − 150 = 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
-    { sec: 'modelo', parte: '2', nombre: 'Lo que mediría el piloto', quien: 'Alana', t: '6:00–7:00',
-      notas: ['Costo real: registrar el consumo de cada cuenta.', 'Precio: preguntar por separado a los representantes.', 'Probar por curiosidad no es lo mismo que volver para otra materia.'] },
-    { sec: 'piloto', nombre: 'Nuestra petición', quien: 'José González', t: '7:00–7:30',
-      notas: ['Autorizar un piloto con dos a cinco estudiantes.', 'Elegir juntos una evaluación; compararemos tiempo y exactitud.', 'Hoy: registros manuales. Conexión con Quanta: pendiente.'] },
-    { sec: 'frank', nombre: 'Cierre con Frank', quien: 'Susana → Tú', t: '7:30–8:00',
-      notas: ['Susana lee la escena en inglés.', 'Luego, solo, pregunta a Frank «¿Qué repaso hoy?» y aparece su respuesta.', 'Cierra: «Con su apoyo… Gracias.»'] }
+      notas: ['8:00 en total: 6:30 en español y 1:30 en inglés.', 'Cada parada se anima sola al llegar. → la completa o avanza; ← vuelve.', 'R repite la animación · A la apaga · N guion · Esc sale.'] },
+    // 01 · José González · Origen e investigación
+    { sec: 'gancho', nombre: 'Origen', quien: 'José González', t: '0:00–0:25',
+      notas: ['Buscábamos una problemática de nuestro entorno que pudiéramos resolver con tecnología.', 'Una situación que conocemos: organizar evaluaciones, pendientes y sesiones de estudio.', 'Solo: se busca la información en tres lugares y luego Lapso la reúne.'] },
+    { sec: 'encuesta', nombre: 'Una necesidad real', quien: 'José González', t: '0:25–0:50',
+      notas: ['Antes de desarrollar, identificar una necesidad real y conocer a quienes la usarían.', 'Una idea puede parecernos buena, pero eso no significa que otros la necesiten.', 'Solo: se marca una respuesta de ejemplo a la encuesta.'] },
+    { sec: 'cuaternario', nombre: 'Sector cuaternario', quien: 'José González', t: '0:50–1:15',
+      notas: ['GHC: sector cuaternario, porque trabaja con tecnología, información y conocimiento.', 'El desarrollo económico también se impulsa con innovación y servicios digitales.', 'Punto de partida: nuestro colegio, antes de otras instituciones.'] },
+    // 02 · Alana Romero · Identidad y comunicación
+    { sec: 'identidad', nombre: 'Identidad visual', quien: 'Alana Romero', t: '1:15–1:40',
+      notas: ['Una marca no es solo un nombre y un logotipo: transmite valores y lo que la diferencia.', 'Colores, tipografía y elementos gráficos: organización, modernidad y confianza.', 'Cada decisión de diseño tiene una razón y es coherente en toda la app.'] },
+    { sec: 'lienzo', nombre: 'Lean Canvas', quien: 'Alana Romero', t: '1:40–2:05',
+      notas: ['Clientes, problema, solución, ingresos, costos y propuesta de valor.', 'Solo: el lienzo se llena y se unen problema y solución.', 'Relacionamos las necesidades de los estudiantes con las funciones.'] },
+    { sec: 'comunicar', nombre: 'Comunicar', quien: 'Alana Romero', t: '2:05–2:30',
+      notas: ['Castellano: ethos, pathos y logos.', 'Conectar con el público, generar confianza y respaldar con datos.', 'Inglés: vocabulario empresarial para un público internacional.'] },
+    // 03 · Clover Brito · Diseño y desarrollo
+    { sec: 'historia', paso: 1, nombre: 'App · La evaluación', quien: 'Clover Brito', t: '2:30',
+      notas: ['Crear una app no es solo que se vea bien: debe ser fácil de usar.', 'Cada función tiene un propósito.', 'Solo: se abre la guía de la prueba.'] },
+    { sec: 'historia', paso: 2, nombre: 'App · El planificador', quien: 'Clover Brito',
+      notas: ['Replanteamos la agenda y el planificador para que fuera sencillo.', 'Solo: «Resolver ejercicios» sube al primer lugar y las horas se ajustan.', 'Tener muchas funciones no sirve si el usuario no sabe usarlas.'] },
+    { sec: 'historia', paso: 3, nombre: 'App · Pendientes', quien: 'Clover Brito',
+      notas: ['Las actividades pendientes.', 'Solo: se marca la tarea y la semana pasa de 9 a 10 de 12.'] },
+    { sec: 'historia', paso: 4, nombre: 'App · Calificaciones', quien: 'Clover Brito',
+      notas: ['Calificaciones y simulador de notas.', 'Solo: la meta sube de 13 a 15 y aparece la nota necesaria.', 'Organizar la información y destacar los datos más importantes.'] },
+    { sec: 'historia', paso: 5, nombre: 'App · Focus', quien: 'Clover Brito', t: 'hasta 3:30',
+      notas: ['Sesión de estudio con sus materiales.', 'Solo: inicia la sesión y responde el cuestionario.'] },
+    { sec: 'proceso', nombre: 'Crear, evaluar, mejorar', quien: 'Clover Brito', t: '3:30–3:50',
+      notas: ['Experiencia de usuario, interfaces y desarrollo de software.', 'Una app puede parecer terminada y todavía tener errores.', 'Desarrollar es un proceso constante de creación, evaluación y mejora.'] },
+    // 04 · Samuel Cedeño · Tecnología e integración
+    { sec: 'integracion', nombre: 'Integración con Quanta', quien: 'Samuel Cedeño', t: '3:50–4:20',
+      notas: ['Uno de nuestros mayores retos: la integración con Quanta.', 'Entender sus datos, verificarlos y proteger la información personal.', 'Hay avances en la importación; seguimos trabajando. Conectar no garantiza que todo llegue bien.'] },
+    { sec: 'reglas', nombre: 'Reglas o IA', quien: 'Samuel Cedeño', t: '4:20–4:50',
+      notas: ['Automatización, inteligencia artificial y bases de datos.', 'Solo: el promedio se calcula con una operación, sin IA.', 'Luego, solo, Frank responde por dónde empezar. Usar IA sin necesidad aumenta los costos.'] },
+    { sec: 'errores', nombre: 'Cuando algo falla', quien: 'Samuel Cedeño', t: '4:50–5:10',
+      notas: ['Identificar el origen, probar soluciones y verificar que nada más se afecte.', 'La tecnología requiere creatividad, paciencia y pensamiento lógico.'] },
+    // 05 · Susana · Viabilidad financiera y responsabilidad
+    { sec: 'modelo', nombre: 'Modelo financiero', quien: 'Susana', t: '5:10–5:45',
+      notas: ['Matemática: porcentajes, funciones y proyecciones.', 'USD 75 fijos al mes, USD 0,75 por usuario y suscripción de USD 5,99.', 'Solo: 14 y luego 15 suscriptores superan el punto de equilibrio técnico. Ingresos no es lo mismo que lo que queda.'] },
+    { sec: 'responsabilidad', nombre: 'Responsabilidad', quien: 'Susana', t: '5:45–6:15',
+      notas: ['FSN: formalización, propiedad intelectual, obligaciones tributarias y responsabilidad social.', 'Trabajar con información académica implica proteger la privacidad de los estudiantes.'] },
+    { sec: 'materias', nombre: 'Varias materias', quien: 'Susana', t: '6:15–6:30',
+      notas: ['El proyecto combinó conocimientos de distintas materias.', 'Pasa al inglés: lo que significa llevar estos aprendizajes a la práctica.'] },
+    // 06 · Reflexión en inglés
+    { sec: 'reflexion', nombre: 'Reflection', quien: 'Todo el equipo', t: '6:30–8:00',
+      notas: ['José: mira al público.', 'Alana: señala al equipo.', 'Clover: habla despacio.', 'Samuel: tono seguro.', 'Susana: contacto visual; pausa al final. «Thank you.»'] }
   ];
 
   const barraExpo = $('#expo');
@@ -1675,7 +1690,7 @@
      preparar: deja la parte como al empezar.
      golpes: tiempos de la animación; se encadenan solos. */
   const COREOGRAFIA = [
-    { // 1 · Portada: el carrusel se pasea por las funciones
+    { // 0 · Portada: el carrusel se pasea por las funciones
       golpes: [async c => {
         await esperar(c, 1300);
         for (const i of [3, 4, 1, 0]) { irA(i, { anunciarlo: false }); await esperar(c, 1050); }
@@ -1683,7 +1698,7 @@
       }],
       completar: () => irA(2, { anunciarlo: false })
     },
-    { // 2 · Gancho
+    { // 1 · José · Origen: buscar la información en tres lugares, luego Lapso la reúne
       preparar: () => faseGancho(0),
       golpes: [
         async c => {
@@ -1699,32 +1714,70 @@
         async c => { await clic(c, btnReunir, { despues: 600 }); destacar(reloj); }
       ]
     },
-    { // 3 · El problema
-      preparar: () => ocultarPiezas('#problema [data-parte="1"] .tres-col, #problema [data-parte="1"] .seccion-frase'),
+    { // 2 · José · La encuesta: se marca una respuesta de ejemplo
+      preparar: () => reiniciarEncuesta(),
+      golpes: [async c => {
+        await esperar(c, 900);
+        await clic(c, $('[data-enc="sesiones"]'), { despues: 500 });
+        await clic(c, $('[data-enc="evaluaciones"]'), { despues: 700 });
+        await clic(c, $('[data-enc="plan"]'), { despues: 600 });
+        await llevarCursor(c, encResultado, .5, .5);
+        destacar(encResultado);
+      }],
+      completar: () => { ['sesiones', 'evaluaciones', 'plan'].forEach(k => { $(`[data-enc="${k}"]`).checked = true; }); pintarEncuesta(); }
+    },
+    { // 3 · José · Sector cuaternario
+      preparar: () => ocultarPiezas('#cuaternario .tres-col, #cuaternario .seccion-frase, #cuaternario .partida'),
       golpes: [async c => {
         await esperar(c, 700);
-        await revelarEnOrden(c, '#problema [data-parte="1"] .tres-col', 650);
-        destacar($('#problema .tres-vacia'));
+        await revelarEnOrden(c, '#cuaternario .tres-col', 650);
+        destacar($('#cuaternario .tres-vacia'));
         await esperar(c, 900);
-        await revelarEnOrden(c, '#problema [data-parte="1"] .seccion-frase');
+        await revelarEnOrden(c, '#cuaternario .seccion-frase', 700);
+        await revelarEnOrden(c, '#cuaternario .partida');
+        destacar($('#cuaternario .partida'));
       }]
     },
-    { // 4 · Lo que vamos a medir
-      preparar: () => reiniciarCrono(),
+    { // 4 · Alana · Identidad visual
+      preparar: () => ocultarPiezas('#marcaTablero .mt, #identidad .valor'),
       golpes: [async c => {
-        await esperar(c, 900);
-        await clic(c, btnCrono);
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#marcaTablero .mt', 600);
+        await esperar(c, 300);
+        for (const v of $$('#identidad .valor')) {
+          if (!v.classList.contains('mo-oculto')) continue;
+          await hastaQue(c, () => !porLlegar(v));
+          revelar(c, v);
+          destacar(v);
+          await esperar(c, 550);
+        }
+      }]
+    },
+    { // 5 · Alana · Lean Canvas: se llena el lienzo y se unen problema y solución
+      preparar: () => { $('#lienzoTablero').classList.toggle('enlazado', false); ocultarPiezas('#lienzoTablero .celda'); },
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#lienzoTablero .celda', 650);
         await esperar(c, 500);
-        await clic(c, $('[data-obs="fecha"]'));
+        await llevarCursor(c, $('[data-celda="problema"]'), .5, .6);
+        destacar($('[data-celda="problema"]'));
+        await esperar(c, 600);
+        await llevarCursor(c, $('[data-celda="solucion"]'), .5, .6);
+        $('#lienzoTablero').classList.toggle('enlazado', true);
+        destacar($('[data-celda="solucion"]'));
+      }],
+      completar: () => $('#lienzoTablero').classList.toggle('enlazado', true)
+    },
+    { // 6 · Alana · Ethos, pathos, logos y vocabulario
+      preparar: () => ocultarPiezas('#comunicarCuerpo .ret, #comunicarCuerpo .palabras li'),
+      golpes: [async c => {
         await esperar(c, 700);
-        await clic(c, $('[data-obs="rato"]'));
-        await esperar(c, 900);
-        await clic(c, btnCrono, { despues: 500 });
-        await llevarCursor(c, $('.obs-nota'), .3, .5);
-        destacar(obsResultado);
+        await revelarEnOrden(c, '#comunicarCuerpo .ret', 750);
+        await esperar(c, 300);
+        await revelarEnOrden(c, '#comunicarCuerpo .palabras li', 260);
       }]
     },
-    { // 5 · Demo: la evaluación
+    { // 7 · Clover · App: la evaluación
       preparar: () => { estado.guiaAbierta = false; pintarGuia(); },
       golpes: [async c => {
         await esperar(c, 900);
@@ -1736,7 +1789,7 @@
       }],
       completar: () => { estado.guiaAbierta = true; pintarGuia(); reencajar(); }
     },
-    { // 6 · Demo: el plan
+    { // 8 · Clover · App: el planificador
       preparar: () => {
         estado.orden = ['guia', 'ejercicios'];
         estado.hechas = { guia: false, ejercicios: false };
@@ -1754,7 +1807,7 @@
       }],
       completar: () => { if (estado.orden[0] !== 'ejercicios') { asegurarEjerciciosPrimero(); destellar(); } }
     },
-    { // 7 · Demo: el avance
+    { // 9 · Clover · App: pendientes
       preparar: () => {
         asegurarEjerciciosPrimero();
         estado.hechas = { guia: false, ejercicios: false };
@@ -1768,7 +1821,7 @@
       }],
       completar: () => { estado.hechas.ejercicios = true; pintarTareas(); pintarIndicadores(); }
     },
-    { // 8 · Demo: calificaciones
+    { // 10 · Clover · App: calificaciones y simulador de notas
       preparar: () => { estado.meta = 13; pintarMeta(); },
       golpes: [async c => {
         await esperar(c, 900);
@@ -1782,7 +1835,7 @@
       }],
       completar: () => { estado.meta = 15; pintarMeta(); }
     },
-    { // 9 · Demo: Focus
+    { // 11 · Clover · App: Focus
       preparar: () => { estado.quiz = { 1: null, 2: null }; pararSesion(true); pintarQuiz(); },
       golpes: [async c => {
         await esperar(c, 900);
@@ -1797,7 +1850,54 @@
         estado.quiz = { 1: 'ok', 2: 'final' }; pintarQuiz();
       }
     },
-    { // 10 · Modelo financiero: de 14 a 15 estudiantes, y luego 100
+    { // 12 · Clover · Crear, evaluar, mejorar
+      preparar: () => { $$('#ciclo .ciclo-nodo').forEach(n => n.classList.toggle('activo', false)); $('#ciclo').classList.toggle('gira', false); },
+      golpes: [async c => {
+        await esperar(c, 800);
+        for (const n of $$('#ciclo .ciclo-nodo')) {
+          await hastaQue(c, () => seVe(n));
+          n.classList.toggle('activo', true);
+          destacar(n);
+          await esperar(c, 750);
+        }
+        $('#ciclo').classList.toggle('gira', true);
+        await esperar(c, 1300);
+        destacar($('#ciclo .ciclo-centro'));
+      }],
+      completar: () => { $$('#ciclo .ciclo-nodo').forEach(n => n.classList.toggle('activo', true)); $('#ciclo').classList.toggle('gira', true); }
+    },
+    { // 13 · Samuel · Integración con Quanta
+      preparar: () => ocultarPiezas('#integracionCuerpo .flujo-paso, #integracionCuerpo .importa-fila'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#integracionCuerpo .flujo-paso', 520);
+        await esperar(c, 400);
+        await revelarEnOrden(c, '#integracionCuerpo .importa-fila', 700);
+        await llevarCursor(c, $('.importa-revisar .importa-ok'), .5, .5);
+        destacar($('.importa-revisar'));
+      }]
+    },
+    { // 14 · Samuel · Reglas o IA: el promedio sin IA, y luego Frank
+      preparar: () => { reiniciarPromedio(); reiniciarFrank(); },
+      golpes: [
+        async c => {
+          await esperar(c, 900);
+          await clic(c, btnPromedio, { despues: 600 });
+          await llevarCursor(c, promedioRes, .5, .5);
+          destacar(promedioRes);
+        },
+        async c => { await preguntarAFrank(c); }
+      ],
+      completar: golpe => { if (golpe === 0 && !promedioHecho) calcularPromedio(); }
+    },
+    { // 15 · Samuel · Cuando algo falla
+      preparar: () => ocultarPiezas('#pasosError .tp'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#pasosError .tp', 850);
+      }]
+    },
+    { // 16 · Susana · Modelo financiero: de 14 a 15 suscriptores, y luego 100
       preparar: () => fijarSim(N_INICIAL, false),
       golpes: [
         async c => {
@@ -1819,34 +1919,33 @@
       ],
       completar: golpe => fijarSim(golpe === 0 ? 15 : 100, false)
     },
-    { // 11 · Lo que mediría el piloto
-      preparar: () => ocultarPiezas('#modelo .tp, #modelo .decision'),
+    { // 17 · Susana · Responsabilidad
+      preparar: () => ocultarPiezas('#fsn .tp, #responsabilidad .privacidad'),
       golpes: [async c => {
         await esperar(c, 700);
-        await revelarEnOrden(c, '#modelo .tp', 900);
-        await revelarEnOrden(c, '#modelo .decision');
-      }]
-    },
-    { // 12 · Nuestra petición
-      preparar: () => ocultarPiezas('#piloto .peticion, #piloto .comparar, #piloto .comparar-fila, #piloto .estado-actual li'),
-      golpes: [async c => {
-        await esperar(c, 700);
-        await revelarEnOrden(c, '#piloto .peticion', 800);
-        await revelarEnOrden(c, '#piloto .comparar, #piloto .comparar-fila', 450);
+        await revelarEnOrden(c, '#fsn .tp', 650);
         await esperar(c, 300);
-        await revelarEnOrden(c, '#piloto .estado-actual li', 500);
+        await revelarEnOrden(c, '#responsabilidad .privacidad');
+        destacar($('#responsabilidad .privacidad'));
       }]
     },
-    { // 13 · Cierre con Frank
-      preparar: () => { reiniciarFrank(); ocultarPiezas('#frank .ingles, #frank .gracias'); },
-      golpes: [
-        async c => { await esperar(c, 700); await revelarEnOrden(c, '#frank .ingles'); },
-        async c => {
-          await preguntarAFrank(c);
-          await esperar(c, 900);
-          await revelarEnOrden(c, '#frank .gracias');
-        }
-      ]
+    { // 18 · Susana · Varias materias
+      preparar: () => ocultarPiezas('#materiasMapa .mm:not(.mm-centro), #materias .seccion-frase'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#materiasMapa .mm:not(.mm-centro)', 550);
+        await esperar(c, 500);
+        await revelarEnOrden(c, '#materias .seccion-frase');
+      }]
+    },
+    { // 19 · Reflexión en inglés
+      preparar: () => ocultarPiezas('#reflexiones .rf, #gracias'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#reflexiones .rf', 900);
+        await esperar(c, 500);
+        await revelarEnOrden(c, '#gracias');
+      }]
     }
   ];
 
@@ -1968,15 +2067,22 @@
      En la página: una demostración por panel
      --------------------------------------------------------- */
   const DEMOS = [
-    { id: 'portada', paradas: [0], focal: ['#carrusel'], anfitrion: '#carrusel', esquina: 'arriba-der' },
+    { id: 'portada', paradas: [0], focal: ['#carrusel'], anfitrion: '#carrusel', esquina: 'arriba-der', umbral: .4 },  // al abrir, el carrusel queda bajo el texto de la portada
     { id: 'gancho', paradas: [1], focal: ['#reloj', '#mesa'], anfitrion: '#mesa', esquina: null },   // usa su propio «Repetir la escena»
-    { id: 'problema', paradas: [2], focal: ['#problema [data-parte="1"] .tres'], anfitrion: '#problema [data-parte="1"] .tres', esquina: 'fuera-der' },
-    { id: 'medicion', paradas: [3], focal: ['#fichaObs'], anfitrion: '#fichaObs', esquina: 'arriba-der' },
-    { id: 'demo', paradas: [4, 5, 6, 7, 8], focal: ['#app'], anfitrion: '#app', esquina: 'fuera-der' },
-    { id: 'simulador', paradas: [9], focal: ['#modelo .simulador'], anfitrion: '#modelo .simulador', esquina: 'fuera-der' },
-    { id: 'preguntas', paradas: [10], focal: ['#modelo .tarjetas-piloto'], anfitrion: '#modelo .tarjetas-piloto', esquina: 'fuera-der' },
-    { id: 'peticion', paradas: [11], focal: ['#piloto .peticiones', '#piloto .comparar'], anfitrion: '#piloto .peticiones', esquina: 'fuera-der' },
-    { id: 'frank', paradas: [12], focal: ['#frank .frank-chat'], anfitrion: '#frank .frank-chat', esquina: 'abajo-izq' }
+    { id: 'encuesta', paradas: [2], focal: ['#encuestaFicha'], anfitrion: '#encuestaFicha', esquina: 'fuera-der' },
+    { id: 'cuaternario', paradas: [3], focal: ['#cuaternario .tres'], anfitrion: '#cuaternario .tres', esquina: 'fuera-der' },
+    { id: 'identidad', paradas: [4], focal: ['#marcaTablero'], anfitrion: '#marcaTablero', esquina: 'fuera-der' },
+    { id: 'lienzo', paradas: [5], focal: ['#lienzoTablero'], anfitrion: '#lienzoTablero', esquina: 'fuera-der' },
+    { id: 'comunicar', paradas: [6], focal: ['#comunicarCuerpo'], anfitrion: '#comunicarCuerpo', esquina: 'fuera-der' },
+    { id: 'demo', paradas: [7, 8, 9, 10, 11], focal: ['#app'], anfitrion: '#app', esquina: 'fuera-der' },
+    { id: 'proceso', paradas: [12], focal: ['#ciclo'], anfitrion: '#ciclo', esquina: 'fuera-der' },
+    { id: 'integracion', paradas: [13], focal: ['#integracionCuerpo'], anfitrion: '#integracionCuerpo', esquina: 'fuera-der' },
+    { id: 'reglas', paradas: [14], focal: ['#reglasCuerpo'], anfitrion: '#reglasCuerpo', esquina: 'fuera-der' },
+    { id: 'errores', paradas: [15], focal: ['#pasosError'], anfitrion: '#pasosError', esquina: 'fuera-der' },
+    { id: 'simulador', paradas: [16], focal: ['#modelo .simulador'], anfitrion: '#modelo .simulador', esquina: 'fuera-der' },
+    { id: 'responsabilidad', paradas: [17], focal: ['#fsn'], anfitrion: '#fsn', esquina: 'fuera-der' },
+    { id: 'materias', paradas: [18], focal: ['#materiasMapa'], anfitrion: '#materiasMapa', esquina: 'fuera-der' },
+    { id: 'reflexion', paradas: [19], focal: ['#reflexiones'], anfitrion: '#reflexiones', esquina: 'fuera-der' }
   ];
   $$('video[data-demo]').forEach(v => {
     v.muted = true;
@@ -2067,10 +2173,10 @@
         : { d, central: 0, amplia: 0, dist: Infinity };
     });
     const actual = demoActiva && medidas.find(m => m.d === demoActiva);
-    const enZona = medidas.filter(m => m.central >= .6).sort((a, b) => a.dist - b.dist);
+    const enZona = medidas.filter(m => m.central >= (m.d.umbral || .6)).sort((a, b) => a.dist - b.dist);
     let elegida = null;
     // Un pequeño movimiento no cambia de escena: la activa sigue mientras siga a la vista
-    if (actual && actual.amplia >= .35 && (actual.central >= .6 || !enZona.length)) elegida = demoActiva;
+    if (actual && actual.amplia >= .35 && (actual.central >= (actual.d.umbral || .6) || !enZona.length)) elegida = demoActiva;
     else if (enZona.length) elegida = enZona[0].d;
 
     if (elegida && elegida === demoActiva) {
@@ -2345,7 +2451,8 @@
   pintarCalificaciones();
   dibujarGrafico();
   fijarSim(N_INICIAL, false);
-  pintarCrono();
+  pintarEncuesta();
+  pintarPromedio();
   faseGancho(0);
   reiniciarFrank();
   pintarTodo();

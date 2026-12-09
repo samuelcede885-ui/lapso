@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lapso · Presentación para docentes</title>
-<meta name="description" content="Lapso reúne tus evaluaciones, guías y pendientes en un solo lugar y los convierte en un plan de estudio.">
+<title>Lapso · Proyecto de aprendizaje</title>
+<meta name="description" content="Lo que aprendimos creando Lapso: investigación, identidad, diseño, tecnología y finanzas. Proyecto de Aprendizaje 1.">
 <meta name="theme-color" content="#002EC9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Crect width='1254' height='1254' rx='280' fill='%230050F2'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='115' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M303 378A394 394 0 0 1 924 866'/%3E%3Cpath d='M415 510V905H735'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,10 +59,12 @@
     <span class="marca-nombre">Lapso</span>
   </a>
   <nav class="cabecera-nav vidrio" aria-label="Secciones">
-    <a href="#problema">Problema</a>
-    <a href="#historia" data-ir="1">Demo</a>
-    <a href="#modelo">Modelo</a>
-    <a href="#piloto">Piloto</a>
+    <a href="#gancho">Origen</a>
+    <a href="#identidad">Identidad</a>
+    <a href="#historia">Diseño</a>
+    <a href="#integracion">Tecnología</a>
+    <a href="#modelo">Finanzas</a>
+    <a href="#reflexion" lang="en">English</a>
   </nav>
   <button class="btn btn-claro btn-chico" type="button" id="btnPresentar">Ver presentación <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></button>
 </header>
@@ -77,12 +79,14 @@
     </div>
 
     <div class="portada-texto">
-      <h1 id="titulo" class="entra entra-1">Tu semana de estudio,<br> en orden.</h1>
+      <p class="portada-ante entra entra-1">Proyecto de Aprendizaje 1</p>
+      <h1 id="titulo" class="entra entra-1">Lo que aprendimos<br> creando Lapso.</h1>
       <p class="entra entra-2">Tus evaluaciones, guías y pendientes en un solo lugar.</p>
       <div class="portada-acciones entra entra-3">
-        <a class="btn btn-claro" href="#gancho">Descubrir Lapso</a>
-        <a class="btn btn-vidrio vidrio" href="#historia" data-ir="2" data-enfocar="bloques">Probar la demo</a>
+        <a class="btn btn-claro" href="#gancho">Empezar</a>
+        <a class="btn btn-vidrio vidrio" href="#historia">Ver la app</a>
       </div>
+      <p class="integrantes entra entra-3">José González · Alana Romero · Clover Brito · Samuel Cedeño · Susana</p>
     </div>
 
     <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Funciones de Lapso">
@@ -150,12 +154,16 @@
     <span class="ejemplo ejemplo-portada">Datos de ejemplo</span>
   </section>
 
-  <!-- ============ 1 · GANCHO ============ -->
-  <section class="seccion gancho" id="gancho" aria-labelledby="ganchoTitulo">
+  <!-- =========================================================
+       01 · JOSÉ GONZÁLEZ · Origen e investigación (0:00–1:15)
+       ========================================================= -->
+  <section class="seccion lamina gancho" id="gancho" aria-labelledby="ganchoTitulo">
     <div class="encaje gancho-encaje">
       <div class="gancho-texto revela">
-        <p class="antetitulo">Imagina esta tarde</p>
-        <h2 id="ganchoTitulo">Mañana tienes prueba de Física y te quedan 35&nbsp;minutos. ¿En qué gastas los primeros cinco?</h2>
+        <p class="orador"><span class="orador-num">01</span><span class="orador-nombre">José González</span><span class="orador-t">0:00–1:15</span></p>
+        <p class="antetitulo">Origen e investigación</p>
+        <h2 id="ganchoTitulo">Una problemática que conocemos como estudiantes.</h2>
+        <p class="lamina-sub">Organizar evaluaciones, actividades pendientes y sesiones de estudio. Por ejemplo: mañana hay prueba de Física y quedan 35&nbsp;minutos.</p>
         <div class="reloj" id="reloj" data-estado="inicio">
           <svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg>
           <span class="reloj-num" id="relojNum">35:00</span>
@@ -195,65 +203,167 @@
     </div>
   </section>
 
-  <!-- ============ 2 · PROBLEMA ============ -->
-  <section class="seccion problema" id="problema" aria-labelledby="problemaTitulo">
-    <div class="encaje">
-      <div class="parte" data-parte="1">
-        <div class="seccion-cabeza revela">
-          <p class="antetitulo">El problema</p>
-          <h2 id="problemaTitulo">La fecha dice cuándo. La guía dice qué. ¿Quién dice qué hacer hoy?</h2>
-        </div>
-        <ol class="tres revela">
-          <li class="tres-col">
-            <span class="tres-pregunta">¿Cuándo es la prueba?</span>
-            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg><span><small>Lo responde la agenda</small><strong>Martes · 9:00</strong></span></span>
-          </li>
-          <li class="tres-col">
-            <span class="tres-pregunta">¿Qué entra?</span>
-            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg><span><small>Lo responde la guía</small><strong>Velocidad y aceleración</strong></span></span>
-          </li>
-          <li class="tres-col tres-vacia">
-            <span class="tres-pregunta">¿Qué hago hoy con mi tiempo?</span>
-            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span><small>Ninguna lo responde sola</small><strong>Aquí entra Lapso</strong></span></span>
-          </li>
-        </ol>
-        <p class="seccion-frase revela">Si además hay una entrega de otra materia, es fácil empezar por lo más rápido y dejar para el final <strong>lo que más cuesta</strong>.</p>
+  <section class="seccion lamina encuesta" id="encuesta" aria-labelledby="encuestaTitulo">
+    <div class="encaje dos-columnas">
+      <div class="lamina-texto revela">
+        <p class="orador"><span class="orador-num">01</span><span class="orador-nombre">José González</span></p>
+        <p class="antetitulo">Antes de desarrollar</p>
+        <h2 id="encuestaTitulo">Primero, una necesidad real.</h2>
+        <p class="lamina-sub">Una idea puede parecernos buena, pero eso no significa que otras personas la necesiten.</p>
+        <p class="lamina-sub">Por eso planteamos una <strong>encuesta</strong>: qué dificultades tienen los estudiantes y qué herramientas les resultarían útiles.</p>
       </div>
-
-      <div class="parte medicion" data-parte="2">
-        <div class="medicion-texto revela">
-          <p class="antetitulo">Lo que vamos a medir</p>
-          <h3>Una tarea concreta, con reloj.</h3>
-          <p>Un compañero encuentra la fecha de una evaluación, identifica los temas y reserva un rato realista para estudiarlos.</p>
-          <p class="por-averiguar"><strong>Por averiguar:</strong> con qué frecuencia ocurre y cuánto tiempo se pierde.</p>
+      <div class="ficha-obs encuesta-ficha revela" id="encuestaFicha">
+        <div class="ficha-obs-cabeza">
+          <span class="resumen-rotulo">Encuesta a estudiantes</span>
+          <span class="chip">Respuesta de ejemplo</span>
         </div>
-        <div class="ficha-obs revela" id="fichaObs">
-          <div class="ficha-obs-cabeza">
-            <span class="resumen-rotulo">Ficha de observación</span>
-            <span class="chip">Propuesta · sin datos aún</span>
-          </div>
-          <div class="crono">
-            <span class="crono-num" id="cronoNum" role="timer" aria-label="Tiempo">0:00</span>
-            <button class="btn btn-tinta btn-chico" type="button" id="btnCrono">Iniciar</button>
-          </div>
-          <ul class="obs-lista" aria-label="Datos correctos">
-            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="fecha"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Fecha correcta</label></li>
-            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="temas"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Temas correctos</label></li>
-            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="rato"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Rato realista reservado</label></li>
+        <fieldset class="enc-pregunta" data-pregunta="1">
+          <legend>1. ¿Qué te cuesta más organizar?</legend>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="evaluaciones"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Mis evaluaciones</label>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="pendientes"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Las actividades pendientes</label>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="sesiones"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Las sesiones de estudio</label>
+        </fieldset>
+        <fieldset class="enc-pregunta" data-pregunta="2">
+          <legend>2. ¿Qué herramienta te resultaría útil?</legend>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="agenda"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Una agenda con mis evaluaciones</label>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="plan"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Un plan de estudio</label>
+          <label class="obs"><span class="caja"><input type="checkbox" data-enc="notas"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Un simulador de notas</label>
+        </fieldset>
+        <p class="obs-resultado" id="encResultado" aria-live="polite">Preguntas respondidas: <strong>0 de 2</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion lamina cuaternario" id="cuaternario" aria-labelledby="cuaternarioTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">01</span><span class="orador-nombre">José González</span></p>
+        <p class="antetitulo">Geografía, Historia y Ciudadanía</p>
+        <h2 id="cuaternarioTitulo">Lapso pertenece al sector cuaternario.</h2>
+      </div>
+      <ol class="tres revela">
+        <li class="tres-col">
+          <span class="tres-pregunta">Tecnología</span>
+          <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span><small>En Lapso</small><strong>Una aplicación para estudiantes</strong></span></span>
+        </li>
+        <li class="tres-col">
+          <span class="tres-pregunta">Información</span>
+          <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg><span><small>En Lapso</small><strong>Evaluaciones, guías y notas</strong></span></span>
+        </li>
+        <li class="tres-col tres-vacia">
+          <span class="tres-pregunta">Conocimiento</span>
+          <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-chispa"/></svg><span><small>En Lapso</small><strong>Un plan para estudiar mejor</strong></span></span>
+        </li>
+      </ol>
+      <p class="seccion-frase revela">El desarrollo económico también puede impulsarse mediante la <strong>innovación y los servicios digitales</strong>.</p>
+      <p class="partida revela"><svg class="ic" aria-hidden="true"><use href="#i-grupo"/></svg><span><strong>Punto de partida: nuestro colegio.</strong> Primero estudiamos las necesidades de sus estudiantes; después pensaremos en otras instituciones.</span></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 · ALANA ROMERO · Identidad y comunicación (1:15–2:30)
+       ========================================================= -->
+  <section class="seccion lamina identidad" id="identidad" aria-labelledby="identidadTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">02</span><span class="orador-nombre">Alana Romero</span><span class="orador-t">1:15–2:30</span></p>
+        <p class="antetitulo">Identidad y comunicación</p>
+        <h2 id="identidadTitulo">Una marca es más que un nombre y un logotipo.</h2>
+      </div>
+      <div class="marca-tablero revela" id="marcaTablero">
+        <div class="mt mt-logo">
+          <span class="mt-rotulo">Logotipo</span>
+          <span class="mt-logo-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
+        </div>
+        <div class="mt mt-colores">
+          <span class="mt-rotulo">Colores</span>
+          <ul class="muestras">
+            <li><i style="background:#0052f5"></i><strong>Azul Lapso</strong><small>#0052F5</small></li>
+            <li><i style="background:#002ec9"></i><strong>Azul hondo</strong><small>#002EC9</small></li>
+            <li><i style="background:#16171a"></i><strong>Tinta</strong><small>#16171A</small></li>
+            <li><i style="background:#fdeae0"></i><strong>Durazno</strong><small>#FDEAE0</small></li>
           </ul>
-          <p class="obs-resultado" id="obsResultado" aria-live="polite">Datos correctos: <strong>0 de 3</strong></p>
-          <p class="obs-nota">Si termina rápido pero repasa el tema equivocado, el problema sigue ahí.</p>
+        </div>
+        <div class="mt mt-tipo">
+          <span class="mt-rotulo">Tipografía</span>
+          <span class="mt-aa">Aa</span>
+          <strong>DM Sans</strong>
+          <small>Regular · Semibold · Bold</small>
+        </div>
+        <div class="mt mt-elementos">
+          <span class="mt-rotulo">Elementos gráficos</span>
+          <span class="mt-muestra-vidrio">Vidrio</span>
+          <span class="mt-muestra-tarjeta">Tarjetas redondeadas</span>
+          <span class="chip chip-azul">Chips</span>
+        </div>
+      </div>
+      <div class="valores revela" aria-label="Lo que transmite la marca">
+        <span class="valores-rotulo">Debe transmitir</span>
+        <span class="valor">Organización</span>
+        <span class="valor">Modernidad</span>
+        <span class="valor">Confianza</span>
+      </div>
+      <p class="seccion-frase revela">Cada decisión de diseño tiene una razón y se mantiene <strong>igual en toda la aplicación</strong>.</p>
+    </div>
+  </section>
+
+  <section class="seccion lamina lienzo-sec" id="lienzo" aria-labelledby="lienzoTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">02</span><span class="orador-nombre">Alana Romero</span></p>
+        <p class="antetitulo">Lean Canvas</p>
+        <h2 id="lienzoTitulo">De las necesidades de los estudiantes a las funciones.</h2>
+      </div>
+      <div class="lienzo revela" id="lienzoTablero">
+        <div class="celda celda-problema" data-celda="problema"><span class="celda-rotulo">Problema</span><strong>Organizar evaluaciones, pendientes y sesiones de estudio.</strong></div>
+        <div class="celda celda-solucion" data-celda="solucion"><span class="celda-rotulo">Solución</span><strong>Agenda, plan de estudio, avance, calificaciones y Focus.</strong></div>
+        <div class="celda celda-valor" data-celda="valor"><span class="celda-rotulo">Propuesta de valor</span><strong>Tus evaluaciones, guías y pendientes en un solo lugar, convertidos en un plan.</strong></div>
+        <div class="celda" data-celda="clientes"><span class="celda-rotulo">Clientes</span><strong>Estudiantes de bachillerato, empezando por nuestro colegio.</strong></div>
+        <div class="celda" data-celda="ingresos"><span class="celda-rotulo">Ingresos</span><strong>Suscripción de USD 5,99 al mes.</strong></div>
+        <div class="celda" data-celda="costos"><span class="celda-rotulo">Costos</span><strong>USD 75 fijos al mes y USD 0,75 por usuario.</strong></div>
+      </div>
+      <p class="seccion-frase revela">Así relacionamos cada <strong>necesidad</strong> con una <strong>función</strong> de la aplicación.</p>
+    </div>
+  </section>
+
+  <section class="seccion lamina comunicar" id="comunicar" aria-labelledby="comunicarTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">02</span><span class="orador-nombre">Alana Romero</span></p>
+        <p class="antetitulo">Castellano e Inglés</p>
+        <h2 id="comunicarTitulo">Conectar, generar confianza y respaldar con datos.</h2>
+      </div>
+      <div class="comunicar-cuerpo revela" id="comunicarCuerpo">
+        <ol class="retorica">
+          <li class="ret"><span class="ret-nombre">Ethos</span><strong>Generar confianza</strong><span>Somos estudiantes: conocemos el problema.</span></li>
+          <li class="ret"><span class="ret-nombre">Pathos</span><strong>Conectar con el público</strong><span>Una escena que todos vivimos: 35 minutos antes de una prueba.</span></li>
+          <li class="ret ret-azul"><span class="ret-nombre">Logos</span><strong>Respaldar con datos</strong><span>15 suscriptores para cubrir los costos.</span></li>
+        </ol>
+        <div class="vocabulario">
+          <span class="resumen-rotulo">Inglés · vocabulario empresarial</span>
+          <ul class="palabras" lang="en">
+            <li>value proposition</li>
+            <li>customer</li>
+            <li>revenue</li>
+            <li>costs</li>
+            <li>break-even point</li>
+            <li>business pitch</li>
+          </ul>
+          <span class="vocabulario-nota">Para comunicar una propuesta de negocio ante un público internacional.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 3 · DEMO ============ -->
-  <section class="historia" id="historia" aria-labelledby="historiaTitulo">
+  <!-- =========================================================
+       03 · CLOVER BRITO · Diseño y desarrollo (2:30–3:50)
+       ========================================================= -->
+  <section class="historia lamina" id="historia" aria-labelledby="historiaTitulo">
     <div class="historia-marco encaje" id="historiaMarco">
     <div class="historia-cabeza revela">
-      <p class="antetitulo">La solución · Prototipo</p>
-      <h2 id="historiaTitulo">De la guía del profesor a tu plan de estudio.</h2>
+      <p class="orador"><span class="orador-num">03</span><span class="orador-nombre">Clover Brito</span><span class="orador-t">2:30–3:50</span></p>
+      <p class="antetitulo">Diseño y desarrollo</p>
+      <h2 id="historiaTitulo">Fácil de usar, y cada función con un propósito.</h2>
     </div>
 
     <div class="historia-cuerpo revela">
@@ -448,125 +558,228 @@
     </div>
   </section>
 
-  <!-- ============ 4 · MODELO FINANCIERO ============ -->
-  <section class="seccion modelo" id="modelo" aria-labelledby="modeloTitulo">
-    <div class="encaje">
-      <div class="parte" data-parte="1">
-        <div class="seccion-cabeza revela">
-          <p class="antetitulo">Modelo financiero</p>
-          <h2 id="modeloTitulo">¿Qué costaría mantener Lapso?</h2>
-        </div>
-        <div class="simulador revela">
-          <div class="sim-control">
-            <label class="sim-rotulo" for="simRango">Suscriptores en un mes</label>
-            <output class="sim-n" id="simN" for="simRango">10</output>
-            <input class="sim-rango" type="range" id="simRango" min="0" max="120" step="1" value="10" aria-describedby="simNeto">
-            <div class="sim-atajos" role="group" aria-label="Escenarios">
-              <button class="pregunta" type="button" data-sim="14">14</button>
-              <button class="pregunta" type="button" data-sim="15">15</button>
-              <button class="pregunta" type="button" data-sim="100">100</button>
-            </div>
-            <dl class="supuestos">
-              <div><dt>Precio por estudiante</dt><dd>USD 5,99 / mes</dd></div>
-              <div><dt>Costos fijos <small>plataforma, infraestructura, mantenimiento</small></dt><dd>USD 75 / mes</dd></div>
-              <div><dt>Costo por estudiante <small>procesamiento e IA</small></dt><dd>USD 0,75</dd></div>
-              <div class="supuesto-clave"><dt>Queda de cada suscripción</dt><dd>USD 5,24</dd></div>
-            </dl>
-          </div>
-          <div class="sim-resultado">
-            <div class="sim-cifras">
-              <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-ing"></i>Ingresos</span><strong id="simIng">USD 59,90</strong></div>
-              <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-cos"></i>Costos</span><strong id="simCos">USD 82,50</strong></div>
-              <div class="cifra cifra-neto" id="simNetoCaja"><span class="cifra-rotulo" id="simNetoTxt">Faltan para cubrir costos</span><strong id="simNeto">USD 22,60</strong></div>
-            </div>
-            <figure class="sim-figura">
-              <svg class="sim-grafico" id="simGrafico" viewBox="0 0 600 270" role="img" aria-labelledby="simGraficoTxt"></svg>
-              <figcaption class="sr" id="simGraficoTxt">Ingresos y costos mensuales según el número de suscriptores. Las líneas se cruzan entre 14 y 15 suscriptores.</figcaption>
-            </figure>
-            <p class="sim-nota">Estimaciones, antes de salarios, impuestos e inversión inicial.</p>
-          </div>
-        </div>
+  <section class="seccion lamina proceso" id="proceso" aria-labelledby="procesoTitulo">
+    <div class="encaje dos-columnas">
+      <div class="lamina-texto revela">
+        <p class="orador"><span class="orador-num">03</span><span class="orador-nombre">Clover Brito</span></p>
+        <p class="antetitulo">Lo que aprendí</p>
+        <h2 id="procesoTitulo">Una aplicación puede parecer terminada y todavía tener errores.</h2>
+        <ul class="aprendi">
+          <li>Experiencia de usuario</li>
+          <li>Interfaces</li>
+          <li>Desarrollo de software</li>
+        </ul>
       </div>
-
-      <div class="parte preguntas-piloto" data-parte="2">
-        <div class="seccion-cabeza revela">
-          <p class="antetitulo">Son estimaciones</p>
-          <h2>Tres preguntas que el piloto debe responder.</h2>
-        </div>
-        <ol class="tarjetas-piloto revela">
-          <li class="tp">
-            <span class="tp-num">1</span>
-            <strong>¿Cuánto cuesta atender a un estudiante?</strong>
-            <span>Registraremos el consumo de cada cuenta.</span>
-          </li>
-          <li class="tp">
-            <span class="tp-num">2</span>
-            <strong>¿Pagarían las familias el precio propuesto?</strong>
-            <span>Preguntaremos por separado a los representantes.</span>
-          </li>
-          <li class="tp tp-negra">
-            <span class="tp-num">3</span>
-            <strong>¿Vuelven por iniciativa propia?</strong>
-            <span>Contaremos quién la usa la semana siguiente para otra materia.</span>
-          </li>
-        </ol>
-        <p class="decision revela">Con esas respuestas decidiremos si conviene <span>ajustar el precio</span><span>reducir costos</span><span>ampliar la prueba</span></p>
+      <div class="ciclo revela" id="ciclo" aria-label="Crear, evaluar y mejorar, una y otra vez">
+        <span class="ciclo-nodo" data-nodo="1"><b>1</b>Crear</span>
+        <span class="ciclo-nodo" data-nodo="2"><b>2</b>Evaluar</span>
+        <span class="ciclo-nodo" data-nodo="3"><b>3</b>Mejorar</span>
+        <svg class="ciclo-aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" pathLength="100"/></svg>
+        <span class="ciclo-centro">Un proceso<br>constante</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5 · PILOTO ============ -->
-  <section class="seccion piloto" id="piloto" aria-labelledby="pilotoTitulo">
+  <!-- =========================================================
+       04 · SAMUEL CEDEÑO · Tecnología e integración (3:50–5:10)
+       ========================================================= -->
+  <section class="seccion lamina integracion" id="integracion" aria-labelledby="integracionTitulo">
     <div class="encaje">
       <div class="seccion-cabeza revela">
-        <p class="antetitulo">Nuestra petición</p>
-        <h2 id="pilotoTitulo">Una primera inversión de tiempo y acompañamiento.</h2>
+        <p class="orador"><span class="orador-num">04</span><span class="orador-nombre">Samuel Cedeño</span><span class="orador-t">3:50–5:10</span></p>
+        <p class="antetitulo">Tecnología e integración</p>
+        <h2 id="integracionTitulo">Nuestro mayor reto: conectar con Quanta.</h2>
       </div>
-      <div class="peticiones revela">
-        <div class="peticion peticion-negra">
-          <span class="peticion-icono"><svg class="ic" aria-hidden="true"><use href="#i-grupo"/></svg></span>
-          <span class="peticion-num">2 a 5</span>
-          <strong>estudiantes en un piloto autorizado</strong>
-        </div>
-        <div class="peticion">
-          <span class="peticion-icono"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg></span>
-          <span class="peticion-num">1</span>
-          <strong>evaluación elegida con ustedes</strong>
-        </div>
-        <div class="comparar">
-          <span class="resumen-rotulo">Compararemos</span>
-          <div class="comparar-fila"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg><strong>Tiempo de preparación</strong></div>
-          <div class="comparar-fila"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><strong>Exactitud del plan</strong></div>
-          <span class="comparar-nota">Sin Lapso y con Lapso · por medir</span>
+      <div class="integracion-cuerpo revela" id="integracionCuerpo">
+        <ol class="flujo" aria-label="Pasos para traer los datos de Quanta">
+          <li class="flujo-paso flujo-extremo">Quanta</li>
+          <li class="flujo-paso">Entender cómo se organizan sus datos</li>
+          <li class="flujo-paso">Verificar que sean correctos</li>
+          <li class="flujo-paso">Proteger la información personal</li>
+          <li class="flujo-paso flujo-extremo flujo-lapso"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</li>
+        </ol>
+        <div class="importa">
+          <div class="importa-cabeza">
+            <span class="resumen-rotulo">Importación de prueba</span>
+            <span class="chip chip-peso">Integración en progreso</span>
+          </div>
+          <ul class="importa-filas">
+            <li class="importa-fila"><span><strong>Física</strong> · Prueba de movimiento</span><span class="importa-dato">8 dic</span><span class="importa-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Correcta</span></li>
+            <li class="importa-fila"><span><strong>Química</strong> · Informe de laboratorio</span><span class="importa-dato">10 dic</span><span class="importa-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Correcta</span></li>
+            <li class="importa-fila importa-revisar"><span><strong>Matemática</strong> · Taller</span><span class="importa-dato">sin fecha</span><span class="importa-ok">Por revisar</span></li>
+          </ul>
+          <span class="ejemplo">Datos de ejemplo</span>
         </div>
       </div>
-      <ul class="estado-actual revela">
-        <li><i class="punto-estado listo"></i>Hoy usamos registros manuales.</li>
-        <li><i class="punto-estado pendiente"></i>La conexión con Quanta sigue pendiente.</li>
-      </ul>
+      <p class="seccion-frase revela">Conectar dos plataformas <strong>no garantiza</strong> que toda la información se transfiera correctamente.</p>
     </div>
   </section>
 
-  <!-- ============ 6 · CIERRE CON FRANK ============ -->
-  <section class="seccion frank" id="frank" aria-labelledby="frankTitulo">
-    <div class="encaje frank-encaje">
-      <div class="frank-texto revela">
-        <p class="antetitulo">Cierre · Frank IA</p>
-        <h2 id="frankTitulo">Son las cuatro. ¿Por dónde empiezo?</h2>
-        <blockquote class="ingles" lang="en">
-          <p>Imagine you have a physics test tomorrow and only thirty-five minutes to study. You have the teacher’s guide and your notes, but you still have one question: <strong>what should I study first?</strong> Let’s ask Frank.</p>
-        </blockquote>
+  <section class="seccion lamina reglas frank" id="reglas" aria-labelledby="reglasTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">04</span><span class="orador-nombre">Samuel Cedeño</span></p>
+        <p class="antetitulo">Automatización, IA y bases de datos</p>
+        <h2 id="reglasTitulo">No todo necesita inteligencia artificial.</h2>
       </div>
-      <div class="frank-chat revela">
-        <div class="frank-barra">
-          <span class="frank-avatar"><svg aria-hidden="true"><use href="#i-chispa"/></svg></span>
-          <strong>Frank</strong>
-          <span class="chip">Respuesta de ejemplo</span>
+      <div class="reglas-cuerpo revela" id="reglasCuerpo">
+        <div class="regla">
+          <div class="regla-cabeza">
+            <span class="regla-icono"><svg class="ic" aria-hidden="true"><use href="#i-barras"/></svg></span>
+            <strong>Con reglas y operaciones</strong>
+            <span class="chip">Sin costo de IA</span>
+          </div>
+          <p class="regla-txt">Calcular un promedio u organizar fechas se resuelve con matemática.</p>
+          <div class="promedio" id="promedio">
+            <span class="resumen-rotulo">Promedio de Física</span>
+            <div class="promedio-notas" aria-label="Notas: 14, 16 y 12">
+              <span class="nota-cifra">14</span><span class="nota-cifra">16</span><span class="nota-cifra">12</span>
+            </div>
+            <p class="promedio-op" id="promedioOp">(14 + 16 + 12) ÷ 3</p>
+            <p class="promedio-res" id="promedioRes" aria-live="polite">= <strong>?</strong></p>
+            <button class="btn btn-tinta btn-chico" type="button" id="btnPromedio">Calcular promedio</button>
+          </div>
+          <span class="ejemplo">Notas de ejemplo</span>
         </div>
-        <div class="chat chat-frank" id="chatFrank" aria-live="polite"></div>
-        <button class="btn btn-azul" type="button" id="btnFrank">¿Qué repaso hoy?</button>
+        <div class="frank-chat">
+          <div class="frank-barra">
+            <span class="frank-avatar"><svg aria-hidden="true"><use href="#i-chispa"/></svg></span>
+            <strong>Frank · IA</strong>
+            <span class="chip">Respuesta de ejemplo</span>
+          </div>
+          <p class="regla-txt">Con IA, solo donde aporta: decidir por dónde empezar.</p>
+          <div class="chat chat-frank" id="chatFrank" aria-live="polite"></div>
+          <button class="btn btn-azul" type="button" id="btnFrank">¿Qué repaso hoy?</button>
+        </div>
       </div>
-      <p class="gracias revela">Con su apoyo, queremos comprobar si Lapso ayuda a otros estudiantes a hacer lo mismo. <strong>Gracias.</strong></p>
+      <p class="seccion-frase revela">Utilizar inteligencia artificial innecesariamente <strong>puede aumentar los costos</strong>.</p>
+    </div>
+  </section>
+
+  <section class="seccion lamina errores" id="errores" aria-labelledby="erroresTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">04</span><span class="orador-nombre">Samuel Cedeño</span></p>
+        <p class="antetitulo">Cuando una función presenta un error</p>
+        <h2 id="erroresTitulo">Creatividad, paciencia y pensamiento lógico.</h2>
+      </div>
+      <ol class="tarjetas-piloto revela" id="pasosError">
+        <li class="tp">
+          <span class="tp-num">1</span>
+          <strong>Identificar su origen</strong>
+          <span>¿Dónde empieza el problema?</span>
+        </li>
+        <li class="tp">
+          <span class="tp-num">2</span>
+          <strong>Probar soluciones</strong>
+          <span>Una a la vez, para saber cuál funciona.</span>
+        </li>
+        <li class="tp tp-negra">
+          <span class="tp-num">3</span>
+          <strong>Verificar el resto</strong>
+          <span>Que el cambio no afecte otras partes.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 · SUSANA · Viabilidad financiera y responsabilidad (5:10–6:30)
+       ========================================================= -->
+  <section class="seccion lamina modelo" id="modelo" aria-labelledby="modeloTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">05</span><span class="orador-nombre">Susana</span><span class="orador-t">5:10–6:30</span></p>
+        <p class="antetitulo">Viabilidad financiera · Matemática</p>
+        <h2 id="modeloTitulo">15 suscriptores para superar el punto de equilibrio.</h2>
+      </div>
+      <div class="simulador revela">
+        <div class="sim-control">
+          <label class="sim-rotulo" for="simRango">Suscriptores en un mes</label>
+          <output class="sim-n" id="simN" for="simRango">10</output>
+          <input class="sim-rango" type="range" id="simRango" min="0" max="120" step="1" value="10" aria-describedby="simNeto">
+          <div class="sim-atajos" role="group" aria-label="Escenarios">
+            <button class="pregunta" type="button" data-sim="14">14</button>
+            <button class="pregunta" type="button" data-sim="15">15</button>
+            <button class="pregunta" type="button" data-sim="100">100</button>
+          </div>
+          <dl class="supuestos">
+            <div><dt>Suscripción propuesta</dt><dd>USD 5,99 / mes</dd></div>
+            <div><dt>Costos fijos <small>plataforma, infraestructura, mantenimiento</small></dt><dd>USD 75 / mes</dd></div>
+            <div><dt>Costo variable <small>por usuario</small></dt><dd>USD 0,75</dd></div>
+            <div class="supuesto-clave"><dt>Queda de cada suscripción</dt><dd>USD 5,24</dd></div>
+          </dl>
+        </div>
+        <div class="sim-resultado">
+          <div class="sim-cifras">
+            <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-ing"></i>Ingresos</span><strong id="simIng">USD 59,90</strong></div>
+            <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-cos"></i>Costos</span><strong id="simCos">USD 82,50</strong></div>
+            <div class="cifra cifra-neto" id="simNetoCaja"><span class="cifra-rotulo" id="simNetoTxt">Faltan para cubrir costos</span><strong id="simNeto">USD 22,60</strong></div>
+          </div>
+          <figure class="sim-figura">
+            <svg class="sim-grafico" id="simGrafico" viewBox="0 0 600 270" role="img" aria-labelledby="simGraficoTxt"></svg>
+            <figcaption class="sr" id="simGraficoTxt">Ingresos y costos mensuales según el número de suscriptores. Las líneas se cruzan entre 14 y 15 suscriptores.</figcaption>
+          </figure>
+          <p class="sim-nota">Ingresos no es lo mismo que lo que queda después de cubrir los costos. Estimaciones, antes de salarios, impuestos e inversión inicial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion lamina responsabilidad" id="responsabilidad" aria-labelledby="responsabilidadTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">05</span><span class="orador-nombre">Susana</span></p>
+        <p class="antetitulo">Formación para la Soberanía Nacional</p>
+        <h2 id="responsabilidadTitulo">Emprender también es una responsabilidad.</h2>
+      </div>
+      <ol class="fsn revela" id="fsn">
+        <li class="tp"><span class="tp-num">1</span><strong>Formalización</strong><span>Que el emprendimiento exista ante la ley.</span></li>
+        <li class="tp"><span class="tp-num">2</span><strong>Propiedad intelectual</strong><span>Proteger la marca y el software.</span></li>
+        <li class="tp"><span class="tp-num">3</span><strong>Obligaciones tributarias</strong><span>Cumplir con los impuestos que correspondan.</span></li>
+        <li class="tp"><span class="tp-num">4</span><strong>Responsabilidad social</strong><span>Pensar en el efecto sobre la comunidad.</span></li>
+      </ol>
+      <p class="privacidad revela"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg><span>Trabajar con información académica implica <strong>proteger la privacidad de los estudiantes</strong>.</span></p>
+    </div>
+  </section>
+
+  <section class="seccion lamina materias-sec" id="materias" aria-labelledby="materiasTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">05</span><span class="orador-nombre">Susana</span></p>
+        <p class="antetitulo">Un proyecto, varias materias</p>
+        <h2 id="materiasTitulo">Todo lo que combinamos en Lapso.</h2>
+      </div>
+      <ul class="materias-mapa revela" id="materiasMapa">
+        <li class="mm mm-centro"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</li>
+        <li class="mm"><span>Geografía, Historia y Ciudadanía</span><strong>Sector cuaternario</strong></li>
+        <li class="mm"><span>Castellano</span><strong>Ethos, pathos y logos</strong></li>
+        <li class="mm"><span>Inglés</span><strong>Vocabulario empresarial</strong></li>
+        <li class="mm"><span>Matemática</span><strong>Porcentajes, funciones y proyecciones</strong></li>
+        <li class="mm"><span>Formación para la Soberanía Nacional</span><strong>Formalización y responsabilidad</strong></li>
+      </ul>
+      <p class="seccion-frase revela">Ahora queremos compartir <strong>en inglés</strong> lo que significa llevar estos aprendizajes a la práctica.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       06 · ENGLISH · Reflection (6:30–8:00)
+       ========================================================= -->
+  <section class="seccion lamina reflexion" id="reflexion" aria-labelledby="reflexionTitulo" lang="en">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="orador"><span class="orador-num">06</span><span class="orador-nombre">The whole team</span><span class="orador-t">6:30–8:00</span></p>
+        <p class="antetitulo">In English</p>
+        <h2 id="reflexionTitulo">From the classroom to real decisions.</h2>
+      </div>
+      <ol class="reflexiones revela" id="reflexiones">
+        <li class="rf"><strong>José González</strong><p>This project taught us to look at everyday problems from a different perspective. We can use research to understand a community, ask better questions, and decide whether an idea is worth developing before investing resources in it. We also need to listen.</p></li>
+        <li class="rf"><strong>Alana Romero</strong><p>We also learned that teamwork requires more than dividing tasks. We need clear communication, shared goals, and feedback. These skills will help us in future school projects and when working with people who have different ideas. That makes the final result stronger.</p></li>
+        <li class="rf"><strong>Clover Brito</strong><p>I learned that a good app must be easy to use. I also learned that mistakes can help us build a better product.</p></li>
+        <li class="rf"><strong>Samuel Cedeño</strong><p>Technology has limits, and we must recognize them. Testing a prototype helps us identify what still needs improvement. We now understand why reliability, data privacy, and responsible use of artificial intelligence matter in software development. A useful tool must also be safe.</p></li>
+        <li class="rf rf-azul"><strong>Susana</strong><p>Most importantly, we learned how to connect classroom knowledge with real decisions. Mathematics, communication, and technology are not separate when we work on a real project. Lapso is an opportunity to keep learning, improving, and solving problems together.</p></li>
+      </ol>
+      <p class="gracias revela" id="gracias">Thank you. <strong lang="es">Gracias.</strong></p>
     </div>
   </section>
 </main>
@@ -574,7 +787,7 @@
 <footer class="pie">
   <span class="app-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
   <span>Proyecto estudiantil · El Peñón, Caracas</span>
-  <span class="ejemplo">Todos los datos de esta página son de ejemplo.</span>
+  <span class="ejemplo">Las respuestas, notas e importaciones que se muestran son de ejemplo.</span>
 </footer>
 
 <!-- ============ VISTA DE TARJETA ============ -->
@@ -596,7 +809,7 @@
 <div class="expo vidrio vidrio-oscuro" id="expo" role="toolbar" aria-label="Controles de la presentación" hidden>
   <button class="flecha flecha-oscura" type="button" id="expoAnterior" aria-label="Parada anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
   <div class="expo-estado" aria-live="polite">
-    <strong><span id="expoContador">1 de 13</span><span class="expo-golpes" id="expoGolpes" aria-hidden="true" hidden></span></strong>
+    <strong><span id="expoContador">1 de 20</span><span class="expo-golpes" id="expoGolpes" aria-hidden="true" hidden></span></strong>
     <span id="expoNombre">Lapso</span>
   </div>
   <button class="flecha flecha-oscura" type="button" id="expoSiguiente" aria-label="Parada siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>

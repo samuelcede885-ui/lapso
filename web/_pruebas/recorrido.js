@@ -23,7 +23,7 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.evaluate(() => window.LAPSO.alternarAuto());   // pruebas manuales sin animación automática
 
   console.log('Landing');
-  for (const id of ['inicio', 'gancho', 'problema', 'historia', 'modelo', 'piloto', 'frank']) {
+  for (const id of ['inicio', 'gancho', 'encuesta', 'cuaternario', 'identidad', 'lienzo', 'comunicar', 'historia', 'proceso', 'integracion', 'reglas', 'errores', 'modelo', 'responsabilidad', 'materias', 'reflexion']) {
     revisar(await p.$(`main > section#${id}`), `existe la sección #${id}`);
   }
   revisar(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sin desbordamiento horizontal');
@@ -38,14 +38,17 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.waitForTimeout(300);
   revisar(await p.$eval('#mesa', e => e.dataset.fase) === '2' && await texto(p, '#relojNum') === '35:00', 'con Lapso vuelven los 35 minutos');
 
-  console.log('Ficha de observación');
-  await p.click('#btnCrono');
-  await p.waitForTimeout(1300);
-  await p.click('#btnCrono');
-  await p.check('[data-obs="fecha"]', { force: true });
-  await p.check('[data-obs="temas"]', { force: true });
-  const obs = await texto(p, '#obsResultado');
-  revisar(/Tiempo: 0:01/.test(obs) && /2 de 3/.test(obs), `cronómetro y casillas: «${obs}»`);
+  console.log('Encuesta');
+  await p.check('[data-enc="sesiones"]', { force: true });
+  revisar(/1 de 2/.test(await texto(p, '#encResultado')), 'una respuesta: 1 de 2 preguntas');
+  await p.check('[data-enc="plan"]', { force: true });
+  revisar(/2 de 2/.test(await texto(p, '#encResultado')), 'dos respuestas: 2 de 2 preguntas');
+
+  console.log('Orador en cada lámina');
+  const sinOrador = await p.evaluate(() => [...document.querySelectorAll('main > section.lamina')].filter(s => !s.querySelector('.orador')).map(s => s.id));
+  revisar(sinOrador.length === 0, `cada lámina dice quién habla${sinOrador.length ? ': faltan ' + sinOrador.join(', ') : ''}`);
+  const nombres = await p.$$eval('.orador-nombre', e => [...new Set(e.map(x => x.textContent.trim()))]);
+  revisar(['José González', 'Alana Romero', 'Clover Brito', 'Samuel Cedeño', 'Susana'].every(n => nombres.includes(n)), 'aparecen los cinco integrantes');
 
   console.log('Prototipo');
   await p.click('[data-paso="2"]');
@@ -92,18 +95,21 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   r = await sim(100);
   revisar(r[0] === 'USD 599,00' && r[1] === 'USD 150,00' && r[3] === '+ USD 449,00', `100 suscriptores: ${r.join(' · ')}`);
 
-  console.log('Frank');
+  console.log('Reglas o IA');
+  revisar(/\?/.test(await texto(p, '#promedioRes')), 'el promedio empieza sin calcular');
+  await p.click('#btnPromedio');
+  revisar(await texto(p, '#promedioRes') === '= 14', 'el promedio de 14, 16 y 12 es 14');
   await p.click('#btnFrank');
   await p.waitForTimeout(1200);
   const frank = await texto(p, '#chatFrank');
   revisar(/Empieza por resolver los ejercicios \(16:00–16:20\)/.test(frank) && /guía de movimiento \(16:20–16:35\)/.test(frank), 'Frank recuerda los ejercicios primero y la guía después');
 
-  console.log('Carrusel y «Probar la demo»');
+  console.log('Portada');
   await p.evaluate(() => scrollTo(0, 0));
   await p.waitForTimeout(400);
-  await p.click('.portada-acciones [data-ir="2"]');
+  await p.click('.portada-acciones a[href="#gancho"]');
   await p.waitForTimeout(1200);
-  revisar(await p.evaluate(() => window.LAPSO.estado().paso === 2 && Math.abs(document.querySelector('#historia').getBoundingClientRect().top) < 60), '«Probar la demo» lleva al paso 2');
+  revisar(await p.evaluate(() => Math.abs(document.querySelector('#gancho').getBoundingClientRect().top) < 60), '«Empezar» lleva a la primera lámina de José');
 
   console.log('Modo presentación 1366×768');
   await p.evaluate(() => window.LAPSO.alternarAuto());   // vuelve la animación automática
@@ -142,9 +148,9 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   revisar(await p.$eval('#notas', e => e.hidden), 'N oculta el guion');
 
   // Arrastre dentro de la parada del plan (con zoom aplicado)
-  await p.evaluate(() => window.LAPSO.mostrarParada(5));
+  await p.evaluate(() => window.LAPSO.mostrarParada(8));
   await p.waitForTimeout(1000);
-  revisar(await texto(p, '#expoNombre') === 'Demo · El plan', 'parada «Demo · El plan»');
+  revisar(await texto(p, '#expoNombre') === 'App · El planificador', 'parada «App · El planificador»');
   const zoom = await p.evaluate(() => window.LAPSO.escala());
   const a = await p.$eval('.bloque[data-id="ejercicios"]', e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   const b = await p.$eval('.bloque[data-id="guia"]', e => { const r = e.getBoundingClientRect(); return { y: r.top + 8 }; });
@@ -157,18 +163,18 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   revisar(h2[0].id === 'ejercicios' && h2[1].rango === '16:20–16:35', `arrastrar «Resolver ejercicios» arriba con zoom ${zoom.toFixed(2)}`);
 
   // Las flechas sobre el control deslizante no cambian de parada
-  await p.evaluate(() => window.LAPSO.mostrarParada(9));
+  await p.evaluate(() => window.LAPSO.mostrarParada(16));
   await p.waitForTimeout(400);
   await p.focus('#simRango');
   await p.keyboard.press('ArrowRight');
-  revisar(await texto(p, '#expoContador') === `10 de ${total}` && await texto(p, '#simN') === '11', 'en el deslizador, → cambia suscriptores y no la parada');
+  revisar(await texto(p, '#expoContador') === `17 de ${total}` && await texto(p, '#simN') === '11', 'en el deslizador, → cambia suscriptores y no la parada');
 
-  // [data-ir] en modo presentación salta a la parada del paso
+  // Un enlace de la portada en modo presentación salta a su parada
   await p.evaluate(() => window.LAPSO.mostrarParada(0));
   await p.waitForTimeout(300);
-  await p.click('.portada-acciones [data-ir="2"]');
+  await p.click('.portada-acciones a[href="#historia"]');
   await p.waitForTimeout(400);
-  revisar(await texto(p, '#expoNombre') === 'Demo · El plan', '«Probar la demo» en presentación va a «Demo · El plan»');
+  revisar(await texto(p, '#expoNombre') === 'App · La evaluación', '«Ver la app» en presentación va a la parada de Clover');
 
   /* Animación automática */
   console.log('Animación automática');
@@ -194,18 +200,18 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.waitForTimeout(300);
   revisar(await texto(p, '#expoContador') === `3 de ${total}`, 'con los golpes hechos, → pasa a la siguiente parada');
 
-  await p.evaluate(() => window.LAPSO.mostrarParada(5));
+  await p.evaluate(() => window.LAPSO.mostrarParada(8));
   await sinFoco(p);
   await p.waitForTimeout(300);
   await esperarFin(p);
   revisar(await p.evaluate(() => window.LAPSO.horario()[0].id === 'ejercicios' && window.LAPSO.horario()[1].rango === '16:20–16:35'), 'el plan se reordena solo (arrastre animado)');
 
-  await p.evaluate(() => window.LAPSO.mostrarParada(9));
+  await p.evaluate(() => window.LAPSO.mostrarParada(16));
   await sinFoco(p);
   await p.waitForTimeout(500);
   await p.keyboard.press('ArrowRight');
   await p.waitForTimeout(150);
-  revisar(!await p.evaluate(() => window.LAPSO.animando()) && await texto(p, '#simN') === '15' && await texto(p, '#expoContador') === `10 de ${total}`, '→ durante la animación la completa al instante (15 suscriptores)');
+  revisar(!await p.evaluate(() => window.LAPSO.animando()) && await texto(p, '#simN') === '15' && await texto(p, '#expoContador') === `17 de ${total}`, '→ durante la animación la completa al instante (15 suscriptores)');
   await p.keyboard.press('ArrowRight');
   await p.waitForTimeout(400);
   revisar(await p.evaluate(() => window.LAPSO.animando()), '→ lanza el golpe del simulador a 100');
@@ -219,9 +225,9 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.waitForTimeout(200);
   revisar(!await p.evaluate(() => window.LAPSO.animando()) && await p.evaluate(() => !document.querySelector('.cursor-fantasma.visible') && !document.querySelector('.mo-oculto')), 'tocar la pantalla devuelve el control al presentador');
 
-  await p.evaluate(() => window.LAPSO.mostrarParada(10));
+  await p.evaluate(() => window.LAPSO.mostrarParada(17));
   await p.waitForTimeout(300);
-  revisar(await p.evaluate(() => document.querySelectorAll('#modelo .tp.mo-oculto').length >= 2), 'las tarjetas del piloto empiezan ocultas');
+  revisar(await p.evaluate(() => document.querySelectorAll('#fsn .tp.mo-oculto').length >= 2), 'las tarjetas de responsabilidad empiezan ocultas');
   await esperarFin(p);
   revisar(await p.evaluate(() => document.querySelectorAll('.mo-oculto').length === 0), 'y aparecen una tras otra');
 

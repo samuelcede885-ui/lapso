@@ -1,9 +1,9 @@
-# Lapso · Web de presentación para docentes
+# Lapso · Proyecto de aprendizaje
 
-**Tu semana de estudio, en orden.** Landing interactiva de Lapso pensada para
-proyectarse ante profesores. Sigue el guion del equipo en cinco momentos —gancho,
-problema, prototipo, modelo financiero y petición— y cierra con Frank, el
-asistente de ejemplo.
+**Lo que aprendimos creando Lapso.** Web de presentación que sigue el guion
+«Aprendizaje bilingüe» (8 minutos: 6:30 en español y 1:30 en inglés). Cada
+sección es una **lámina**: quien presenta baja por la página y va viendo una
+lámina por momento del guion, con el nombre y el minuto de quien habla.
 
 Es un proyecto independiente: HTML, CSS y JavaScript sin dependencias ni paso de
 compilación. Todos los datos son de ejemplo y viven en el navegador.
@@ -22,18 +22,30 @@ Luego abre <http://localhost:8765/web/> en el navegador.
 > navegadores bloquean la tipografía local desde `file://`. El servidor local
 > evita ese problema.
 
-## Secciones (en el orden del guion)
+## Láminas (en el orden del guion)
 
-| Sección | Qué muestra | Interacción |
-| --- | --- | --- |
-| Portada | Banner, carrusel de funciones | Arrastrar o usar las flechas; clic en la tarjeta central abre su vista. |
-| Gancho | Prueba mañana, 35 minutos | «Buscar la información»: el reloj baja de 35:00 a 30:00 mientras aparecen la fecha, los temas y el mensaje. «Verlo con Lapso» los reúne. |
-| Problema | Cuándo / qué / qué hago hoy | Ficha de observación con cronómetro y tres casillas: sirve para medir de verdad la tarea propuesta. |
-| Prototipo | 5 pasos de la app | 1 evaluación y guía · 2 reordenar bloques (16:00–16:20 / 16:20–16:35) · 3 marcar tareas (semana 9 → 10 de 12) · 4 calificaciones y meta (necesita 15,5 para un 15) · 5 Focus: sesión de 20 min y cuestionario con diagnóstico. |
-| Modelo financiero | Simulador de suscriptores | Deslizador, atajos 14 / 15 / 100 y gráfico arrastrable. 14 → faltan USD 1,64 · 15 → quedan USD 3,60 · 100 → USD 599 − 150 = 449. |
-| Preguntas del piloto | Costo real, precio, retorno | — |
-| Petición | Piloto con 2 a 5 estudiantes | — |
-| Cierre con Frank | Escena en inglés y respuesta de ejemplo | «¿Qué repaso hoy?» responde con el orden que quedó en el paso 2. |
+| # | Orador · minuto | Lámina | Qué muestra |
+| --- | --- | --- | --- |
+| — | — | Portada | «Lo que aprendimos creando Lapso», los cinco integrantes y el carrusel de funciones. |
+| 01 | José González · 0:00–1:15 | Origen | La problemática: prueba mañana, 35 minutos buscando la información (reloj y mesa). |
+| 01 | José | Encuesta | «Primero, una necesidad real»: ficha de encuesta con dos preguntas (respuesta de ejemplo). |
+| 01 | José | Sector cuaternario | Tecnología · Información · Conocimiento, y el colegio como punto de partida. |
+| 02 | Alana Romero · 1:15–2:30 | Identidad | Logo, colores, tipografía y elementos gráficos reales de la web; organización, modernidad y confianza. |
+| 02 | Alana | Lean Canvas | Problema, solución, propuesta de valor, clientes, ingresos y costos. |
+| 02 | Alana | Comunicar | Ethos, pathos y logos (Castellano) y vocabulario de negocios (Inglés). |
+| 03 | Clover Brito · 2:30–3:50 | La app | Los cinco pasos del prototipo: evaluación, planificador, pendientes, calificaciones (simulador de notas) y Focus. |
+| 03 | Clover | Proceso | La experiencia de usuario y el ciclo crear → evaluar → mejorar. |
+| 04 | Samuel Cedeño · 3:50–5:10 | Integración con Quanta | Entender, verificar y proteger los datos; filas importadas de ejemplo («en progreso»). |
+| 04 | Samuel | Reglas o IA | Un promedio se calcula con reglas (14 · 16 · 12 = 14); Frank, la IA, solo donde aporta. |
+| 04 | Samuel | Depurar | Identificar el origen, probar soluciones, verificar. |
+| 05 | Susana · 5:10–6:30 | Modelo financiero | Simulador: USD 75 fijos, 0,75 por usuario, 5,99 la suscripción; 15 suscriptores superan el punto de equilibrio. |
+| 05 | Susana | Responsabilidad | Formalización, propiedad intelectual, obligaciones tributarias y responsabilidad social; privacidad. |
+| 05 | Susana | Materias | Todo lo que combinamos en Lapso, y la transición al inglés. |
+| 06 | Todo el equipo · 6:30–8:00 | Reflection | Las cinco reflexiones en inglés y «Thank you». |
+
+Las respuestas de la encuesta, las notas del promedio, las filas importadas de
+Quanta y la respuesta de Frank son **datos de ejemplo**: reemplácenlos por los
+reales del equipo.
 
 ## Demostraciones al bajar por la página
 
@@ -42,17 +54,24 @@ reproduce sola, como un motion graphic, justo cuando su panel está a la vista.
 Un cursor animado hace lo mismo que haría una persona, así que cada acción se
 entiende sin sonido.
 
-| Parte | Tipo | Qué se ve | Panel que la dispara |
-| --- | --- | --- | --- |
-| Portada | Animación programada | El carrusel recorre las funciones. | Carrusel |
-| Gancho | Animación programada | «Buscar la información»: el reloj baja a 30:00 y aparecen las pistas; luego «Verlo con Lapso» las reúne. | Reloj y mesa |
-| Problema | Animación programada | Las tres preguntas aparecen en orden; se resalta la vacía. | Las tres columnas |
-| Lo que vamos a medir | Animación programada | Corre el cronómetro, se marcan fecha y rato (2 de 3). | Ficha de observación |
-| Prototipo (5 pasos) | Animación programada | Abre la guía · sube «Resolver ejercicios» y se ajustan las horas · marca la tarea (9 → 10 de 12) · meta 13 → 15 (necesita 15,5) · Focus: sesión y cuestionario. | Panel de la app |
-| Modelo financiero | Animación programada | De 14 a 15 estudiantes (de faltar USD 1,64 a quedar USD 3,60) y luego a 100. | Simulador |
-| Preguntas del piloto | Animación programada | Las tres tarjetas aparecen una a una. | Tarjetas |
-| Petición | Animación programada | Peticiones, comparación y estado actual. | Peticiones |
-| Frank IA | Animación programada | Aparece la pregunta, Frank escribe y luego responde. | Chat de Frank |
+| Lámina | Qué se ve | Panel que la dispara |
+| --- | --- | --- |
+| Portada | El carrusel recorre las funciones. | Carrusel |
+| Origen | «Buscar la información»: el reloj baja a 30:00 y aparecen las pistas; luego «Verlo con Lapso» las reúne. | Reloj y mesa |
+| Encuesta | Se marcan las respuestas (de ejemplo) y se resalta el resultado. | Ficha de encuesta |
+| Sector cuaternario | Aparecen las tres columnas y el punto de partida. | Las tres columnas |
+| Identidad | Aparecen logo, colores, tipografía y elementos; luego los tres valores. | Tablero de marca |
+| Lean Canvas | Se llenan las seis celdas y se enlaza problema → solución. | Lienzo |
+| Comunicar | Ethos, pathos y logos; luego el vocabulario en inglés. | Retórica y vocabulario |
+| La app (5 pasos) | Abre la guía · sube «Resolver ejercicios» y se ajustan las horas · marca la tarea (9 → 10 de 12) · meta 13 → 15 (necesita 15,5) · Focus. | Panel de la app |
+| Proceso | Crear, evaluar y mejorar se encienden y el ciclo gira. | Ciclo |
+| Integración | Los pasos del flujo y las filas importadas; se resalta la que falta revisar. | Flujo e importación |
+| Reglas o IA | Se calcula el promedio; luego Frank recibe la pregunta y responde. | Promedio y chat |
+| Depurar | Las tres tarjetas aparecen una a una. | Tarjetas |
+| Modelo financiero | De 14 a 15 estudiantes (de faltar USD 1,64 a quedar USD 3,60) y luego a 100. | Simulador |
+| Responsabilidad | Las cuatro tarjetas y la nota de privacidad. | Tarjetas |
+| Materias | Las materias alrededor de Lapso. | Mapa |
+| Reflection | Las cinco reflexiones y «Thank you». | Reflexiones |
 
 El proyecto no contiene archivos de video: todas las demostraciones son
 secuencias reales de la interfaz (HTML, CSS y JavaScript). Si se agrega un
@@ -75,7 +94,7 @@ Reglas del recorrido:
   arranca la que está viendo. Si vuelve, la anterior sigue desde donde quedó.
   Un pequeño movimiento del scroll no la reinicia.
 - **Al terminar,** el resultado queda a la vista con un botón discreto
-  «Repetir». En el gancho es su propio botón «Repetir la escena».
+  «Repetir». En el origen es su propio botón «Repetir la escena».
 - **El prototipo** recorre sus cinco pasos en orden mientras el panel esté a la
   vista, con una pausa para leer el resultado de cada uno.
 - **Ceder el control:** elegir un paso, arrastrar un bloque, mover el simulador
@@ -90,12 +109,13 @@ Reglas del recorrido:
 
 ## Modo presentación
 
-Botón **Ver presentación ↗**. Recorre 13 paradas, una por momento del guion:
+Botón **Ver presentación ↗**. Recorre 20 paradas, una por lámina del guion:
 
-1. Lapso · 2. Gancho · 3. El problema · 4. Lo que vamos a medir ·
-5–9. Demo (evaluación, plan, avance, calificaciones, Focus) ·
-10. Modelo financiero · 11. Lo que mediría el piloto · 12. Nuestra petición ·
-13. Cierre con Frank.
+1. Lapso · 2. Origen · 3. Encuesta · 4. Sector cuaternario · 5. Identidad ·
+6. Lean Canvas · 7. Comunicar · 8–12. App (evaluación, planificador,
+pendientes, calificaciones, Focus) · 13. Proceso · 14. Integración con Quanta ·
+15. Reglas o IA · 16. Depurar · 17. Modelo financiero · 18. Responsabilidad ·
+19. Materias · 20. Reflection.
 
 Cada parada se amplía o reduce sola para caber en la pantalla, y todos los
 controles siguen funcionando.
@@ -104,9 +124,9 @@ controles siguen funcionando.
 
 En la presentación, cada parada reproduce su demostración al llegar.
 
-El gancho, el modelo financiero y el cierre tienen **dos golpes** (los puntos
+El origen, «Reglas o IA» y el modelo financiero tienen **dos golpes** (los puntos
 junto al contador): el segundo sigue solo tras una pausa breve (reunirlo todo en
-Lapso, llevar el simulador a 100, preguntar a Frank).
+Lapso, preguntar a Frank, llevar el simulador a 100).
 
 - **→** mientras la animación corre la completa al instante; en la pausa lanza
   ya el siguiente golpe; cuando todo terminó, pasa a la parada siguiente.
@@ -122,7 +142,7 @@ Lapso, llevar el simulador a 100, preguntar a Frank).
 | Inicio / Fin | primera / última parada |
 | R | repite la animación de la parada desde el inicio |
 | A | enciende o apaga la animación automática (botón **Auto**) |
-| N | muestra u oculta el guion del presentador (quién habla, minuto y claves) |
+| N | muestra u oculta el guion del presentador (quién habla, minuto, claves y las indicaciones en inglés) |
 | Esc | salir (se conservan los cambios) |
 
 El guion del presentador aparece abajo a la izquierda; está oculto por defecto
@@ -151,17 +171,18 @@ SHOTS=capturas node web/_pruebas/capturas.js
 ```
 
 `desplazamiento.js` recorre la página en escritorio (1440 × 900) y en un
-teléfono (390 × 844): bajar lentamente, desplazamiento continuo, bajar rápido
-hasta Frank, volver a una sección anterior, intervenir a mitad, cambiar de
+teléfono (390 × 844): bajar lentamente lámina por lámina, desplazamiento
+continuo, bajar rápido hasta Frank (lámina de Samuel), volver a una sección anterior, intervenir a mitad, cambiar de
 pestaña y, en el teléfono, título visible con el panel todavía abajo. También
 prueba movimiento reducido y un video de muestra (generado con ffmpeg, si está
 instalado), incluido el caso de reproducción bloqueada. Un monitor dentro de la
 página comprueba en cada recorrido que ninguna demo corra con su panel fuera de
 la pantalla, que el cursor no salga de ella y que la página no se desplace sola.
 
-El recorrido revisa en 1366 × 768 y en un teléfono de 390 × 844 el gancho, la
-ficha de observación, los cinco pasos del prototipo, las cifras del simulador,
-la respuesta de Frank, las 13 paradas (que cada una quepa sobre la barra), el
+El recorrido revisa en 1366 × 768 y en un teléfono de 390 × 844 que estén las
+16 láminas con su orador, el origen, la encuesta, el promedio por reglas, los
+cinco pasos de la app, las cifras del simulador, la respuesta de Frank, las 20
+paradas (que cada una quepa sobre la barra), el
 arrastre con zoom, el teclado, el guion, la animación automática (golpes
 encadenados, → que completa, R, A, ceder el control al tocar, animación al
 desplazarse por la página y que se repita al volver, movimiento reducido) y la
