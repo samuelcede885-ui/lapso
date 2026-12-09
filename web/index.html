@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lapso · Tu semana de estudio, en orden</title>
+<title>Lapso · Presentación para docentes</title>
 <meta name="description" content="Lapso reúne tus evaluaciones, guías y pendientes en un solo lugar y los convierte en un plan de estudio.">
 <meta name="theme-color" content="#002EC9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Crect width='1254' height='1254' rx='280' fill='%230050F2'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='115' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M303 378A394 394 0 0 1 924 866'/%3E%3Cpath d='M415 510V905H735'/%3E%3C/g%3E%3C/svg%3E">
@@ -40,6 +40,16 @@
   </defs>
 </svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></g></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+    <symbol id="i-grupo" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8" r="3.4"/><circle cx="16.5" cy="9" r="2.8"/><path d="M2 20c.6-3.6 3.2-5.6 6.5-5.6S14.4 16.4 15 20zM15.6 14.2c3 .1 5.6 1.8 6.2 5.8h-5.2c-.2-2.3-.6-4.2-1-5.8z"/></g></symbol>
+    <symbol id="i-notas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+  </defs>
+</svg>
+
 <a class="saltar" href="#historia">Saltar a la demostración</a>
 
 <header class="cabecera" id="cabecera">
@@ -48,8 +58,10 @@
     <span class="marca-nombre">Lapso</span>
   </a>
   <nav class="cabecera-nav vidrio" aria-label="Secciones">
-    <a href="#historia" data-ir="1">Cómo funciona</a>
-    <a href="#historia" data-ir="2">Demo</a>
+    <a href="#problema">Problema</a>
+    <a href="#historia" data-ir="1">Demo</a>
+    <a href="#modelo">Modelo</a>
+    <a href="#piloto">Piloto</a>
   </nav>
   <button class="btn btn-claro btn-chico" type="button" id="btnPresentar">Ver presentación <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></button>
 </header>
@@ -67,7 +79,7 @@
       <h1 id="titulo" class="entra entra-1">Tu semana de estudio,<br> en orden.</h1>
       <p class="entra entra-2">Tus evaluaciones, guías y pendientes en un solo lugar.</p>
       <div class="portada-acciones entra entra-3">
-        <a class="btn btn-claro" href="#historia" data-ir="1">Descubrir Lapso</a>
+        <a class="btn btn-claro" href="#gancho">Descubrir Lapso</a>
         <a class="btn btn-vidrio vidrio" href="#historia" data-ir="2" data-enfocar="bloques">Probar la demo</a>
       </div>
     </div>
@@ -119,9 +131,9 @@
           <span class="t-sub">Avance de la semana</span>
         </button>
 
-        <!-- 4 · Agente -->
-        <button class="tarjeta t-durazno" type="button" data-i="4" data-vista="agente" aria-label="Agente Lapso: ¿Qué repaso hoy?">
-          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-chispa"/></svg>Agente Lapso</span>
+        <!-- 4 · Frank IA -->
+        <button class="tarjeta t-durazno" type="button" data-i="4" data-vista="agente" aria-label="Frank IA: ¿Qué repaso hoy?">
+          <span class="t-etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-chispa"/></svg>Frank · IA</span>
           <span class="t-burbuja t-burbuja-yo">¿Qué repaso hoy?</span>
           <span class="t-burbuja t-burbuja-agente">La guía de movimiento: tu prueba de Física es mañana a las 9:00.</span>
         </button>
@@ -132,16 +144,114 @@
         <button class="btn btn-tinta btn-chico" type="button" id="cAbrir">Ver plan</button>
         <button class="flecha vidrio vidrio-claro" type="button" id="cSiguiente" aria-label="Tarjeta siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
       </div>
-          </div>
+    </div>
 
     <span class="ejemplo ejemplo-portada">Datos de ejemplo</span>
   </section>
 
-  <!-- ============ HISTORIA ============ -->
+  <!-- ============ 1 · GANCHO ============ -->
+  <section class="seccion gancho" id="gancho" aria-labelledby="ganchoTitulo">
+    <div class="encaje gancho-encaje">
+      <div class="gancho-texto revela">
+        <p class="antetitulo">Imagina esta tarde</p>
+        <h2 id="ganchoTitulo">Mañana tienes prueba de Física y te quedan 35&nbsp;minutos. ¿En qué gastas los primeros cinco?</h2>
+        <div class="reloj" id="reloj" data-estado="inicio">
+          <svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg>
+          <span class="reloj-num" id="relojNum">35:00</span>
+          <span class="reloj-txt" id="relojTxt">para estudiar</span>
+        </div>
+        <div class="gancho-acciones">
+          <button class="btn btn-azul" type="button" id="btnBuscar"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg>Buscar la información</button>
+          <button class="btn btn-borde" type="button" id="btnReunir" disabled>Verlo con Lapso</button>
+        </div>
+      </div>
+
+      <div class="mesa revela" id="mesa" data-fase="0" aria-live="polite">
+        <div class="mesa-lapso" aria-hidden="true">
+          <span class="mesa-lapso-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
+          <span class="mesa-lapso-txt">Prueba de Física · todo en un lugar</span>
+        </div>
+        <article class="pieza pieza-1" aria-label="La fecha, en la agenda">
+          <span class="pieza-oculta">¿Dónde está la fecha?</span>
+          <span class="pieza-donde"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agenda</span>
+          <strong>Prueba de Física</strong>
+          <span>Martes 8 dic · 9:00</span>
+        </article>
+        <article class="pieza pieza-2" aria-label="Los temas, en la guía">
+          <span class="pieza-oculta">¿Qué temas entran?</span>
+          <span class="pieza-donde"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Guía del profesor</span>
+          <strong>Velocidad y aceleración</strong>
+          <span>v = d / t · a = Δv / Δt</span>
+        </article>
+        <article class="pieza pieza-3" aria-label="La última indicación, en un mensaje">
+          <span class="pieza-oculta">¿Y la última indicación?</span>
+          <span class="pieza-donde"><svg class="ic" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensaje del profesor</span>
+          <strong>«Entran los ejercicios de la guía.»</strong>
+          <span>Ayer, 6:40 p. m.</span>
+        </article>
+        <span class="ejemplo mesa-ejemplo">Escena de ejemplo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · PROBLEMA ============ -->
+  <section class="seccion problema" id="problema" aria-labelledby="problemaTitulo">
+    <div class="encaje">
+      <div class="parte" data-parte="1">
+        <div class="seccion-cabeza revela">
+          <p class="antetitulo">El problema</p>
+          <h2 id="problemaTitulo">La fecha dice cuándo. La guía dice qué. ¿Quién dice qué hacer hoy?</h2>
+        </div>
+        <ol class="tres revela">
+          <li class="tres-col">
+            <span class="tres-pregunta">¿Cuándo es la prueba?</span>
+            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg><span><small>Lo responde la agenda</small><strong>Martes · 9:00</strong></span></span>
+          </li>
+          <li class="tres-col">
+            <span class="tres-pregunta">¿Qué entra?</span>
+            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg><span><small>Lo responde la guía</small><strong>Velocidad y aceleración</strong></span></span>
+          </li>
+          <li class="tres-col tres-vacia">
+            <span class="tres-pregunta">¿Qué hago hoy con mi tiempo?</span>
+            <span class="tres-resp"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span><small>Ninguna lo responde sola</small><strong>Aquí entra Lapso</strong></span></span>
+          </li>
+        </ol>
+        <p class="seccion-frase revela">Si además hay una entrega de otra materia, es fácil empezar por lo más rápido y dejar para el final <strong>lo que más cuesta</strong>.</p>
+      </div>
+
+      <div class="parte medicion" data-parte="2">
+        <div class="medicion-texto revela">
+          <p class="antetitulo">Lo que vamos a medir</p>
+          <h3>Una tarea concreta, con reloj.</h3>
+          <p>Un compañero encuentra la fecha de una evaluación, identifica los temas y reserva un rato realista para estudiarlos.</p>
+          <p class="por-averiguar"><strong>Por averiguar:</strong> con qué frecuencia ocurre y cuánto tiempo se pierde.</p>
+        </div>
+        <div class="ficha-obs revela" id="fichaObs">
+          <div class="ficha-obs-cabeza">
+            <span class="resumen-rotulo">Ficha de observación</span>
+            <span class="chip">Propuesta · sin datos aún</span>
+          </div>
+          <div class="crono">
+            <span class="crono-num" id="cronoNum" role="timer" aria-label="Tiempo">0:00</span>
+            <button class="btn btn-tinta btn-chico" type="button" id="btnCrono">Iniciar</button>
+          </div>
+          <ul class="obs-lista" aria-label="Datos correctos">
+            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="fecha"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Fecha correcta</label></li>
+            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="temas"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Temas correctos</label></li>
+            <li><label class="obs"><span class="caja"><input type="checkbox" data-obs="rato"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 11.5 4 4 8-8.5"/></svg></span>Rato realista reservado</label></li>
+          </ul>
+          <p class="obs-resultado" id="obsResultado" aria-live="polite">Datos correctos: <strong>0 de 3</strong></p>
+          <p class="obs-nota">Si termina rápido pero repasa el tema equivocado, el problema sigue ahí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · DEMO ============ -->
   <section class="historia" id="historia" aria-labelledby="historiaTitulo">
-    <div class="historia-marco" id="historiaMarco">
+    <div class="historia-marco encaje" id="historiaMarco">
     <div class="historia-cabeza revela">
-      <p class="antetitulo">Cómo funciona</p>
+      <p class="antetitulo">La solución · Prototipo</p>
       <h2 id="historiaTitulo">De la guía del profesor a tu plan de estudio.</h2>
     </div>
 
@@ -159,6 +269,14 @@
           <span class="paso-num">3</span>
           <span class="paso-texto"><span class="paso-kicker">Paso 3</span><span class="paso-titulo">Registra tu avance</span><span class="paso-frase">Marca lo que terminas y mira avanzar tu semana.</span></span>
         </button></li>
+        <li><button class="paso" type="button" data-paso="4" aria-controls="app">
+          <span class="paso-num">4</span>
+          <span class="paso-texto"><span class="paso-kicker">Paso 4</span><span class="paso-titulo">Revisa tus notas</span><span class="paso-frase">Simula qué nota necesitas para tu meta.</span></span>
+        </button></li>
+        <li><button class="paso" type="button" data-paso="5" aria-controls="app">
+          <span class="paso-num">5</span>
+          <span class="paso-texto"><span class="paso-kicker">Paso 5</span><span class="paso-titulo">Estudia en Focus</span><span class="paso-frase">Elige el tema, inicia una sesión y ponte a prueba.</span></span>
+        </button></li>
       </ol>
 
       <p class="frase-movil" id="fraseMovil"></p>
@@ -166,7 +284,7 @@
       <div class="app" id="app">
         <div class="app-barra">
           <span class="app-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
-          <span class="app-dia">Lunes 7 dic</span>
+          <span class="app-dia">Lunes 7 dic · 4:00 p. m.</span>
           <span class="avatar" role="img" aria-label="Perfil de ejemplo"><svg aria-hidden="true"><use href="#i-persona"/></svg></span>
         </div>
 
@@ -178,7 +296,7 @@
           </div>
           <div class="evaluacion">
             <h3>Prueba de movimiento</h3>
-            <p class="evaluacion-cuando">Martes 8 dic · 9:00</p>
+            <p class="evaluacion-cuando">Mañana, martes 8 dic · 9:00</p>
             <span class="chip chip-peso">20 % de la nota</span>
           </div>
           <div class="guia" id="guia">
@@ -204,14 +322,19 @@
               <span class="materia-icono"><svg aria-hidden="true"><use href="#i-atomo"/></svg></span>
               <span class="materia-nombre">Física</span>
             </div>
-            <span class="escena-contexto">Prueba de movimiento · Martes 9:00</span>
+            <span class="escena-contexto">Prueba de movimiento · Mañana 9:00</span>
+          </div>
+          <div class="ayer" aria-label="Lo que pasó ayer">
+            <span class="ayer-rotulo">Ayer</span>
+            <span class="ayer-item ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Expliqué las dos fórmulas</span>
+            <span class="ayer-item error"><svg class="ic" aria-hidden="true"><use href="#i-cerrar"/></svg>Elegí mal cuál usar en un problema</span>
           </div>
           <div class="plan-cabeza">
-            <h3>Repaso del lunes</h3>
+            <h3>Repaso de hoy</h3>
             <span class="chip" data-txt="planTotal">35 min</span>
           </div>
           <ol class="bloques" id="bloques" aria-label="Bloques del repaso. Arrastra o usa las flechas para cambiar el orden."></ol>
-          <p class="pista-uso">Arrastra un bloque o usa las flechas.</p>
+          <p class="pista-uso">Arrastra un bloque o usa las flechas: las horas se recalculan y sigues terminando a las <span data-txt="planFin">16:35</span>.</p>
           <div class="escena-acciones">
             <button class="btn btn-azul" type="button" data-ir="3">Empezar repaso <svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
           </div>
@@ -238,7 +361,7 @@
           </div>
           <div class="resumen">
             <div class="resumen-semana">
-              <span class="resumen-rotulo">Tu semana</span>
+              <span class="resumen-rotulo">Tu semana · cuenta tareas terminadas</span>
               <span class="resumen-valor" data-txt="semanaLargo">9 de 12 actividades</span>
               <span class="riel" aria-hidden="true"><span data-barra="semana"></span></span>
             </div>
@@ -247,6 +370,71 @@
               <span class="resumen-valor">20 % de la nota</span>
             </div>
           </div>
+          <div class="escena-acciones">
+            <button class="btn btn-suave" type="button" data-ir="4">¿Y cómo voy en Física? <svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Escena 4 -->
+        <div class="escena" data-escena="4" tabindex="-1" aria-label="Paso 4: Revisa tus notas" hidden>
+          <div class="escena-cabeza">
+            <div class="materia materia-chica" data-materia>
+              <span class="materia-icono"><svg aria-hidden="true"><use href="#i-atomo"/></svg></span>
+              <span class="materia-nombre">Física</span>
+            </div>
+            <span class="escena-contexto">Calificaciones del lapso · escala de 1 a 20</span>
+          </div>
+          <ul class="calif-lista" id="califLista" aria-label="Calificaciones de Física"></ul>
+          <div class="meta">
+            <div class="meta-control">
+              <span class="resumen-rotulo" id="metaRotulo">Mi meta en Física</span>
+              <div class="stepper" role="group" aria-labelledby="metaRotulo">
+                <button class="mini" type="button" data-meta="-1" aria-label="Bajar la meta"><svg aria-hidden="true"><use href="#i-baja"/></svg></button>
+                <output class="meta-num" id="metaNum" aria-live="polite">15</output>
+                <button class="mini" type="button" data-meta="1" aria-label="Subir la meta"><svg aria-hidden="true"><use href="#i-sube"/></svg></button>
+              </div>
+            </div>
+            <div class="meta-resultado" id="metaResultado" aria-live="polite"></div>
+          </div>
+          <p class="aclaracion">Una semana ocupada no es lo mismo que una semana en la que mejoraste.</p>
+          <div class="escena-acciones">
+            <button class="btn btn-suave" type="button" data-ir="5">Estudiar en Focus <svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Escena 5 -->
+        <div class="escena" data-escena="5" tabindex="-1" aria-label="Paso 5: Estudia en Focus" hidden>
+          <div class="focus-cabeza">
+            <span class="focus-marca">Focus</span>
+            <span class="chip chip-azul">Física</span>
+            <span class="chip">Tema 2 · Aceleración</span>
+            <button class="btn btn-tinta btn-chico focus-sesion" type="button" id="btnSesion" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg><span id="sesionTxt">Iniciar sesión · 20:00</span></button>
+          </div>
+          <div class="materiales">
+            <span class="resumen-rotulo">Materiales</span>
+            <button class="material" type="button" data-vista="biblioteca"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Guía de movimiento</button>
+            <span class="material"><svg class="ic" aria-hidden="true"><use href="#i-notas"/></svg>Ejercicios del tema 2</span>
+          </div>
+          <div class="quiz" id="quiz">
+            <span class="resumen-rotulo">Cuestionario corto</span>
+            <div class="q" data-q="1">
+              <p>1. ¿Cuál es la fórmula de la aceleración?</p>
+              <div class="opciones" role="group" aria-label="Opciones de la pregunta 1">
+                <button class="opcion" type="button" data-r="ok">a = Δv / Δt</button>
+                <button class="opcion" type="button" data-r="vel">a = d / t</button>
+                <button class="opcion" type="button" data-r="mult">a = v · t</button>
+              </div>
+            </div>
+            <div class="q" data-q="2">
+              <p>2. Un carro pasa de 10 m/s a 30 m/s en 5 s. ¿Cuánto vale Δv?</p>
+              <div class="opciones" role="group" aria-label="Opciones de la pregunta 2">
+                <button class="opcion" type="button" data-r="final">30 m/s</button>
+                <button class="opcion" type="button" data-r="ok">20 m/s</button>
+                <button class="opcion" type="button" data-r="suma">40 m/s</button>
+              </div>
+            </div>
+          </div>
+          <div class="diagnostico" id="diagnostico" role="status" hidden></div>
         </div>
       </div>
     </div>
@@ -258,7 +446,135 @@
       <span class="ejemplo">Datos de ejemplo · Todo funciona en este navegador</span>
     </div>
   </section>
+
+  <!-- ============ 4 · MODELO FINANCIERO ============ -->
+  <section class="seccion modelo" id="modelo" aria-labelledby="modeloTitulo">
+    <div class="encaje">
+      <div class="parte" data-parte="1">
+        <div class="seccion-cabeza revela">
+          <p class="antetitulo">Modelo financiero</p>
+          <h2 id="modeloTitulo">¿Qué costaría mantener Lapso?</h2>
+        </div>
+        <div class="simulador revela">
+          <div class="sim-control">
+            <label class="sim-rotulo" for="simRango">Suscriptores en un mes</label>
+            <output class="sim-n" id="simN" for="simRango">10</output>
+            <input class="sim-rango" type="range" id="simRango" min="0" max="120" step="1" value="10" aria-describedby="simNeto">
+            <div class="sim-atajos" role="group" aria-label="Escenarios">
+              <button class="pregunta" type="button" data-sim="14">14</button>
+              <button class="pregunta" type="button" data-sim="15">15</button>
+              <button class="pregunta" type="button" data-sim="100">100</button>
+            </div>
+            <dl class="supuestos">
+              <div><dt>Precio por estudiante</dt><dd>USD 5,99 / mes</dd></div>
+              <div><dt>Costos fijos <small>plataforma, infraestructura, mantenimiento</small></dt><dd>USD 75 / mes</dd></div>
+              <div><dt>Costo por estudiante <small>procesamiento e IA</small></dt><dd>USD 0,75</dd></div>
+              <div class="supuesto-clave"><dt>Queda de cada suscripción</dt><dd>USD 5,24</dd></div>
+            </dl>
+          </div>
+          <div class="sim-resultado">
+            <div class="sim-cifras">
+              <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-ing"></i>Ingresos</span><strong id="simIng">USD 59,90</strong></div>
+              <div class="cifra"><span class="cifra-rotulo"><i class="clave clave-cos"></i>Costos</span><strong id="simCos">USD 82,50</strong></div>
+              <div class="cifra cifra-neto" id="simNetoCaja"><span class="cifra-rotulo" id="simNetoTxt">Faltan para cubrir costos</span><strong id="simNeto">USD 22,60</strong></div>
+            </div>
+            <figure class="sim-figura">
+              <svg class="sim-grafico" id="simGrafico" viewBox="0 0 600 270" role="img" aria-labelledby="simGraficoTxt"></svg>
+              <figcaption class="sr" id="simGraficoTxt">Ingresos y costos mensuales según el número de suscriptores. Las líneas se cruzan entre 14 y 15 suscriptores.</figcaption>
+            </figure>
+            <p class="sim-nota">Estimaciones, antes de salarios, impuestos e inversión inicial.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="parte preguntas-piloto" data-parte="2">
+        <div class="seccion-cabeza revela">
+          <p class="antetitulo">Son estimaciones</p>
+          <h2>Tres preguntas que el piloto debe responder.</h2>
+        </div>
+        <ol class="tarjetas-piloto revela">
+          <li class="tp">
+            <span class="tp-num">1</span>
+            <strong>¿Cuánto cuesta atender a un estudiante?</strong>
+            <span>Registraremos el consumo de cada cuenta.</span>
+          </li>
+          <li class="tp">
+            <span class="tp-num">2</span>
+            <strong>¿Pagarían las familias el precio propuesto?</strong>
+            <span>Preguntaremos por separado a los representantes.</span>
+          </li>
+          <li class="tp tp-negra">
+            <span class="tp-num">3</span>
+            <strong>¿Vuelven por iniciativa propia?</strong>
+            <span>Contaremos quién la usa la semana siguiente para otra materia.</span>
+          </li>
+        </ol>
+        <p class="decision revela">Con esas respuestas decidiremos si conviene <span>ajustar el precio</span><span>reducir costos</span><span>ampliar la prueba</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · PILOTO ============ -->
+  <section class="seccion piloto" id="piloto" aria-labelledby="pilotoTitulo">
+    <div class="encaje">
+      <div class="seccion-cabeza revela">
+        <p class="antetitulo">Nuestra petición</p>
+        <h2 id="pilotoTitulo">Una primera inversión de tiempo y acompañamiento.</h2>
+      </div>
+      <div class="peticiones revela">
+        <div class="peticion peticion-negra">
+          <span class="peticion-icono"><svg class="ic" aria-hidden="true"><use href="#i-grupo"/></svg></span>
+          <span class="peticion-num">2 a 5</span>
+          <strong>estudiantes en un piloto autorizado</strong>
+        </div>
+        <div class="peticion">
+          <span class="peticion-icono"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg></span>
+          <span class="peticion-num">1</span>
+          <strong>evaluación elegida con ustedes</strong>
+        </div>
+        <div class="comparar">
+          <span class="resumen-rotulo">Compararemos</span>
+          <div class="comparar-fila"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg><strong>Tiempo de preparación</strong></div>
+          <div class="comparar-fila"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><strong>Exactitud del plan</strong></div>
+          <span class="comparar-nota">Sin Lapso y con Lapso · por medir</span>
+        </div>
+      </div>
+      <ul class="estado-actual revela">
+        <li><i class="punto-estado listo"></i>Hoy usamos registros manuales.</li>
+        <li><i class="punto-estado pendiente"></i>La conexión con Quanta sigue pendiente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 · CIERRE CON FRANK ============ -->
+  <section class="seccion frank" id="frank" aria-labelledby="frankTitulo">
+    <div class="encaje frank-encaje">
+      <div class="frank-texto revela">
+        <p class="antetitulo">Cierre · Frank IA</p>
+        <h2 id="frankTitulo">Son las cuatro. ¿Por dónde empiezo?</h2>
+        <blockquote class="ingles" lang="en">
+          <p>Imagine you have a physics test tomorrow and only thirty-five minutes to study. You have the teacher’s guide and your notes, but you still have one question: <strong>what should I study first?</strong> Let’s ask Frank.</p>
+        </blockquote>
+      </div>
+      <div class="frank-chat revela">
+        <div class="frank-barra">
+          <span class="frank-avatar"><svg aria-hidden="true"><use href="#i-chispa"/></svg></span>
+          <strong>Frank</strong>
+          <span class="chip">Respuesta de ejemplo</span>
+        </div>
+        <div class="chat chat-frank" id="chatFrank" aria-live="polite"></div>
+        <button class="btn btn-azul" type="button" id="btnFrank">¿Qué repaso hoy?</button>
+      </div>
+      <p class="gracias revela">Con su apoyo, queremos comprobar si Lapso ayuda a otros estudiantes a hacer lo mismo. <strong>Gracias.</strong></p>
+    </div>
+  </section>
 </main>
+
+<footer class="pie">
+  <span class="app-marca"><svg aria-hidden="true"><use href="#i-logo"/></svg>Lapso</span>
+  <span>Proyecto estudiantil · El Peñón, Caracas</span>
+  <span class="ejemplo">Todos los datos de esta página son de ejemplo.</span>
+</footer>
 
 <!-- ============ VISTA DE TARJETA ============ -->
 <dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
@@ -271,14 +587,20 @@
 </dialog>
 
 <!-- ============ MODO PRESENTACIÓN ============ -->
-<div class="expo vidrio vidrio-oscuro" id="expo" hidden>
-  <button class="flecha flecha-oscura" type="button" id="expoAnterior" aria-label="Escena anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
-  <div class="expo-estado">
-    <span class="expo-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span id="expoNombre" aria-live="polite">1 / 4 · Portada</span>
+<aside class="notas vidrio vidrio-oscuro" id="notas" aria-label="Notas del guion" hidden>
+  <p class="notas-quien"><strong id="notasQuien"></strong><span id="notasTiempo"></span></p>
+  <ul class="notas-guion" id="notasGuion"></ul>
+</aside>
+
+<div class="expo vidrio vidrio-oscuro" id="expo" role="toolbar" aria-label="Controles de la presentación" hidden>
+  <button class="flecha flecha-oscura" type="button" id="expoAnterior" aria-label="Parada anterior"><svg class="ic" aria-hidden="true"><use href="#i-flecha-i"/></svg></button>
+  <div class="expo-estado" aria-live="polite">
+    <strong id="expoContador">1 de 13</strong>
+    <span id="expoNombre">Lapso</span>
   </div>
-  <button class="flecha flecha-oscura" type="button" id="expoSiguiente" aria-label="Escena siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
+  <button class="flecha flecha-oscura" type="button" id="expoSiguiente" aria-label="Parada siguiente"><svg class="ic" aria-hidden="true"><use href="#i-flecha-d"/></svg></button>
   <span class="expo-sep" aria-hidden="true"></span>
+  <button class="expo-boton" type="button" id="expoNotas" aria-pressed="false" aria-label="Guion del presentador" title="Guion (tecla N)"><svg class="ic" aria-hidden="true"><use href="#i-notas"/></svg><span>Guion</span></button>
   <button class="expo-boton" type="button" data-reiniciar title="Reiniciar demo"><svg class="ic" aria-hidden="true"><use href="#i-reiniciar"/></svg><span class="sr">Reiniciar demo</span></button>
   <button class="expo-boton expo-salir" type="button" id="expoSalir">Salir <kbd>Esc</kbd></button>
 </div>

@@ -1,6 +1,8 @@
 /* =========================================================
-   Lapso · Web de presentación
-   Todo funciona en el navegador con datos de ejemplo locales.
+   Lapso · Web de presentación para docentes
+   Sigue el guion: gancho, problema, prototipo, modelo financiero,
+   petición y cierre con Frank. Todo funciona en el navegador
+   con datos de ejemplo locales.
    ========================================================= */
 (() => {
   'use strict';
@@ -14,6 +16,9 @@
   const sinMov = () => consultaMov.matches;
   const esMovil = () => innerWidth <= 860;
   const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dec = (v, max = 1) => v.toLocaleString('es-VE', { minimumFractionDigits: 0, maximumFractionDigits: max });
+  const usd = v => 'USD ' + (Math.round(v * 100) / 100).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
   /* ---------------------------------------------------------
      Datos de ejemplo y estado compartido
@@ -22,16 +27,32 @@
     guia: { titulo: 'Repasar la guía', dur: 15 },
     ejercicios: { titulo: 'Resolver ejercicios', dur: 20 }
   };
-  const HORA_INICIO = 16 * 60;           // lunes 16:00
+  const HORA_INICIO = 16 * 60;           // lunes 4:00 p. m.
   const SEMANA_HECHAS = 9;                // actividades ya hechas (las 2 del repaso están pendientes)
   const SEMANA_TOTAL = 12;
+  const PASOS = 5;
+
+  // Calificaciones de Física (escala de 1 a 20). La prueba de mañana está pendiente.
+  const NOTAS = [
+    { nombre: 'Taller de velocidad', peso: 20, nota: 16 },
+    { nombre: 'Laboratorio de movimiento', peso: 30, nota: 14 },
+    { nombre: 'Exposición', peso: 30, nota: 15 },
+    { nombre: 'Prueba de movimiento', peso: 20, nota: null }
+  ];
+  const ACUMULADO = NOTAS.reduce((s, n) => s + (n.nota == null ? 0 : n.nota * n.peso / 100), 0);
+  const PESO_HECHO = NOTAS.reduce((s, n) => s + (n.nota == null ? 0 : n.peso), 0);
+  const PESO_PRUEBA = NOTAS.find(n => n.nota == null).peso;
+
+  const SESION_SEG = 20 * 60;
 
   const estadoInicial = () => ({
     paso: 1,
     guiaAbierta: false,
     orden: ['guia', 'ejercicios'],
     hechas: { guia: false, ejercicios: false },
-    materia: null
+    materia: null,
+    meta: 15,
+    quiz: { 1: null, 2: null }
   });
   let estado = estadoInicial();
 
@@ -49,7 +70,8 @@
   const hechasRepaso = () => estado.orden.filter(id => estado.hechas[id]).length;
   const hechasSemana = () => SEMANA_HECHAS + hechasRepaso();
 
-  let escala = 1;   // escala del encuadre en modo presentación
+  let escala = 1;   // zoom del encuadre en modo presentación (para el arrastre)
+  let expo = null;  // índice de la parada actual, o null fuera del modo presentación
 
   const vivo = $('#vivo');
   const anunciar = t => { vivo.textContent = ''; requestAnimationFrame(() => { vivo.textContent = t; }); };
@@ -63,6 +85,14 @@
     avisoT = setTimeout(() => aviso.classList.remove('visible'), 2200);
   }
 
+  // Volver a encuadrar en modo presentación cuando el contenido cambia de alto
+  let reencajarT = null;
+  function reencajar() {
+    if (expo === null) return;
+    clearTimeout(reencajarT);
+    reencajarT = setTimeout(() => encajar(), 30);
+  }
+
   /* ---------------------------------------------------------
      Indicadores (anillos, barras y textos que dependen del estado)
      --------------------------------------------------------- */
@@ -74,7 +104,8 @@
       semanaPct: `${pctSem} %`,
       semanaLargo: `${sem} de ${SEMANA_TOTAL} actividades`,
       repasoCorto: `${rep} de ${estado.orden.length}`,
-      planTotal: `${totalMin()} min`
+      planTotal: `${totalMin()} min`,
+      planFin: hhmm(HORA_INICIO + totalMin())
     };
     $$('[data-txt]').forEach(el => {
       const v = textos[el.dataset.txt];
@@ -89,8 +120,7 @@
 
     const completo = rep === estado.orden.length;
     const caja = $('#completado');
-    if (completo && caja.hidden) { caja.hidden = false; }
-    else if (!completo && !caja.hidden) { caja.hidden = true; }
+    if (completo === caja.hidden) { caja.hidden = !completo; reencajar(); }
   }
 
   /* ---------------------------------------------------------
@@ -299,6 +329,131 @@
   btnGuia.addEventListener('click', () => {
     estado.guiaAbierta = !estado.guiaAbierta;
     pintarGuia();
+    reencajar();
+  });
+
+  /* ---------------------------------------------------------
+     Paso 4: calificaciones y meta
+     --------------------------------------------------------- */
+  const califLista = $('#califLista');
+  const metaNum = $('#metaNum');
+  const metaResultado = $('#metaResultado');
+
+  function pintarCalificaciones() {
+    califLista.innerHTML = NOTAS.map(n => `
+      <li class="calif${n.nota == null ? ' calif-pendiente' : ''}">
+        <span class="calif-nombre">${n.nombre}<small>${n.nota == null ? 'Mañana · 9:00' : 'Entregada'}</small></span>
+        <span class="calif-peso">${n.peso} %</span>
+        <strong class="calif-nota">${n.nota == null ? '?' : n.nota}</strong>
+      </li>`).join('');
+  }
+
+  function pintarMeta() {
+    const meta = estado.meta;
+    metaNum.textContent = String(meta);
+    $('[data-meta="-1"]').disabled = meta <= 10;
+    $('[data-meta="1"]').disabled = meta >= 20;
+    const promedio = ACUMULADO / (PESO_HECHO / 100);
+    const necesita = Math.round((meta - ACUMULADO) / (PESO_PRUEBA / 100) * 10) / 10;
+    const maximo = Math.round((ACUMULADO + 20 * PESO_PRUEBA / 100) * 10) / 10;
+    let html;
+    if (necesita > 20) {
+      html = `<small>Con 20 en la prueba llegarías a ${dec(maximo)}</small><strong>No alcanzable</strong><span>Prueba con una meta más baja</span>`;
+      metaResultado.dataset.tipo = 'no';
+    } else if (necesita <= 1) {
+      html = `<small>Meta de ${meta}</small><strong>Asegurada</strong><span>con cualquier nota en la prueba</span>`;
+      metaResultado.dataset.tipo = 'ok';
+    } else {
+      html = `<small>Necesitas en la prueba</small><strong>${dec(necesita)}</strong><span>de 20 · promedio actual ${dec(promedio)}</span>`;
+      metaResultado.dataset.tipo = 'si';
+    }
+    metaResultado.innerHTML = html;
+  }
+
+  $$('[data-meta]').forEach(b => b.addEventListener('click', () => {
+    estado.meta = limitar(estado.meta + +b.dataset.meta, 10, 20);
+    pintarMeta();
+    anunciar(`Meta ${estado.meta}. ${metaResultado.textContent.replace(/\s+/g, ' ').trim()}`);
+    if (b.disabled) $(`[data-meta="${-b.dataset.meta}"]`).focus();
+  }));
+
+  /* ---------------------------------------------------------
+     Paso 5: Focus (sesión y cuestionario)
+     --------------------------------------------------------- */
+  const btnSesion = $('#btnSesion');
+  const sesionTxt = $('#sesionTxt');
+  let sesion = { activa: false, restante: SESION_SEG, fin: 0, t: null };
+
+  function pintarSesion() {
+    const r = Math.max(0, Math.ceil(sesion.restante));
+    btnSesion.setAttribute('aria-pressed', String(sesion.activa));
+    btnSesion.classList.toggle('en-sesion', sesion.activa);
+    if (sesion.activa) sesionTxt.textContent = `En sesión · ${mmss(r)}`;
+    else if (r < SESION_SEG) sesionTxt.textContent = r === 0 ? 'Sesión terminada' : `Reanudar · ${mmss(r)}`;
+    else sesionTxt.textContent = `Iniciar sesión · ${mmss(SESION_SEG)}`;
+  }
+  function pararSesion(reiniciarla) {
+    clearInterval(sesion.t);
+    sesion.activa = false;
+    if (reiniciarla) sesion.restante = SESION_SEG;
+    pintarSesion();
+  }
+  btnSesion.addEventListener('click', () => {
+    if (sesion.activa) {
+      sesion.restante = (sesion.fin - Date.now()) / 1000;
+      pararSesion(false);
+      return;
+    }
+    if (sesion.restante <= 0) sesion.restante = SESION_SEG;
+    sesion.activa = true;
+    sesion.fin = Date.now() + sesion.restante * 1000;
+    sesion.t = setInterval(() => {
+      sesion.restante = (sesion.fin - Date.now()) / 1000;
+      if (sesion.restante <= 0) { sesion.restante = 0; pararSesion(false); avisar('Sesión de Focus terminada'); return; }
+      pintarSesion();
+    }, 250);
+    pintarSesion();
+    anunciar('Sesión de Focus iniciada: 20 minutos.');
+  });
+
+  const quiz = $('#quiz');
+  const diagnostico = $('#diagnostico');
+
+  function pintarQuiz() {
+    $$('.q', quiz).forEach(q => {
+      const n = q.dataset.q;
+      const elegida = estado.quiz[n];
+      $$('.opcion', q).forEach(o => {
+        const esta = o.dataset.r === elegida;
+        o.classList.toggle('correcta', elegida !== null && o.dataset.r === 'ok');
+        o.classList.toggle('incorrecta', esta && o.dataset.r !== 'ok');
+        o.setAttribute('aria-pressed', String(esta));
+        o.disabled = elegida !== null && !esta && o.dataset.r !== 'ok';
+      });
+    });
+    const r1 = estado.quiz[1], r2 = estado.quiz[2];
+    if (r1 === null || r2 === null) { if (!diagnostico.hidden) { diagnostico.hidden = true; reencajar(); } return; }
+    const partes = [];
+    partes.push(r1 === 'ok' ? '<strong>Recuerdas la fórmula de aceleración.</strong>' : '<strong>Repasa la fórmula:</strong> a = Δv / Δt.');
+    if (r2 === 'ok') partes.push('Y calculas bien el cambio de velocidad.');
+    else if (r2 === 'final') partes.push('Pero confundes el <strong>cambio de velocidad</strong> con la <strong>velocidad final</strong>: Δv = 30 − 10 = 20 m/s.');
+    else partes.push('Δv se obtiene restando: 30 − 10 = 20 m/s.');
+    const todo = r1 === 'ok' && r2 === 'ok';
+    diagnostico.dataset.tipo = todo ? 'ok' : 'repaso';
+    diagnostico.innerHTML = `<p>${partes.join(' ')}</p>` + (todo
+      ? '<span class="diag-sig">Sigue con los ejercicios del tema 2.</span>'
+      : '<button class="btn btn-azul btn-chico" type="button" data-vista="biblioteca">Volver a la guía · tema 2</button>');
+    if (diagnostico.hidden) { diagnostico.hidden = false; reencajar(); }
+  }
+
+  quiz.addEventListener('click', e => {
+    const o = e.target.closest('.opcion');
+    if (!o || o.disabled) return;
+    const q = o.closest('.q').dataset.q;
+    if (estado.quiz[q] !== null) return;
+    estado.quiz[q] = o.dataset.r;
+    pintarQuiz();
+    anunciar(o.dataset.r === 'ok' ? 'Correcto.' : 'Incorrecto.');
   });
 
   /* ---------------------------------------------------------
@@ -309,7 +464,9 @@
   const FRASES = {
     1: 'La prueba y su guía, en un mismo lugar.',
     2: 'Ordena los bloques; las horas se ajustan solas.',
-    3: 'Marca lo que terminas y mira avanzar tu semana.'
+    3: 'Marca lo que terminas y mira avanzar tu semana.',
+    4: 'Simula qué nota necesitas para tu meta.',
+    5: 'Elige el tema, inicia una sesión y ponte a prueba.'
   };
 
   function pintarEscena() {
@@ -319,7 +476,6 @@
       else p.removeAttribute('aria-current');
     });
     $('#fraseMovil').textContent = FRASES[estado.paso];
-    if (expo !== null) encuadrar();
   }
 
   function enVista(el) {
@@ -332,7 +488,6 @@
   }
 
   function enmarcar(destino) {
-    if (expo !== null) { desplazarA(historia.offsetTop); return; }
     if (esMovil()) {
       const el = destino === 'bloques' || destino === 'app' ? app : historia;
       desplazarA(el.getBoundingClientRect().top + scrollY - (el === app ? 12 : 0));
@@ -342,22 +497,22 @@
   }
 
   function irPaso(n, { desplazar = false, destino = null } = {}) {
-    n = limitar(n, 1, 3);
+    n = limitar(n, 1, PASOS);
     const cambia = n !== estado.paso;
     const focoDentro = app.contains(document.activeElement);
     const aplicar = () => { estado.paso = n; pintarEscena(); };
     const terminar = () => {
-      if (focoDentro && !app.contains(document.activeElement)) {
-        $(`.escena[data-escena="${n}"]`, app).focus({ preventScroll: true });
-      } else if (focoDentro && document.activeElement.closest('.escena[hidden]')) {
+      if (focoDentro && (!app.contains(document.activeElement) || document.activeElement.closest('.escena[hidden]'))) {
         $(`.escena[data-escena="${n}"]`, app).focus({ preventScroll: true });
       }
+      if (expo !== null) return;
       if (desplazar) enmarcar(destino);
       else if (esMovil() && app.getBoundingClientRect().top < 0) desplazarA(app.getBoundingClientRect().top + scrollY - 12);
     };
 
     if (cambia && !desplazar && !sinMov() && document.startViewTransition && enVista(app)) {
       const t = document.startViewTransition(aplicar);
+      t.ready.catch(() => {});   // una transición interrumpida por otra no es un error
       t.finished.finally(terminar);
     } else {
       aplicar();
@@ -369,7 +524,11 @@
     }
   }
 
-  $$('.paso').forEach(p => p.addEventListener('click', () => irPaso(+p.dataset.paso)));
+  $$('.paso').forEach(p => p.addEventListener('click', () => {
+    const n = +p.dataset.paso;
+    if (expo !== null) mostrarParada(PARADAS.findIndex(x => x.paso === n));
+    else irPaso(n);
+  }));
 
   /* ---------------------------------------------------------
      Carrusel en arco
@@ -377,7 +536,7 @@
   const pista = $('#pista');
   const tarjetas = $$('.tarjeta', pista);
   const N = tarjetas.length;
-  const NOMBRES = ['Biblioteca', 'Agenda', 'Plan semanal', 'Por materia', 'Agente Lapso'];
+  const NOMBRES = ['Biblioteca', 'Agenda', 'Plan semanal', 'Por materia', 'Frank IA'];
   const ACCIONES = ['Abrir guía', 'Ver evaluación', 'Ver plan', 'Ver materias', 'Preguntar'];
   const btnAnterior = $('#cAnterior');
   const btnSiguiente = $('#cSiguiente');
@@ -573,6 +732,63 @@
     requestAnimationFrame(paso);
   }
 
+
+  /* ---------------------------------------------------------
+     Frank IA: respuesta de ejemplo construida con el plan actual
+     --------------------------------------------------------- */
+  const ACCION = { ejercicios: 'resolver los ejercicios', guia: 'repasar la guía de movimiento' };
+  function respuesta(clave) {
+    if (clave === 'prueba') return 'Dos temas de la guía: velocidad (v = d / t) y aceleración (a = Δv / Δt).';
+    const [a, b] = horario();
+    let t = `Tu prueba de Física es mañana a las 9:00. Empieza por ${ACCION[a.id]} (${rango(a)}) y luego ${ACCION[b.id]} (${rango(b)}).`;
+    t += a.id === 'ejercicios'
+      ? ' Así practicas primero lo que ayer te costó.'
+      : ' Ayer elegiste mal la fórmula en un problema: quizá te convenga empezar por los ejercicios.';
+    if (estado.quiz[2] === 'final') t += ' Recuerda: Δv es la velocidad final menos la inicial.';
+    return t;
+  }
+
+  function conversar(chat, pregunta, final, alTerminar) {
+    const yo = document.createElement('div');
+    yo.className = 'burbuja yo';
+    yo.textContent = pregunta;
+    chat.append(yo);
+    const resp = document.createElement('div');
+    resp.className = 'burbuja agente';
+    if (sinMov()) {
+      resp.textContent = final;
+      chat.append(resp);
+      if (alTerminar) alTerminar();
+    } else {
+      resp.innerHTML = '<span class="escribiendo" aria-label="Escribiendo"><i></i><i></i><i></i></span>';
+      resp.style.padding = '0';
+      chat.append(resp);
+      setTimeout(() => {
+        resp.style.padding = '';
+        resp.textContent = final;
+        if (expo === null) resp.scrollIntoView({ block: 'nearest' });
+        if (alTerminar) alTerminar();
+      }, 700);
+    }
+    if (expo === null) resp.scrollIntoView({ block: 'nearest' });
+    anunciar(`Frank: ${final}`);
+  }
+
+  // Sección de cierre
+  const chatFrank = $('#chatFrank');
+  const btnFrank = $('#btnFrank');
+  btnFrank.addEventListener('click', () => {
+    reiniciarFrank();
+    btnFrank.disabled = true;
+    conversar(chatFrank, '¿Qué repaso hoy?', respuesta('hoy'), () => { btnFrank.disabled = false; btnFrank.textContent = 'Preguntar de nuevo'; reencajar(); });
+    reencajar();
+  });
+  function reiniciarFrank() {
+    chatFrank.innerHTML = '<div class="burbuja agente">Hola. Cuéntame qué tienes pendiente y te digo por dónde empezar.</div>';
+    btnFrank.disabled = false;
+    btnFrank.textContent = '¿Qué repaso hoy?';
+  }
+
   /* ---------------------------------------------------------
      Vistas de las tarjetas (diálogo)
      --------------------------------------------------------- */
@@ -590,7 +806,7 @@
   const temasHTML = `
     <div class="temas">
       <div class="tema"><span class="tema-num">1</span><span><strong>Velocidad</strong><small>Distancia recorrida en un tiempo.</small></span><code>v = d / t</code></div>
-      <div class="tema"><span class="tema-num">2</span><span><strong>Aceleración</strong><small>Cambio de velocidad en un tiempo.</small></span><code>a = Δv / Δt</code></div>
+      <div class="tema"><span class="tema-num">2</span><span><strong>Aceleración</strong><small>Cambio de velocidad en un tiempo: Δv = v final − v inicial.</small></span><code>a = Δv / Δt</code></div>
     </div>`;
 
   const VISTAS = {
@@ -598,7 +814,7 @@
       titulo: 'Guía de movimiento', icono: 'i-libro',
       html: () => `
         <p class="hoja-meta"><span class="chip">Física</span>Publicada por el profesor</p>
-        <p class="hoja-texto">Entra en la prueba del martes. Tiene dos temas:</p>
+        <p class="hoja-texto">Entra en la prueba de mañana. Tiene dos temas:</p>
         ${temasHTML}
         <div class="hoja-acciones"><button class="btn btn-azul" type="button" data-ir="2" data-enfocar="bloques">Preparar repaso</button></div>`
     },
@@ -654,24 +870,16 @@
       alAbrir: () => pintarMateria()
     },
     agente: {
-      titulo: 'Agente Lapso', icono: 'i-chispa',
+      titulo: 'Frank · IA', icono: 'i-chispa',
       html: () => `
-        <div class="chat" id="chat"><div class="burbuja agente">Hola, Samuel. ¿Qué quieres saber de tu semana?</div></div>
+        <div class="chat" id="chat"><div class="burbuja agente">Hola. ¿Qué quieres saber de tu semana?</div></div>
         <div class="preguntas" role="group" aria-label="Preguntas de ejemplo">
           <button class="pregunta" type="button" data-pregunta="hoy" aria-pressed="false">¿Qué repaso hoy?</button>
           <button class="pregunta" type="button" data-pregunta="prueba" aria-pressed="false">¿Qué entra en la prueba?</button>
         </div>
-        <p class="hoja-nota">Respuestas preparadas a partir de la guía · Datos de ejemplo</p>`
+        <p class="hoja-nota">Respuestas de ejemplo preparadas a partir de la guía y de tu plan</p>`
     }
   };
-
-  function respuesta(clave) {
-    if (clave === 'hoy') {
-      const pasos = horario().map(b => `${b.titulo.toLowerCase()} (${rango(b)})`).join(' y ');
-      return `Hoy toca la guía de movimiento: tu prueba de Física es mañana a las 9:00 y vale 20 % de la nota. Tienes 35 min: ${pasos}.`;
-    }
-    return 'Dos temas de la guía: velocidad (v = d / t) y aceleración (a = Δv / Δt).';
-  }
 
   function pintarMateria() {
     const det = $('#matDetalle');
@@ -680,7 +888,7 @@
     if (!estado.materia) { det.innerHTML = ''; return; }
     if (estado.materia === 'fisica') {
       det.innerHTML = `<small>Próxima evaluación</small><strong>Prueba de movimiento</strong><span>Martes · 9:00 · 20 % de la nota</span>
-        <button class="btn btn-azul btn-chico" type="button" data-vista="agenda">Ver evaluación</button>`;
+        <span class="mat-botones"><button class="btn btn-azul btn-chico" type="button" data-vista="agenda">Ver evaluación</button><button class="btn btn-suave btn-chico" type="button" data-ir="4">Ver calificaciones</button></span>`;
     } else {
       const m = MATERIAS.find(x => x.id === estado.materia);
       det.innerHTML = `<small>${m.nombre}</small><span>Sin evaluaciones esta semana.</span>`;
@@ -711,33 +919,209 @@
     }
     const preg = e.target.closest('[data-pregunta]');
     if (preg) {
-      const chat = $('#chat');
       $$('.pregunta', hojaCuerpo).forEach(b => b.setAttribute('aria-pressed', String(b === preg)));
-      const yo = document.createElement('div');
-      yo.className = 'burbuja yo';
-      yo.textContent = preg.textContent;
-      chat.append(yo);
-      const resp = document.createElement('div');
-      resp.className = 'burbuja agente';
-      resp.setAttribute('role', 'status');
-      const final = respuesta(preg.dataset.pregunta);
-      if (sinMov()) {
-        resp.textContent = final;
-      } else {
-        resp.innerHTML = '<span class="escribiendo" aria-label="Escribiendo"><i></i><i></i><i></i></span>';
-        resp.style.padding = '0';
-        setTimeout(() => { resp.style.padding = ''; resp.textContent = final; resp.scrollIntoView({ block: 'nearest' }); }, 650);
-      }
-      chat.append(resp);
-      resp.scrollIntoView({ block: 'nearest' });
+      conversar($('#chat'), preg.textContent, respuesta(preg.dataset.pregunta));
     }
   });
 
-  // Mantener la vista del plan al día si se abre de nuevo
   hoja.addEventListener('close', () => { delete hoja.dataset.abierta; });
 
   /* ---------------------------------------------------------
-     Navegación general: [data-ir], [data-vista], reinicio
+     1 · Gancho: el reloj corre mientras se busca la información
+     --------------------------------------------------------- */
+  const mesa = $('#mesa');
+  const reloj = $('#reloj');
+  const relojNum = $('#relojNum');
+  const relojTxt = $('#relojTxt');
+  const btnBuscar = $('#btnBuscar');
+  const btnReunir = $('#btnReunir');
+  const piezas = $$('.pieza', mesa);
+  const BUSQUEDA_SEG = 5 * 60;
+  let gancho = { fase: 0, raf: null };
+
+  function pintarReloj(seg) { relojNum.textContent = mmss(seg); }
+
+  function faseGancho(f) {
+    cancelAnimationFrame(gancho.raf);
+    gancho.fase = f;
+    mesa.dataset.fase = String(f);
+    if (f === 0) {
+      piezas.forEach(p => p.classList.remove('vista'));
+      pintarReloj(35 * 60);
+      reloj.dataset.estado = 'inicio';
+      relojTxt.textContent = 'para estudiar';
+      btnBuscar.disabled = false;
+      btnReunir.disabled = true;
+      btnReunir.textContent = 'Verlo con Lapso';
+    } else if (f === 1) {
+      btnBuscar.disabled = true;
+      btnReunir.disabled = true;
+      reloj.dataset.estado = 'buscando';
+      relojTxt.textContent = 'buscando…';
+      const dur = sinMov() ? 0 : 3200;
+      const t0 = performance.now();
+      const paso = ahora => {
+        const t = dur ? limitar((ahora - t0) / dur, 0, 1) : 1;
+        pintarReloj(35 * 60 - Math.round(BUSQUEDA_SEG * t));
+        piezas.forEach((p, i) => p.classList.toggle('vista', t >= (i + .6) / piezas.length));
+        if (t < 1) { gancho.raf = requestAnimationFrame(paso); return; }
+        piezas.forEach(p => p.classList.add('vista'));
+        relojTxt.textContent = 'quedan: 5 minutos se fueron buscando';
+        btnReunir.disabled = false;
+        anunciar('Quedan 30 minutos: cinco se fueron buscando la fecha, los temas y la indicación.');
+      };
+      gancho.raf = requestAnimationFrame(paso);
+    } else {
+      piezas.forEach(p => p.classList.add('vista'));
+      pintarReloj(35 * 60);
+      reloj.dataset.estado = 'lapso';
+      relojTxt.textContent = 'para estudiar: todo estaba en Lapso';
+      btnBuscar.disabled = true;
+      btnReunir.disabled = false;
+      btnReunir.textContent = 'Repetir la escena';
+      anunciar('Con Lapso, los tres datos están juntos: 35 minutos para estudiar.');
+    }
+  }
+  btnBuscar.addEventListener('click', () => faseGancho(1));
+  btnReunir.addEventListener('click', () => {
+    if (gancho.fase === 2) { faseGancho(0); btnBuscar.focus(); }
+    else faseGancho(2);
+  });
+
+  /* ---------------------------------------------------------
+     2 · Problema: ficha de observación con cronómetro
+     --------------------------------------------------------- */
+  const cronoNum = $('#cronoNum');
+  const btnCrono = $('#btnCrono');
+  const obsResultado = $('#obsResultado');
+  let crono = { modo: 'listo', ini: 0, seg: 0, t: null };
+
+  function pintarObs() {
+    const n = $$('[data-obs]').filter(c => c.checked).length;
+    const tiempo = crono.modo === 'parado' ? `Tiempo: <strong>${mmss(crono.seg)}</strong> · ` : '';
+    obsResultado.innerHTML = `${tiempo}Datos correctos: <strong>${n} de 3</strong>`;
+  }
+  function pintarCrono() {
+    cronoNum.textContent = mmss(crono.seg);
+    btnCrono.textContent = crono.modo === 'listo' ? 'Iniciar' : crono.modo === 'corriendo' ? 'Detener' : 'Nueva medición';
+    btnCrono.classList.toggle('btn-azul', crono.modo === 'corriendo');
+    btnCrono.classList.toggle('btn-tinta', crono.modo !== 'corriendo');
+    pintarObs();
+  }
+  function reiniciarCrono() {
+    clearInterval(crono.t);
+    crono = { modo: 'listo', ini: 0, seg: 0, t: null };
+    $$('[data-obs]').forEach(c => { c.checked = false; });
+    pintarCrono();
+  }
+  btnCrono.addEventListener('click', () => {
+    if (crono.modo === 'listo') {
+      crono.modo = 'corriendo';
+      crono.ini = Date.now();
+      crono.t = setInterval(() => { crono.seg = (Date.now() - crono.ini) / 1000; cronoNum.textContent = mmss(crono.seg); }, 250);
+      anunciar('Cronómetro iniciado.');
+    } else if (crono.modo === 'corriendo') {
+      clearInterval(crono.t);
+      crono.seg = (Date.now() - crono.ini) / 1000;
+      crono.modo = 'parado';
+      anunciar(`Tiempo: ${mmss(crono.seg)}.`);
+    } else {
+      reiniciarCrono();
+      return;
+    }
+    pintarCrono();
+  });
+  $$('[data-obs]').forEach(c => c.addEventListener('change', pintarObs));
+
+  /* ---------------------------------------------------------
+     4 · Modelo financiero: simulador de punto de equilibrio
+     --------------------------------------------------------- */
+  const PRECIO = 5.99, FIJO = 75, VARIABLE = .75, NMAX = 120, N_INICIAL = 10;
+  const ingresos = n => Math.round(PRECIO * n * 100) / 100;
+  const costos = n => Math.round((FIJO + VARIABLE * n) * 100) / 100;
+  const CRUCE = FIJO / (PRECIO - VARIABLE);   // ≈ 14,3
+  let simN = N_INICIAL;
+
+  const simRango = $('#simRango');
+  const simGrafico = $('#simGrafico');
+  const G = { x0: 64, x1: 556, y0: 226, y1: 18, ymax: 720 };
+  const gx = n => G.x0 + (G.x1 - G.x0) * n / NMAX;
+  const gy = v => G.y0 - (G.y0 - G.y1) * v / G.ymax;
+
+  function dibujarGrafico() {
+    const ns = 'http://www.w3.org/2000/svg';
+    let s = '';
+    for (let v = 0; v <= 600; v += 200) {
+      s += `<line class="g-rejilla" x1="${G.x0}" x2="${G.x1}" y1="${gy(v)}" y2="${gy(v)}"/>`;
+      s += `<text class="g-eje" x="${G.x0 - 10}" y="${gy(v) + 5}" text-anchor="end">${v === 0 ? '0' : v}</text>`;
+    }
+    for (let n = 0; n <= NMAX; n += 20) {
+      s += `<text class="g-eje" x="${gx(n)}" y="${G.y0 + 26}" text-anchor="middle">${n}</text>`;
+    }
+    s += `<text class="g-eje g-eje-titulo" x="${G.x0 - 10}" y="${G.y1 - 2}" text-anchor="end">USD</text>`;
+    s += `<text class="g-eje g-eje-titulo" x="${G.x1}" y="${G.y0 + 46}" text-anchor="end">suscriptores</text>`;
+    s += `<line class="g-base" x1="${G.x0}" x2="${G.x1}" y1="${G.y0}" y2="${G.y0}"/>`;
+    s += `<line class="g-linea g-costos" x1="${gx(0)}" y1="${gy(costos(0))}" x2="${gx(NMAX)}" y2="${gy(costos(NMAX))}"/>`;
+    s += `<line class="g-linea g-ingresos" x1="${gx(0)}" y1="${gy(0)}" x2="${gx(NMAX)}" y2="${gy(ingresos(NMAX))}"/>`;
+    s += `<text class="g-etiqueta" x="${gx(88) - 8}" y="${gy(ingresos(88)) - 14}" text-anchor="end">Ingresos</text>`;
+    s += `<text class="g-etiqueta" x="${gx(NMAX) - 6}" y="${gy(costos(NMAX)) - 12}" text-anchor="end">Costos</text>`;
+    const cy = gy(FIJO + VARIABLE * CRUCE), ty = gy(470);
+    s += `<g class="g-cruce"><line x1="${gx(CRUCE)}" x2="${gx(CRUCE)}" y1="${cy - 8}" y2="${ty + 8}"/><circle cx="${gx(CRUCE)}" cy="${cy}" r="5"/><text x="${gx(CRUCE) - 4}" y="${ty}">Equilibrio: entre 14 y 15</text></g>`;
+    s += `<g class="g-cursor" id="gCursor"><line id="gCursorLinea" y1="${G.y1}" y2="${G.y0}"/><circle class="g-punto-cos" id="gPuntoCos" r="6"/><circle class="g-punto-ing" id="gPuntoIng" r="6"/></g>`;
+    s += `<rect class="g-zona" x="${G.x0}" y="${G.y1}" width="${G.x1 - G.x0}" height="${G.y0 - G.y1}"/>`;
+    simGrafico.innerHTML = s;
+    void ns;
+  }
+
+  function pintarSim() {
+    const n = simN;
+    const ing = ingresos(n), cos = costos(n), neto = Math.round((ing - cos) * 100) / 100;
+    $('#simN').textContent = String(n);
+    simRango.value = String(n);
+    simRango.style.setProperty('--p', `${n / NMAX * 100}%`);
+    simRango.setAttribute('aria-valuetext', `${n} suscriptores`);
+    $('#simIng').textContent = usd(ing);
+    $('#simCos').textContent = usd(cos);
+    const caja = $('#simNetoCaja');
+    caja.dataset.signo = neto >= 0 ? 'mas' : 'menos';
+    $('#simNetoTxt').textContent = neto >= 0 ? 'Excedente operativo' : 'Faltan para cubrir costos';
+    $('#simNeto').textContent = neto >= 0 ? `+ ${usd(neto)}` : usd(-neto);
+    $$('[data-sim]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sim === n)));
+    const x = gx(n);
+    $('#gCursorLinea').setAttribute('x1', x);
+    $('#gCursorLinea').setAttribute('x2', x);
+    $('#gPuntoIng').setAttribute('cx', x); $('#gPuntoIng').setAttribute('cy', gy(ing));
+    $('#gPuntoCos').setAttribute('cx', x); $('#gPuntoCos').setAttribute('cy', gy(cos));
+  }
+  function fijarSim(n, anunciarlo = true) {
+    simN = limitar(Math.round(n), 0, NMAX);
+    pintarSim();
+    if (anunciarlo) anunciar(`${simN} suscriptores: ingresos ${usd(ingresos(simN))}, costos ${usd(costos(simN))}. ${$('#simNetoTxt').textContent}: ${$('#simNeto').textContent}.`);
+  }
+  simRango.addEventListener('input', () => fijarSim(+simRango.value, false));
+  simRango.addEventListener('change', () => fijarSim(+simRango.value));
+  $$('[data-sim]').forEach(b => b.addEventListener('click', () => fijarSim(+b.dataset.sim)));
+
+  // Arrastrar sobre el gráfico también mueve el cursor
+  let simArr = null;
+  function nDesdePuntero(e) {
+    const r = simGrafico.getBoundingClientRect();
+    const vx = (e.clientX - r.left) / r.width * 600;
+    return (vx - G.x0) / (G.x1 - G.x0) * NMAX;
+  }
+  simGrafico.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    simArr = e.pointerId;
+    try { simGrafico.setPointerCapture(e.pointerId); } catch (_) { /* sin captura */ }
+    fijarSim(nDesdePuntero(e), false);
+  });
+  simGrafico.addEventListener('pointermove', e => { if (simArr === e.pointerId) fijarSim(nDesdePuntero(e), false); });
+  const soltarSim = e => { if (simArr === e.pointerId) { simArr = null; fijarSim(simN); } };
+  simGrafico.addEventListener('pointerup', soltarSim);
+  simGrafico.addEventListener('pointercancel', soltarSim);
+
+  /* ---------------------------------------------------------
+     Navegación general: [data-ir], [data-vista], anclas, reinicio
      --------------------------------------------------------- */
   document.addEventListener('click', e => {
     const ir = e.target.closest('[data-ir]');
@@ -747,8 +1131,7 @@
       const enDialogo = !!ir.closest('dialog');
       const enHistoria = !!ir.closest('#historia');
       if (enDialogo) hoja.close();
-      if (expo !== null && !enHistoria) { mostrarEscena(n); return; }
-      if (expo !== null && enHistoria) { expo = n; pintarExpo(); }
+      if (expo !== null) { mostrarParada(PARADAS.findIndex(p => p.paso === n)); return; }
       irPaso(n, { desplazar: !enHistoria, destino: ir.dataset.enfocar || null });
       return;
     }
@@ -758,76 +1141,176 @@
       abrirVista(vista.dataset.vista);
       return;
     }
-    if (e.target.closest('[data-reiniciar]')) reiniciar();
+    if (e.target.closest('[data-reiniciar]')) { reiniciar(); return; }
+    const ancla = e.target.closest('a[href^="#"]');
+    if (ancla && expo !== null) {
+      const id = ancla.getAttribute('href').slice(1);
+      const i = PARADAS.findIndex(p => p.sec === id);
+      if (i >= 0) { e.preventDefault(); mostrarParada(i); }
+    }
   });
 
   function reiniciar() {
     estado = estadoInicial();
-    if (expo !== null && expo > 0) estado.paso = expo;
+    if (expo !== null && PARADAS[expo].paso) estado.paso = PARADAS[expo].paso;
     if (hoja.open) hoja.close();
+    pararSesion(true);
+    reiniciarCrono();
+    faseGancho(0);
+    reiniciarFrank();
+    fijarSim(N_INICIAL, false);
     pintarTodo();
     irA(2, { anunciarlo: false });
+    reencajar();
     avisar('Demo reiniciada');
     anunciar('Demo reiniciada.');
   }
 
   /* ---------------------------------------------------------
-     Modo presentación
+     Modo presentación: una parada por momento del guion
      --------------------------------------------------------- */
-  const ESCENAS = ['Portada', 'Evaluación', 'Plan', 'Avance'];
+  const PARADAS = [
+    { sec: 'inicio', nombre: 'Lapso', quien: 'Equipo Lapso', t: 'Antes de empezar',
+      notas: ['Avanza con → o con el control remoto; ← para volver.', 'N muestra u oculta este guion. Esc sale.'] },
+    { sec: 'gancho', nombre: 'Gancho', quien: 'José González', t: '0:00–1:00',
+      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Pulsa «Buscar la información»: el reloj baja a 30:00.', 'Pulsa «Verlo con Lapso»: de esa escena nace Lapso.'] },
+    { sec: 'problema', parte: '1', nombre: 'El problema', quien: 'Alana', t: '1:00–2:00',
+      notas: ['Señala la fecha y la guía: ninguna dice qué hacer hoy.', 'Con otra entrega, se deja para el final lo que más cuesta.', 'Lo conocemos; falta averiguar cuánto ocurre y cuánto tiempo se pierde.'] },
+    { sec: 'problema', parte: '2', nombre: 'Lo que vamos a medir', quien: 'José González', t: '2:00–2:30',
+      notas: ['Tarea concreta: fecha, temas y un rato realista.', 'Medimos el tiempo y si los tres datos quedaron correctos.', 'Rápido pero con el tema equivocado: el problema sigue ahí.'] },
+    { sec: 'historia', paso: 1, nombre: 'Demo · La evaluación', quien: 'Clover', t: '2:30',
+      notas: ['Mañana a las 9:00, vale 20 %; entran velocidad y aceleración.', 'Pulsa «Ver guía» para comprobarlo.'] },
+    { sec: 'historia', paso: 2, nombre: 'Demo · El plan', quien: 'Clover',
+      notas: ['De 4:00 a 4:35: 15 min de fórmulas y 20 de práctica.', 'Ayer expliqué las fórmulas, pero elegí mal en un problema.', 'Sube «Resolver ejercicios»: la guía pasa a las 4:20 y sigo terminando a las 4:35.'] },
+    { sec: 'historia', paso: 3, nombre: 'Demo · El avance', quien: 'Tú',
+      notas: ['Marca «Resolver ejercicios»: la semana pasa de 9 a 10 de 12.', 'Esa cifra cuenta tareas terminadas.'] },
+    { sec: 'historia', paso: 4, nombre: 'Demo · Calificaciones', quien: 'Tú',
+      notas: ['Para saber cómo voy en Física, consulto mis notas.', 'Cambia la meta: muestra la nota que necesito en la prueba.', 'Semana ocupada no es lo mismo que semana en la que mejoré.'] },
+    { sec: 'historia', paso: 5, nombre: 'Demo · Focus', quien: 'Tú', t: 'hasta 5:00',
+      notas: ['Materia y tema; inicia la sesión y muestra los materiales.', 'Cuestionario: elige a = Δv / Δt y luego 30 m/s.', 'Recuerdo la fórmula, pero confundo Δv con la velocidad final.'] },
+    { sec: 'modelo', parte: '1', nombre: 'Modelo financiero', quien: 'José González → Alana', t: '5:00–6:00',
+      notas: ['José: pulsa 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana: pulsa 100 → ingresos 599, costos 150, quedan 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
+    { sec: 'modelo', parte: '2', nombre: 'Lo que mediría el piloto', quien: 'Alana', t: '6:00–7:00',
+      notas: ['Costo real: registrar el consumo de cada cuenta.', 'Precio: preguntar por separado a los representantes.', 'Probar por curiosidad no es lo mismo que volver para otra materia.'] },
+    { sec: 'piloto', nombre: 'Nuestra petición', quien: 'José González', t: '7:00–7:30',
+      notas: ['Autorizar un piloto con dos a cinco estudiantes.', 'Elegir juntos una evaluación; compararemos tiempo y exactitud.', 'Hoy: registros manuales. Conexión con Quanta: pendiente.'] },
+    { sec: 'frank', nombre: 'Cierre con Frank', quien: 'Susana → Tú', t: '7:30–8:00',
+      notas: ['Susana lee la escena en inglés.', 'Pulsa «¿Qué repaso hoy?» y señala la respuesta de ejemplo.', 'Cierra: «Con su apoyo… Gracias.»'] }
+  ];
+
   const barraExpo = $('#expo');
   const btnPresentar = $('#btnPresentar');
-  let expo = null;
+  const panelNotas = $('#notas');
+  const btnNotas = $('#expoNotas');
+  const secciones = $$('main > section');
   let pantallaCompletaPropia = false;
+  let notasVisibles = false;
+  let ultimoAlto = 0;
 
-  function pintarExpo() {
-    if (expo === null) return;
-    $('#expoNombre').textContent = `${expo + 1} / ${ESCENAS.length} · ${ESCENAS[expo]}`;
-    $$('.expo-puntos i').forEach((p, i) => p.classList.toggle('activo', i === expo));
+  function pintarBarra() {
+    const p = PARADAS[expo];
+    $('#expoContador').textContent = `${expo + 1} de ${PARADAS.length}`;
+    $('#expoNombre').textContent = p.nombre;
     $('#expoAnterior').disabled = expo === 0;
-    $('#expoSiguiente').disabled = expo === ESCENAS.length - 1;
+    $('#expoSiguiente').disabled = expo === PARADAS.length - 1;
+    $('#notasQuien').textContent = p.quien;
+    $('#notasTiempo').textContent = p.t || '';
+    $('#notasGuion').innerHTML = p.notas.map(n => `<li>${n}</li>`).join('');
   }
 
-  function mostrarEscena(i) {
-    expo = limitar(i, 0, ESCENAS.length - 1);
-    pintarExpo();
+  function pintarNotas() {
+    panelNotas.hidden = !(expo !== null && notasVisibles);
+    btnNotas.setAttribute('aria-pressed', String(notasVisibles));
+  }
+
+  function mostrarParada(i) {
+    if (i < 0) return;
+    const previa = expo === null ? null : PARADAS[expo];
+    const dir = expo === null ? 1 : Math.sign(i - expo) || 1;
+    expo = limitar(i, 0, PARADAS.length - 1);
+    const p = PARADAS[expo];
     if (hoja.open) hoja.close();
-    encuadrar();
-    if (expo === 0) {
-      desplazarA(0);
-    } else {
-      const yaAqui = Math.abs(historia.getBoundingClientRect().top) < 40;
-      if (yaAqui) irPaso(expo);
-      else { irPaso(expo, { desplazar: true }); }
+    raiz.classList.toggle('en-portada', p.sec === 'inicio');
+    secciones.forEach(s => s.classList.toggle('en-escena', s.id === p.sec));
+    $$('[data-parte]').forEach(el => {
+      el.classList.toggle('fuera', !!p.parte && el.closest('section').id === p.sec && el.dataset.parte !== p.parte);
+    });
+    const otraVista = !previa || previa.sec !== p.sec || previa.parte !== p.parte;
+    if (p.paso && p.paso !== estado.paso) irPaso(p.paso);
+    if (otraVista) {
+      scrollTo({ top: 0, behavior: 'instant' });
+      const sec = $(`#${p.sec}`);
+      if (!sinMov() && previa) {
+        sec.style.setProperty('--dir', dir);
+        sec.classList.remove('escena-entra'); void sec.offsetWidth; sec.classList.add('escena-entra');
+      }
     }
+    pintarBarra();
+    encajar();
+    anunciar(`${expo + 1} de ${PARADAS.length}: ${p.nombre}.`);
   }
 
-  // Encuadre automático: la historia se escala para caber sobre la barra
-  const marco = $('#historiaMarco');
-  function encuadrar() {
-    if (expo === null || expo === 0) { aplicarEscala(1); return; }
-    const barra = barraExpo.getBoundingClientRect();
-    const disponible = barra.top - 16 - 14;
-    const alto = marco.offsetHeight;
-    const ancho = historia.clientWidth;
-    aplicarEscala(limitar(disponible / alto, .55, 1), alto, ancho);
+  // Encuadre: la sección activa se amplía o reduce (zoom) para caber sobre la barra
+  function medirAlto(enc, sec) {
+    if (sec.id !== 'historia') return enc.getBoundingClientRect().height;
+    // el prototipo toma el alto de su paso más largo, para no saltar entre pasos
+    const escenas = $$('.escena', app);
+    const visibles = escenas.map(es => es.hidden);
+    let max = 0;
+    escenas.forEach((es, i) => {
+      escenas.forEach((o, j) => { o.hidden = j !== i; });
+      max = Math.max(max, enc.getBoundingClientRect().height);
+    });
+    escenas.forEach((es, i) => { es.hidden = visibles[i]; });
+    return max;
   }
-  function aplicarEscala(s, alto = 0) {
-    escala = s;
-    if (s >= .999) {
-      escala = 1;
-      marco.style.transform = '';
-      marco.style.marginBottom = '';
-      return;
-    }
-    marco.style.transform = `scale(${s.toFixed(4)})`;
-    marco.style.marginBottom = `${(-(1 - s) * alto).toFixed(1)}px`;
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(() => encuadrar()).observe(marco);
-  addEventListener('resize', () => encuadrar());
 
-  function entrarExpo() {
-    expo = 0;
+  function encajar() {
+    $$('.encaje').forEach(e => { if (expo === null || !e.closest('.en-escena')) e.style.zoom = ''; });
+    escala = 1;
+    if (expo === null) return;
+    const sec = $(`#${PARADAS[expo].sec}`);
+    const enc = $('.encaje', sec);
+    if (!enc) return;
+    const cs = getComputedStyle(sec);
+    const disponible = barraExpo.getBoundingClientRect().top - parseFloat(cs.paddingTop) - 22;
+    const zMax = innerWidth <= 640 ? 1 : 1.5;
+    let z = 1;
+    enc.style.zoom = '1';
+    for (let k = 0; k < 5; k++) {
+      const alto = medirAlto(enc, sec);
+      const objetivo = limitar(z * disponible / alto, .5, zMax);
+      if (Math.abs(objetivo - z) < .008) break;
+      z = objetivo;
+      enc.style.zoom = String(z);
+    }
+    // seguridad: si aún no cabe, reducir hasta que quepa
+    for (let k = 0; k < 6; k++) {
+      const alto = medirAlto(enc, sec);
+      if (alto <= disponible + 1 || z <= .5) break;
+      z = Math.max(.5, z * disponible / alto * .985);
+      enc.style.zoom = String(z);
+    }
+    if (innerWidth <= 640 && z < 1) { z = 1; enc.style.zoom = ''; }   // en el teléfono se desplaza
+    escala = z;
+    ultimoAlto = enc.getBoundingClientRect().height / z;
+  }
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entradas => {
+      if (expo === null) return;
+      entradas.forEach(en => {
+        const enc = en.target;
+        if (!enc.closest('.en-escena')) return;
+        const z = parseFloat(enc.style.zoom) || 1;
+        const natural = enc.getBoundingClientRect().height / z;
+        if (Math.abs(natural - ultimoAlto) > 8) reencajar();
+      });
+    });
+    $$('.encaje').forEach(e => ro.observe(e));
+  }
+  addEventListener('resize', reencajar);
+
+  function entrarExpo(inicio = 0) {
     raiz.classList.add('modo-expo');
     barraExpo.hidden = false;
     $$('.revela').forEach(el => el.classList.add('visible'));
@@ -836,44 +1319,63 @@
         raiz.requestFullscreen({ navigationUI: 'hide' }).then(() => { pantallaCompletaPropia = true; }).catch(() => {});
       }
     } catch (_) { /* sin pantalla completa: se presenta en la ventana */ }
-    mostrarEscena(0);
+    expo = null;
+    mostrarParada(inicio);
+    pintarNotas();
     $('#expoSiguiente').focus({ preventScroll: true });
-    anunciar('Modo presentación. Usa las flechas para cambiar de escena y Escape para salir.');
+    anunciar('Modo presentación. Usa las flechas para avanzar, N para el guion y Escape para salir.');
   }
 
   function salirExpo() {
     if (expo === null) return;
+    const sec = PARADAS[expo].sec;
     expo = null;
-    raiz.classList.remove('modo-expo');
+    raiz.classList.remove('modo-expo', 'en-portada');
     barraExpo.hidden = true;
-    aplicarEscala(1);
+    secciones.forEach(s => s.classList.remove('en-escena', 'escena-entra'));
+    $$('[data-parte]').forEach(el => el.classList.remove('fuera'));
+    pintarNotas();
+    encajar();
     if (pantallaCompletaPropia && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     pantallaCompletaPropia = false;
+    const destino = $(`#${sec}`);
+    scrollTo({ top: sec === 'inicio' ? 0 : destino.offsetTop, behavior: 'instant' });
     btnPresentar.focus({ preventScroll: true });
     anunciar('Saliste del modo presentación. Tus cambios se mantienen.');
   }
 
+  function alternarNotas() {
+    notasVisibles = !notasVisibles;
+    pintarNotas();
+  }
+
   btnPresentar.addEventListener('click', () => (expo === null ? entrarExpo() : salirExpo()));
-  $('#expoAnterior').addEventListener('click', () => mostrarEscena(expo - 1));
-  $('#expoSiguiente').addEventListener('click', () => mostrarEscena(expo + 1));
+  $('#expoAnterior').addEventListener('click', () => mostrarParada(expo - 1));
+  $('#expoSiguiente').addEventListener('click', () => mostrarParada(expo + 1));
   $('#expoSalir').addEventListener('click', salirExpo);
+  btnNotas.addEventListener('click', alternarNotas);
 
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && pantallaCompletaPropia) {
       pantallaCompletaPropia = false;
       salirExpo();
     } else if (expo !== null) {
-      // reencuadrar tras el cambio de tamaño
-      setTimeout(() => { if (expo !== null) desplazarA(expo === 0 ? 0 : historia.offsetTop); }, 120);
+      setTimeout(encajar, 120);
     }
   });
 
   document.addEventListener('keydown', e => {
     if (expo === null || hoja.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mostrarEscena(expo + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mostrarEscena(expo - 1); }
-    else if (e.key === 'Escape') { e.preventDefault(); salirExpo(); }
+    const t = e.target;
+    const escribe = t.closest && t.closest('input, textarea, select, [contenteditable]');
+    if (e.key === 'Escape') { e.preventDefault(); salirExpo(); return; }
+    if (escribe && t.type !== 'checkbox') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mostrarParada(expo + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mostrarParada(expo - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); mostrarParada(0); }
+    else if (e.key === 'End') { e.preventDefault(); mostrarParada(PARADAS.length - 1); }
+    else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); alternarNotas(); }
   });
 
   /* ---------------------------------------------------------
@@ -938,7 +1440,16 @@
     pintarTareas();
     pintarEscena();
     pintarIndicadores();
+    pintarMeta();
+    pintarQuiz();
   }
+  pintarNotas();
+  pintarCalificaciones();
+  dibujarGrafico();
+  fijarSim(N_INICIAL, false);
+  pintarCrono();
+  faseGancho(0);
+  reiniciarFrank();
   pintarTodo();
   pintarControles();
   entrada();
@@ -947,6 +1458,9 @@
   window.LAPSO = {
     estado: () => JSON.parse(JSON.stringify(estado)),
     horario: () => horario().map(b => ({ id: b.id, rango: rango(b) })),
-    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarEscena
+    paradas: () => PARADAS.map(p => p.nombre),
+    parada: () => expo,
+    escala: () => escala,
+    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarParada, fijarSim
   };
 })();
