@@ -1164,7 +1164,7 @@ html.modo-expo { scroll-behavior: auto; overflow-x: clip; }
 .cursor-fantasma.pulsa .cursor-onda { animation: cursor-onda .6s var(--curva); }
 @keyframes cursor-onda { from { transform: scale(.25); opacity: .95; } to { transform: scale(1.35); opacity: 0; } }
 
-.modo-expo .mo-oculto { opacity: 0 !important; transform: translateY(26px) scale(.97); }
+.mo-oculto { opacity: 0 !important; transform: translateY(26px) scale(.97); }
 .mo-revela { animation: mo-revela .65s var(--curva) both; }
 @keyframes mo-revela { from { opacity: 0; transform: translateY(26px) scale(.97); } }
 .mo-destaque { animation: mo-destaque 1.3s var(--curva); }
@@ -1174,5 +1174,5 @@ html.modo-expo { scroll-behavior: auto; overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor-fantasma { display: none; }
-  .modo-expo .mo-oculto { transform: none; }
+  .mo-oculto { transform: none; }
 }

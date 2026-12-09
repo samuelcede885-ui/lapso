@@ -49,20 +49,26 @@ controles siguen funcionando.
 
 ### Animación automática
 
-Al llegar a cada parada, su parte interactiva se reproduce sola como un motion
-graphic: un cursor animado pulsa los botones, arrastra el bloque, mueve el
-simulador o pregunta a Frank, y los bloques de texto aparecen en orden.
+Cada parte interactiva se reproduce sola como un motion graphic: un cursor
+animado pulsa los botones, arrastra el bloque, mueve el simulador o pregunta a
+Frank, y los bloques de texto aparecen en orden. Pasa en los dos modos:
 
-- **→** mientras la animación corre la completa al instante; cuando terminó,
-  pasa a la parada siguiente.
-- El gancho, el modelo financiero y el cierre tienen **dos golpes** (los puntos
-  junto al contador): el primero arranca solo y **→** lanza el segundo cuando
-  toque en el guion (reunirlo todo en Lapso, llevar el simulador a 100,
-  preguntar a Frank).
-- Tocar la pantalla o hacer clic en la parada detiene la animación y deja el
-  control al presentador.
-- Con movimiento reducido en el sistema, cada golpe se resuelve casi al instante
-  y sin cursor.
+- **Página normal:** al bajar y detenerse en una parte, su animación arranca
+  sola; si se sigue bajando, se detiene, y al volver a pasar se repite desde el
+  inicio. En la demo recorre sola los cinco pasos, uno tras otro.
+- **Ver presentación:** al llegar a cada parada.
+
+El gancho, el modelo financiero y el cierre tienen **dos golpes** (los puntos
+junto al contador): el segundo sigue solo tras una pausa breve (reunirlo todo en
+Lapso, llevar el simulador a 100, preguntar a Frank).
+
+- **→** mientras la animación corre la completa al instante; en la pausa lanza
+  ya el siguiente golpe; cuando todo terminó, pasa a la parada siguiente.
+- Tocar un botón, el deslizador o un bloque detiene la animación y deja el
+  control a quien presenta (en la presentación, cualquier toque en la parada).
+  Desplazarse con el dedo no la detiene.
+- Con movimiento reducido en el sistema, en la presentación cada golpe se
+  resuelve casi al instante y sin cursor, y la página normal no se anima sola.
 
 | Tecla | Acción |
 | --- | --- |
@@ -101,8 +107,9 @@ SHOTS=capturas node web/_pruebas/capturas.js
 El recorrido revisa en 1366 × 768 y en un teléfono de 390 × 844 el gancho, la
 ficha de observación, los cinco pasos del prototipo, las cifras del simulador,
 la respuesta de Frank, las 13 paradas (que cada una quepa sobre la barra), el
-arrastre con zoom, el teclado, el guion, la animación automática (golpes,
-→ que completa, R, A, ceder el control al tocar, movimiento reducido) y la
+arrastre con zoom, el teclado, el guion, la animación automática (golpes
+encadenados, → que completa, R, A, ceder el control al tocar, animación al
+desplazarse por la página y que se repita al volver, movimiento reducido) y la
 salida con Esc.
 
 ## Accesibilidad

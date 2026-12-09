@@ -496,7 +496,7 @@
     }
   }
 
-  function irPaso(n, { desplazar = false, destino = null } = {}) {
+  function irPaso(n, { desplazar = false, destino = null, quieto = false } = {}) {
     n = limitar(n, 1, PASOS);
     const cambia = n !== estado.paso;
     const focoDentro = app.contains(document.activeElement);
@@ -505,7 +505,7 @@
       if (focoDentro && (!app.contains(document.activeElement) || document.activeElement.closest('.escena[hidden]'))) {
         $(`.escena[data-escena="${n}"]`, app).focus({ preventScroll: true });
       }
-      if (expo !== null) return;
+      if (expo !== null || quieto) return;
       if (desplazar) enmarcar(destino);
       else if (esMovil() && app.getBoundingClientRect().top < 0) desplazarA(app.getBoundingClientRect().top + scrollY - 12);
     };
@@ -1171,9 +1171,9 @@
      --------------------------------------------------------- */
   const PARADAS = [
     { sec: 'inicio', nombre: 'Lapso', quien: 'Equipo Lapso', t: 'Antes de empezar',
-      notas: ['Cada parada se anima sola al llegar. → completa la animación o avanza; ← vuelve.', 'R repite la animación · A la apaga · N guion · Esc sale.'] },
+      notas: ['Cada parada se anima sola al llegar, de principio a fin. → la completa o avanza; ← vuelve.', 'R repite la animación · A la apaga · N guion · Esc sale.'] },
     { sec: 'gancho', nombre: 'Gancho', quien: 'José González', t: '0:00–1:00',
-      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Solo: el reloj baja a 30:00 mientras aparecen las pistas.', '→ lo reúne todo en Lapso: de esa escena nace Lapso.'] },
+      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Solo: el reloj baja a 30:00 mientras aparecen las pistas.', 'Luego, solo, lo reúne todo en Lapso: de esa escena nace Lapso.'] },
     { sec: 'problema', parte: '1', nombre: 'El problema', quien: 'Alana', t: '1:00–2:00',
       notas: ['Señala la fecha y la guía: ninguna dice qué hacer hoy.', 'Con otra entrega, se deja para el final lo que más cuesta.', 'Lo conocemos; falta averiguar cuánto ocurre y cuánto tiempo se pierde.'] },
     { sec: 'problema', parte: '2', nombre: 'Lo que vamos a medir', quien: 'José González', t: '2:00–2:30',
@@ -1189,13 +1189,13 @@
     { sec: 'historia', paso: 5, nombre: 'Demo · Focus', quien: 'Tú', t: 'hasta 5:00',
       notas: ['Materia y tema; los materiales están a mano.', 'Solo: inicia la sesión y responde a = Δv / Δt y luego 30 m/s.', 'Recuerdo la fórmula, pero confundo Δv con la velocidad final.'] },
     { sec: 'modelo', parte: '1', nombre: 'Modelo financiero', quien: 'José González → Alana', t: '5:00–6:00',
-      notas: ['José. Solo: 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana: → lleva el simulador a 100: 599 − 150 = 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
+      notas: ['José. Solo: 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana. Luego, solo, el simulador llega a 100: 599 − 150 = 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
     { sec: 'modelo', parte: '2', nombre: 'Lo que mediría el piloto', quien: 'Alana', t: '6:00–7:00',
       notas: ['Costo real: registrar el consumo de cada cuenta.', 'Precio: preguntar por separado a los representantes.', 'Probar por curiosidad no es lo mismo que volver para otra materia.'] },
     { sec: 'piloto', nombre: 'Nuestra petición', quien: 'José González', t: '7:00–7:30',
       notas: ['Autorizar un piloto con dos a cinco estudiantes.', 'Elegir juntos una evaluación; compararemos tiempo y exactitud.', 'Hoy: registros manuales. Conexión con Quanta: pendiente.'] },
     { sec: 'frank', nombre: 'Cierre con Frank', quien: 'Susana → Tú', t: '7:30–8:00',
-      notas: ['Susana lee la escena en inglés.', '→ pregunta a Frank «¿Qué repaso hoy?» y aparece su respuesta.', 'Cierra: «Con su apoyo… Gracias.»'] }
+      notas: ['Susana lee la escena en inglés.', 'Luego, solo, pregunta a Frank «¿Qué repaso hoy?» y aparece su respuesta.', 'Cierra: «Con su apoyo… Gracias.»'] }
   ];
 
   const barraExpo = $('#expo');
@@ -1312,6 +1312,7 @@
   addEventListener('resize', reencajar);
 
   function entrarExpo(inicio = 0) {
+    escenario = null;
     raiz.classList.add('modo-expo');
     barraExpo.hidden = false;
     $$('.revela').forEach(el => el.classList.add('visible'));
@@ -1334,6 +1335,8 @@
     mostrarOcultos();
     expo = null;
     pintarGolpes();
+    escenario = null;
+    programarRevision(1200);
     raiz.classList.remove('modo-expo', 'en-portada');
     barraExpo.hidden = true;
     secciones.forEach(s => s.classList.remove('en-escena', 'escena-entra'));
@@ -1375,7 +1378,9 @@
 
   let autoActivo = true;
   let ctl = null;                     // control de la animación en curso
-  let mo = { parada: null, golpe: 0, corriendo: false };
+  let mo = { parada: null, golpe: 0, corriendo: false, cola: [], t: 0 };
+  let ancla = null;                   // elemento al que apunta el cursor
+  const PAUSA_GOLPE = 2200, PAUSA_ESCENA = 1800;
 
   function colocar(x, y) { cur = { x, y }; cursorF.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
   function mostrarCursor() {
@@ -1430,16 +1435,18 @@
     vigente(c);
     const r = el.getBoundingClientRect();
     const barra = $('#expo').getBoundingClientRect().top || innerHeight;
-    if (r.top < 8 || r.bottom > barra - 8) {
+    if (expo !== null && (r.top < 8 || r.bottom > barra - 8)) {
       // En pantallas pequeñas la parada se desplaza: llevar la vista al elemento
       const y0 = scrollY, y1 = limitar(scrollY + r.top + r.height / 2 - barra / 2, 0, document.documentElement.scrollHeight - innerHeight);
       await interpolar(c, 450, t => scrollTo(0, y0 + (y1 - y0) * t));
     }
     mostrarCursor();
+    ancla = null;
     const { x, y } = puntoDe(el, fx, fy);
     const x0 = cur.x, y0 = cur.y;
     const dur = limitar(Math.hypot(x - x0, y - y0) * .9, 380, 950);
-    await interpolar(c, dur, t => colocar(x0 + (x - x0) * t, y0 + (y - y0) * t));
+    await interpolar(c, dur, t => { const q = puntoDe(el, fx, fy); colocar(x0 + (q.x - x0) * t, y0 + (q.y - y0) * t); });
+    ancla = { el, fx, fy };
   }
 
   function pulsar() {
@@ -1731,7 +1738,16 @@
     $('#expoAuto').setAttribute('aria-pressed', String(autoActivo));
   }
 
+  // Programa algo tras una pausa, solo si la animación sigue siendo la misma
+  function programar(fn, ms) {
+    const sesion = mo;
+    clearTimeout(mo.t);
+    mo.t = setTimeout(() => { if (mo !== sesion) return; mo.t = 0; fn(); }, sinMov() ? Math.min(ms, 300) : ms);
+  }
+
   function detenerAnimacion() {
+    clearTimeout(mo.t);
+    mo.t = 0;
     if (!ctl) return;
     const c = ctl;
     c.abortado = true;
@@ -1752,11 +1768,13 @@
   }
 
   async function correrGolpe() {
-    const co = COREOGRAFIA[expo];
+    clearTimeout(mo.t);
+    mo.t = 0;
+    const co = COREOGRAFIA[mo.parada];
     if (!co || mo.golpe >= co.golpes.length) return;
     const c = ctl = { abortado: false, rapido: false, pendientes: new Set(), anims: new Set() };
     const golpe = mo.golpe;
-    const parada = expo;
+    const sesion = mo;
     mo.corriendo = true;
     pintarGolpes();
     try {
@@ -1765,24 +1783,50 @@
     } catch (e) {
       if (e !== ABORTO) console.error(e);
     }
-    if (ctl !== c || expo !== parada) return;   // otra animación tomó el control o se detuvo
+    if (ctl !== c || mo !== sesion) return;   // otra animación tomó el control o se detuvo
     ctl = null;
     mo.corriendo = false;
     ocultarCursor(1400);
     mo.golpe = golpe + 1;
     pintarGolpes();
+    continuar();
   }
 
-  function iniciarParada() {
+  // Tras cada golpe sigue el siguiente; al terminar, la siguiente escena de la cola
+  function continuar() {
+    if (!autoActivo) return;
+    if (mo.golpe < COREOGRAFIA[mo.parada].golpes.length) programar(correrGolpe, PAUSA_GOLPE);
+    else if (mo.cola.length) programar(siguienteDeCola, PAUSA_ESCENA);
+  }
+
+  function siguienteDeCola() {
+    const [i, ...resto] = mo.cola;
+    if (PARADAS[i].paso) irPaso(PARADAS[i].paso, { quieto: true });
+    arrancar(i, resto, 500);
+  }
+
+  function arrancar(i, cola = [], demora = 0) {
     detenerAnimacion();
     mostrarOcultos();
     $$('.mo-revela').forEach(el => el.classList.remove('mo-revela'));
-    mo = { parada: expo, golpe: 0, corriendo: false };
-    const co = COREOGRAFIA[expo];
+    mo = { parada: i, golpe: 0, corriendo: false, cola, t: 0 };
+    const co = COREOGRAFIA[i];
     if (autoActivo && co) {
       if (co.preparar) co.preparar();
-      correrGolpe();
+      if (demora) programar(correrGolpe, demora);
+      else correrGolpe();
     }
+    pintarGolpes();
+  }
+
+  function iniciarParada() { arrancar(expo); }
+
+  // El presentador interviene: la animación se detiene y todo queda a la vista
+  function cederControl() {
+    detenerAnimacion();
+    mostrarOcultos();
+    mo.cola = [];
+    mo.golpe = (COREOGRAFIA[mo.parada] || { golpes: [] }).golpes.length;
     pintarGolpes();
   }
 
@@ -1808,14 +1852,66 @@
     avisar(autoActivo ? 'Animación automática activada' : 'Animación automática desactivada');
   }
 
-  // Si el presentador interviene con el puntero, la animación le cede el control
+  // Si alguien interviene con el puntero, la animación le cede el control.
+  // En la página normal solo cuenta tocar un control (no desplazarse con el dedo).
   document.addEventListener('pointerdown', e => {
-    if (!mo.corriendo || !e.isTrusted) return;
-    if (e.target.closest('#expo, #notas')) return;
-    detenerAnimacion();
-    mostrarOcultos();
-    if (expo !== null) { mo.golpe = (COREOGRAFIA[expo] || { golpes: [] }).golpes.length; pintarGolpes(); }
+    if (!e.isTrusted || (!mo.corriendo && !mo.t)) return;
+    if (expo !== null) { if (e.target.closest('#expo, #notas')) return; }
+    else if (!e.target.closest('button, input, label, a, select, .bloque, #simGrafico, #pista')) return;
+    cederControl();
+    if (expo === null && escenario) escenario.cedido = true;
   }, true);
+  document.addEventListener('keydown', e => {
+    if (expo === null && (mo.corriendo || mo.t) && escenario && escenario.el.contains(e.target)) { cederControl(); escenario.cedido = true; }
+  }, true);
+
+  // El cursor acompaña a su objetivo cuando la página se desplaza
+  addEventListener('scroll', () => {
+    if (ancla && cursorF.classList.contains('visible') && !ctl?.anims.size) {
+      const q = puntoDe(ancla.el, ancla.fx, ancla.fy);
+      colocar(q.x, q.y);
+    }
+  }, { passive: true });
+
+  /* ---- En la página normal: cada parte interactiva se reproduce sola al pasar ---- */
+  const ESCENARIOS = [];
+  PARADAS.forEach((p, i) => {
+    if (p.paso) {
+      const h = ESCENARIOS.find(x => x.demo);
+      if (h) h.paradas.push(i);
+      else ESCENARIOS.push({ demo: true, el: $('#historiaMarco'), paradas: [i] });
+    } else {
+      ESCENARIOS.push({ el: p.parte ? $(`#${p.sec} .parte[data-parte="${p.parte}"]`) : $(`#${p.sec}`), paradas: [i] });
+    }
+  });
+  let escenario = null;
+  let revisarT = 0;
+
+  function visible(el) {
+    const r = el.getBoundingClientRect();
+    const alto = Math.min(r.height, innerHeight * .8);
+    if (alto <= 0) return 0;
+    return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / alto;
+  }
+
+  function revisarEscenarios() {
+    if (expo !== null || !autoActivo || sinMov() || document.hidden) return;
+    let mejor = null, mejorV = 0;
+    ESCENARIOS.forEach(x => { const v = visible(x.el); if (v > mejorV) { mejor = x; mejorV = v; } });
+    const actualV = escenario ? visible(escenario.el) : 0;
+    if (escenario && actualV >= .45 && (mejor === escenario || mejorV < .9)) return;   // sigue a la vista
+    if (escenario) { if (mo.corriendo || mo.t) cederControl(); escenario.cedido = false; escenario = null; }
+    if (mejor && mejorV >= .7) {
+      escenario = mejor;
+      const [i, ...resto] = mejor.paradas;
+      if (mejor.demo && estado.paso !== PARADAS[i].paso) irPaso(PARADAS[i].paso, { quieto: true });
+      arrancar(i, resto, mejor.demo ? 500 : 0);
+    }
+  }
+  function programarRevision(ms = 260) { clearTimeout(revisarT); revisarT = setTimeout(revisarEscenarios, ms); }
+  addEventListener('scroll', () => programarRevision(), { passive: true });
+  addEventListener('resize', () => programarRevision(400));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && expo === null && escenario) cederControl(); });
 
 
   btnPresentar.addEventListener('click', () => (expo === null ? entrarExpo() : salirExpo()));
@@ -1926,6 +2022,7 @@
   pintarTodo();
   pintarControles();
   entrada();
+  programarRevision(1800);   // la parte que se ve al abrir también se anima
 
   // Acceso para pruebas y para el presentador desde la consola
   window.LAPSO = {
@@ -1937,6 +2034,7 @@
     animando: () => mo.corriendo,
     golpe: () => mo.golpe,
     auto: () => autoActivo,
-    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarParada, fijarSim, avanzar
+    escenario: () => (escenario ? ESCENARIOS.indexOf(escenario) : -1),
+    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarParada, fijarSim, avanzar, alternarAuto
   };
 })();
