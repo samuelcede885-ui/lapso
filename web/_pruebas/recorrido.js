@@ -109,6 +109,9 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.evaluate(() => scrollTo(0, 0));
   await p.click('#btnPresentar');
   await p.waitForTimeout(400);
+  revisar(await p.evaluate(() => window.LAPSO.auto() && window.LAPSO.animando()), 'la portada se anima sola al entrar');
+  await p.keyboard.press('a');
+  revisar(await p.evaluate(() => !window.LAPSO.auto() && !window.LAPSO.animando()) && await p.$eval('#expoAuto', e => e.getAttribute('aria-pressed')) === 'false', 'A apaga la animación automática');
   const total = await p.evaluate(() => window.LAPSO.paradas().length);
   revisar(await texto(p, '#expoContador') === `1 de ${total}`, `contador «1 de ${total}»`);
   let todasCaben = true;
@@ -165,6 +168,61 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   await p.waitForTimeout(400);
   revisar(await texto(p, '#expoNombre') === 'Demo · El plan', '«Probar la demo» en presentación va a «Demo · El plan»');
 
+  /* Animación automática */
+  console.log('Animación automática');
+  const esperarFin = async (pg, max = 15000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < max && await pg.evaluate(() => window.LAPSO.animando())) await pg.waitForTimeout(200);
+  };
+  const sinFoco = pg => pg.evaluate(() => document.activeElement && document.activeElement.blur());
+  await p.keyboard.press('a');
+  revisar(await p.evaluate(() => window.LAPSO.auto()), 'A vuelve a encender la animación');
+  await p.evaluate(() => window.LAPSO.mostrarParada(1));
+  await sinFoco(p);
+  await p.waitForTimeout(400);
+  revisar(await p.evaluate(() => window.LAPSO.animando()), 'el gancho arranca solo al llegar');
+  revisar(await p.$eval('#expoGolpes', e => !e.hidden && e.children.length === 2), 'la barra muestra 2 golpes en el gancho');
+  await esperarFin(p);
+  revisar(await texto(p, '#relojNum') === '30:00' && await p.evaluate(() => window.LAPSO.golpe()) === 1, 'golpe 1: el reloj baja solo a 30:00');
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(200);
+  await esperarFin(p);
+  revisar(await p.$eval('#mesa', e => e.dataset.fase) === '2' && await texto(p, '#expoContador') === `2 de ${total}`, '→ lanza el golpe 2 («Verlo con Lapso») sin cambiar de parada');
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(300);
+  revisar(await texto(p, '#expoContador') === `3 de ${total}`, 'con los golpes hechos, → pasa a la siguiente parada');
+
+  await p.evaluate(() => window.LAPSO.mostrarParada(5));
+  await sinFoco(p);
+  await p.waitForTimeout(300);
+  await esperarFin(p);
+  revisar(await p.evaluate(() => window.LAPSO.horario()[0].id === 'ejercicios' && window.LAPSO.horario()[1].rango === '16:20–16:35'), 'el plan se reordena solo (arrastre animado)');
+
+  await p.evaluate(() => window.LAPSO.mostrarParada(9));
+  await sinFoco(p);
+  await p.waitForTimeout(500);
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(150);
+  revisar(!await p.evaluate(() => window.LAPSO.animando()) && await texto(p, '#simN') === '15' && await texto(p, '#expoContador') === `10 de ${total}`, '→ durante la animación la completa al instante (15 suscriptores)');
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(400);
+  revisar(await p.evaluate(() => window.LAPSO.animando()), '→ lanza el golpe del simulador a 100');
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(150);
+  revisar(await texto(p, '#simN') === '100', 'el simulador termina en 100 suscriptores');
+  await p.keyboard.press('r');
+  await p.waitForTimeout(200);
+  revisar(await p.evaluate(() => window.LAPSO.animando() && window.LAPSO.golpe() === 0) && await texto(p, '#simN') === '10', 'R repite la animación desde el inicio');
+  await p.mouse.click(30, 300);
+  await p.waitForTimeout(200);
+  revisar(!await p.evaluate(() => window.LAPSO.animando()) && await p.evaluate(() => !document.querySelector('.cursor-fantasma.visible') && !document.querySelector('.mo-oculto')), 'tocar la pantalla devuelve el control al presentador');
+
+  await p.evaluate(() => window.LAPSO.mostrarParada(10));
+  await p.waitForTimeout(300);
+  revisar(await p.evaluate(() => document.querySelectorAll('#modelo .tp.mo-oculto').length >= 2), 'las tarjetas del piloto empiezan ocultas');
+  await esperarFin(p);
+  revisar(await p.evaluate(() => document.querySelectorAll('.mo-oculto').length === 0), 'y aparecen una tras otra');
+
   await p.keyboard.press('Escape');
   await p.waitForTimeout(300);
   revisar(await p.evaluate(() => !document.documentElement.classList.contains('modo-expo') && document.querySelector('#expo').hidden), 'Escape sale del modo presentación');
@@ -179,6 +237,7 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   revisar(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'sin desbordamiento horizontal');
   await m.tap('#btnPresentar');
   await m.waitForTimeout(400);
+  await m.tap('#expoAuto');
   let movilOk = true;
   for (let i = 1; i < total; i++) {
     await m.tap('#expoSiguiente');
@@ -188,6 +247,18 @@ const texto = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim(
   }
   revisar(movilOk && await texto(m, '#expoContador') === `${total} de ${total}`, 'todas las paradas en el teléfono, sin desbordamiento');
   await m.tap('#expoSalir');
+
+  /* ---------------- Movimiento reducido ---------------- */
+  console.log('Movimiento reducido');
+  const rm = await navegador.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
+  rm.on('pageerror', e => errores.push('reducido: ' + e.message));
+  await rm.goto(URL);
+  await rm.waitForTimeout(600);
+  await rm.click('#btnPresentar');
+  await rm.evaluate(() => window.LAPSO.mostrarParada(1));
+  await rm.waitForTimeout(2500);
+  revisar(await texto(rm, '#relojNum') === '30:00' && await rm.evaluate(() => !window.LAPSO.animando()), 'con movimiento reducido el golpe se resuelve casi al instante');
+  revisar(await rm.evaluate(() => getComputedStyle(document.querySelector('.cursor-fantasma')).display === 'none'), 'sin cursor animado');
 
   revisar(errores.length === 0, `sin errores en la consola${errores.length ? ': ' + errores.join(' | ') : ''}`);
   console.log(`\n${ok} correctas, ${fallas} fallidas`);

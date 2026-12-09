@@ -941,7 +941,7 @@
 
   function pintarReloj(seg) { relojNum.textContent = mmss(seg); }
 
-  function faseGancho(f) {
+  function faseGancho(f, instantaneo = false) {
     cancelAnimationFrame(gancho.raf);
     gancho.fase = f;
     mesa.dataset.fase = String(f);
@@ -958,7 +958,7 @@
       btnReunir.disabled = true;
       reloj.dataset.estado = 'buscando';
       relojTxt.textContent = 'buscando…';
-      const dur = sinMov() ? 0 : 3200;
+      const dur = sinMov() || instantaneo ? 0 : 3200;
       const t0 = performance.now();
       const paso = ahora => {
         const t = dur ? limitar((ahora - t0) / dur, 0, 1) : 1;
@@ -1171,31 +1171,31 @@
      --------------------------------------------------------- */
   const PARADAS = [
     { sec: 'inicio', nombre: 'Lapso', quien: 'Equipo Lapso', t: 'Antes de empezar',
-      notas: ['Avanza con → o con el control remoto; ← para volver.', 'N muestra u oculta este guion. Esc sale.'] },
+      notas: ['Cada parada se anima sola al llegar. → completa la animación o avanza; ← vuelve.', 'R repite la animación · A la apaga · N guion · Esc sale.'] },
     { sec: 'gancho', nombre: 'Gancho', quien: 'José González', t: '0:00–1:00',
-      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Pulsa «Buscar la información»: el reloj baja a 30:00.', 'Pulsa «Verlo con Lapso»: de esa escena nace Lapso.'] },
+      notas: ['Mira al público y deja una pausa después de la pregunta.', 'Solo: el reloj baja a 30:00 mientras aparecen las pistas.', '→ lo reúne todo en Lapso: de esa escena nace Lapso.'] },
     { sec: 'problema', parte: '1', nombre: 'El problema', quien: 'Alana', t: '1:00–2:00',
       notas: ['Señala la fecha y la guía: ninguna dice qué hacer hoy.', 'Con otra entrega, se deja para el final lo que más cuesta.', 'Lo conocemos; falta averiguar cuánto ocurre y cuánto tiempo se pierde.'] },
     { sec: 'problema', parte: '2', nombre: 'Lo que vamos a medir', quien: 'José González', t: '2:00–2:30',
-      notas: ['Tarea concreta: fecha, temas y un rato realista.', 'Medimos el tiempo y si los tres datos quedaron correctos.', 'Rápido pero con el tema equivocado: el problema sigue ahí.'] },
+      notas: ['Solo: corre el cronómetro y se marcan fecha y rato; los temas quedan mal.', 'Medimos el tiempo y si los tres datos quedaron correctos.', 'Rápido pero con el tema equivocado: el problema sigue ahí.'] },
     { sec: 'historia', paso: 1, nombre: 'Demo · La evaluación', quien: 'Clover', t: '2:30',
-      notas: ['Mañana a las 9:00, vale 20 %; entran velocidad y aceleración.', 'Pulsa «Ver guía» para comprobarlo.'] },
+      notas: ['Mañana a las 9:00, vale 20 %.', 'Solo: se abre la guía con velocidad y aceleración.'] },
     { sec: 'historia', paso: 2, nombre: 'Demo · El plan', quien: 'Clover',
-      notas: ['De 4:00 a 4:35: 15 min de fórmulas y 20 de práctica.', 'Ayer expliqué las fórmulas, pero elegí mal en un problema.', 'Sube «Resolver ejercicios»: la guía pasa a las 4:20 y sigo terminando a las 4:35.'] },
+      notas: ['De 4:00 a 4:35: 15 min de fórmulas y 20 de práctica.', 'Ayer expliqué las fórmulas, pero elegí mal en un problema.', 'Solo: «Resolver ejercicios» sube; la guía pasa a las 4:20 y sigo terminando a las 4:35.'] },
     { sec: 'historia', paso: 3, nombre: 'Demo · El avance', quien: 'Tú',
-      notas: ['Marca «Resolver ejercicios»: la semana pasa de 9 a 10 de 12.', 'Esa cifra cuenta tareas terminadas.'] },
+      notas: ['Solo: se marca «Resolver ejercicios»; la semana pasa de 9 a 10 de 12.', 'Esa cifra cuenta tareas terminadas.'] },
     { sec: 'historia', paso: 4, nombre: 'Demo · Calificaciones', quien: 'Tú',
-      notas: ['Para saber cómo voy en Física, consulto mis notas.', 'Cambia la meta: muestra la nota que necesito en la prueba.', 'Semana ocupada no es lo mismo que semana en la que mejoré.'] },
+      notas: ['Para saber cómo voy en Física, consulto mis notas.', 'Solo: la meta sube de 13 a 15 y aparece la nota necesaria: 15,5.', 'Semana ocupada no es lo mismo que semana en la que mejoré.'] },
     { sec: 'historia', paso: 5, nombre: 'Demo · Focus', quien: 'Tú', t: 'hasta 5:00',
-      notas: ['Materia y tema; inicia la sesión y muestra los materiales.', 'Cuestionario: elige a = Δv / Δt y luego 30 m/s.', 'Recuerdo la fórmula, pero confundo Δv con la velocidad final.'] },
+      notas: ['Materia y tema; los materiales están a mano.', 'Solo: inicia la sesión y responde a = Δv / Δt y luego 30 m/s.', 'Recuerdo la fórmula, pero confundo Δv con la velocidad final.'] },
     { sec: 'modelo', parte: '1', nombre: 'Modelo financiero', quien: 'José González → Alana', t: '5:00–6:00',
-      notas: ['José: pulsa 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana: pulsa 100 → ingresos 599, costos 150, quedan 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
+      notas: ['José. Solo: 14 (faltan USD 1,64) y luego 15 (quedan USD 3,60).', 'Alana: → lleva el simulador a 100: 599 − 150 = 449.', 'Antes de salarios, impuestos e inversión inicial.'] },
     { sec: 'modelo', parte: '2', nombre: 'Lo que mediría el piloto', quien: 'Alana', t: '6:00–7:00',
       notas: ['Costo real: registrar el consumo de cada cuenta.', 'Precio: preguntar por separado a los representantes.', 'Probar por curiosidad no es lo mismo que volver para otra materia.'] },
     { sec: 'piloto', nombre: 'Nuestra petición', quien: 'José González', t: '7:00–7:30',
       notas: ['Autorizar un piloto con dos a cinco estudiantes.', 'Elegir juntos una evaluación; compararemos tiempo y exactitud.', 'Hoy: registros manuales. Conexión con Quanta: pendiente.'] },
     { sec: 'frank', nombre: 'Cierre con Frank', quien: 'Susana → Tú', t: '7:30–8:00',
-      notas: ['Susana lee la escena en inglés.', 'Pulsa «¿Qué repaso hoy?» y señala la respuesta de ejemplo.', 'Cierra: «Con su apoyo… Gracias.»'] }
+      notas: ['Susana lee la escena en inglés.', '→ pregunta a Frank «¿Qué repaso hoy?» y aparece su respuesta.', 'Cierra: «Con su apoyo… Gracias.»'] }
   ];
 
   const barraExpo = $('#expo');
@@ -1212,7 +1212,7 @@
     $('#expoContador').textContent = `${expo + 1} de ${PARADAS.length}`;
     $('#expoNombre').textContent = p.nombre;
     $('#expoAnterior').disabled = expo === 0;
-    $('#expoSiguiente').disabled = expo === PARADAS.length - 1;
+    $('#expoSiguiente').disabled = false;
     $('#notasQuien').textContent = p.quien;
     $('#notasTiempo').textContent = p.t || '';
     $('#notasGuion').innerHTML = p.notas.map(n => `<li>${n}</li>`).join('');
@@ -1247,6 +1247,7 @@
     }
     pintarBarra();
     encajar();
+    iniciarParada();
     anunciar(`${expo + 1} de ${PARADAS.length}: ${p.nombre}.`);
   }
 
@@ -1329,7 +1330,10 @@
   function salirExpo() {
     if (expo === null) return;
     const sec = PARADAS[expo].sec;
+    detenerAnimacion();
+    mostrarOcultos();
     expo = null;
+    pintarGolpes();
     raiz.classList.remove('modo-expo', 'en-portada');
     barraExpo.hidden = true;
     secciones.forEach(s => s.classList.remove('en-escena', 'escena-entra'));
@@ -1349,9 +1353,476 @@
     pintarNotas();
   }
 
+
+  /* ---------------------------------------------------------
+     Animación automática de cada parada (motion graphics)
+     Al llegar a una parada, un cursor animado hace solo lo que
+     antes hacía el presentador. → durante una animación la
+     completa al instante; si quedan «tiempos» (golpes), → lanza
+     el siguiente antes de pasar de parada. Si el presentador toca
+     la pantalla, la animación se detiene y le deja el control.
+     --------------------------------------------------------- */
+  const ABORTO = Symbol('aborto');
+  const curva = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const cursorF = document.createElement('div');
+  cursorF.className = 'cursor-fantasma';
+  cursorF.setAttribute('aria-hidden', 'true');
+  cursorF.innerHTML = '<span class="cursor-onda"></span><svg viewBox="0 0 28 32"><path d="M4 2.5v22.2l5.9-5.6 3.9 9 4.1-1.8-3.9-8.8h8.3z"/></svg>';
+  document.body.append(cursorF);
+  let cur = { x: innerWidth * .62, y: innerHeight * .78 };
+  let ocultarCursorT = null;
+
+  let autoActivo = true;
+  let ctl = null;                     // control de la animación en curso
+  let mo = { parada: null, golpe: 0, corriendo: false };
+
+  function colocar(x, y) { cur = { x, y }; cursorF.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
+  function mostrarCursor() {
+    clearTimeout(ocultarCursorT);
+    if (!cursorF.classList.contains('visible')) { colocar(cur.x, cur.y); cursorF.classList.add('visible'); }
+  }
+  function ocultarCursor(demora = 0) {
+    clearTimeout(ocultarCursorT);
+    ocultarCursorT = setTimeout(() => cursorF.classList.remove('visible', 'presionado'), demora);
+  }
+
+  function vigente(c) { if (c.abortado) throw ABORTO; }
+
+  function esperar(c, ms) {
+    return new Promise((res, rej) => {
+      if (c.abortado) return rej(ABORTO);
+      if (c.rapido || ms <= 0) return res();
+      const fin = abortar => { clearTimeout(t); c.pendientes.delete(fin); if (abortar) rej(ABORTO); else res(); };
+      const t = setTimeout(() => fin(false), sinMov() ? Math.min(ms, 200) : ms);
+      c.pendientes.add(fin);
+    });
+  }
+
+  // Interpolación con requestAnimationFrame que se puede completar o cancelar
+  function interpolar(c, dur, fn) {
+    return new Promise((res, rej) => {
+      if (c.abortado) return rej(ABORTO);
+      if (c.rapido || sinMov() || dur <= 0) { fn(1); return res(); }
+      const t0 = performance.now();
+      let raf = 0;
+      const a = {
+        finish() { cancelAnimationFrame(raf); c.anims.delete(a); fn(1); res(); },
+        cancel() { cancelAnimationFrame(raf); c.anims.delete(a); rej(ABORTO); }
+      };
+      c.anims.add(a);
+      const paso = ahora => {
+        const t = Math.min(1, (ahora - t0) / dur);
+        fn(curva(t));
+        if (t < 1) raf = requestAnimationFrame(paso);
+        else { c.anims.delete(a); res(); }
+      };
+      raf = requestAnimationFrame(paso);
+    });
+  }
+
+  function puntoDe(el, fx = .5, fy = .5) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width * fx, y: r.top + r.height * fy };
+  }
+
+  async function llevarCursor(c, el, fx, fy) {
+    vigente(c);
+    const r = el.getBoundingClientRect();
+    const barra = $('#expo').getBoundingClientRect().top || innerHeight;
+    if (r.top < 8 || r.bottom > barra - 8) {
+      // En pantallas pequeñas la parada se desplaza: llevar la vista al elemento
+      const y0 = scrollY, y1 = limitar(scrollY + r.top + r.height / 2 - barra / 2, 0, document.documentElement.scrollHeight - innerHeight);
+      await interpolar(c, 450, t => scrollTo(0, y0 + (y1 - y0) * t));
+    }
+    mostrarCursor();
+    const { x, y } = puntoDe(el, fx, fy);
+    const x0 = cur.x, y0 = cur.y;
+    const dur = limitar(Math.hypot(x - x0, y - y0) * .9, 380, 950);
+    await interpolar(c, dur, t => colocar(x0 + (x - x0) * t, y0 + (y - y0) * t));
+  }
+
+  function pulsar() {
+    cursorF.classList.remove('pulsa'); void cursorF.offsetWidth; cursorF.classList.add('pulsa');
+  }
+
+  async function clic(c, el, { fx, fy, antes = 160, despues = 380 } = {}) {
+    if (!el) return;
+    await llevarCursor(c, el, fx, fy);
+    await esperar(c, antes);
+    cursorF.classList.add('presionado');
+    pulsar();
+    await esperar(c, 90);
+    cursorF.classList.remove('presionado');
+    vigente(c);
+    el.click();
+    await esperar(c, despues);
+  }
+
+  function destacar(el) {
+    if (!el) return;
+    el.classList.remove('mo-destaque'); void el.offsetWidth; el.classList.add('mo-destaque');
+  }
+
+  // Aparición escalonada de bloques de una parada
+  const ocultos = new Set();
+  function ocultarPiezas(selector) {
+    if (!autoActivo) return;
+    $$(selector).forEach(el => { el.classList.remove('mo-revela'); el.classList.add('mo-oculto'); ocultos.add(el); });
+  }
+  function revelar(el) {
+    el.classList.remove('mo-oculto');
+    el.classList.remove('mo-revela'); void el.offsetWidth; el.classList.add('mo-revela');
+    ocultos.delete(el);
+  }
+  async function revelarEnOrden(c, selector, pausa = 420) {
+    for (const el of $$(selector)) {
+      if (!el.classList.contains('mo-oculto')) continue;
+      revelar(el);
+      await esperar(c, pausa);
+    }
+  }
+  function mostrarOcultos() {
+    ocultos.forEach(el => el.classList.remove('mo-oculto'));
+    ocultos.clear();
+  }
+
+  function asegurarEjerciciosPrimero() {
+    if (estado.orden[0] !== 'ejercicios') { estado.orden = ['ejercicios', 'guia']; pintarBloques(); pintarTareas(); pintarIndicadores(); }
+  }
+
+  // Arrastre animado de «Resolver ejercicios» por encima de la guía
+  async function arrastrarEjercicios(c) {
+    if (estado.orden[0] === 'ejercicios') return;
+    const li = $('.bloque[data-id="ejercicios"]', listaBloques);
+    const otro = $('.bloque[data-id="guia"]', listaBloques);
+    const agarre = $('.agarre', li);
+    await llevarCursor(c, agarre);
+    await esperar(c, 180);
+    cursorF.classList.add('presionado');
+    pulsar();
+    li.classList.add('arrastrando');
+    li.style.transition = 'none';
+    await esperar(c, 220);
+    const d = otro.getBoundingClientRect().top - li.getBoundingClientRect().top;   // en píxeles de pantalla
+    const x0 = cur.x, y0 = cur.y;
+    try {
+      await interpolar(c, 1000, t => {
+        li.style.transform = `translateY(${(d * t / escala).toFixed(2)}px)`;
+        colocar(x0, y0 + d * t);
+      });
+    } catch (e) {
+      li.style.transform = ''; li.style.transition = ''; li.classList.remove('arrastrando');
+      cursorF.classList.remove('presionado');
+      throw e;
+    }
+    const antes = posiciones();
+    estado.orden = ['ejercicios', 'guia'];
+    li.style.transform = '';
+    li.style.transition = '';
+    pintarBloques();
+    flip(antes, li);
+    li.classList.remove('arrastrando');
+    cursorF.classList.remove('presionado');
+    despuesDeReordenar();
+    await esperar(c, 500);
+  }
+
+  // Deslizador del simulador animado hasta un valor
+  async function deslizarSim(c, hasta, dur = 1500) {
+    await llevarCursor(c, simRango, simN / NMAX, .5);
+    await esperar(c, 150);
+    cursorF.classList.add('presionado');
+    const desde = simN;
+    const r = simRango.getBoundingClientRect();
+    try {
+      await interpolar(c, dur, t => {
+        const n = Math.round(desde + (hasta - desde) * t);
+        if (n !== simN) fijarSim(n, false);
+        colocar(r.left + 14 + (r.width - 28) * (desde + (hasta - desde) * t) / NMAX, r.top + r.height / 2);
+      });
+    } finally { cursorF.classList.remove('presionado'); }
+    fijarSim(hasta);
+  }
+
+  /* Coreografía de cada parada, en el mismo orden que PARADAS.
+     preparar: deja la parada como al empezar (se repite cada vez que se llega).
+     golpes: animaciones; la primera arranca sola, las demás con →. */
+  const COREOGRAFIA = [
+    { // 1 · Portada: el carrusel se pasea por las funciones
+      golpes: [async c => {
+        await esperar(c, 1300);
+        for (const i of [3, 4, 1, 0]) { irA(i, { anunciarlo: false }); await esperar(c, 1050); }
+        irA(2, { anunciarlo: false });
+      }],
+      completar: () => irA(2, { anunciarlo: false })
+    },
+    { // 2 · Gancho
+      preparar: () => faseGancho(0),
+      golpes: [
+        async c => {
+          await esperar(c, 1100);
+          await clic(c, btnBuscar);
+          await esperar(c, 3500);
+          if (gancho.fase === 1 && btnReunir.disabled) faseGancho(1, true);
+        },
+        async c => { await clic(c, btnReunir, { despues: 600 }); destacar(reloj); }
+      ]
+    },
+    { // 3 · El problema
+      preparar: () => ocultarPiezas('#problema [data-parte="1"] .tres-col, #problema [data-parte="1"] .seccion-frase'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#problema [data-parte="1"] .tres-col', 650);
+        destacar($('#problema .tres-vacia'));
+        await esperar(c, 900);
+        await revelarEnOrden(c, '#problema [data-parte="1"] .seccion-frase');
+      }]
+    },
+    { // 4 · Lo que vamos a medir
+      preparar: () => reiniciarCrono(),
+      golpes: [async c => {
+        await esperar(c, 900);
+        await clic(c, btnCrono);
+        await esperar(c, 500);
+        await clic(c, $('[data-obs="fecha"]'));
+        await esperar(c, 700);
+        await clic(c, $('[data-obs="rato"]'));
+        await esperar(c, 900);
+        await clic(c, btnCrono, { despues: 500 });
+        await llevarCursor(c, $('.obs-nota'), .3, .5);
+        destacar(obsResultado);
+      }]
+    },
+    { // 5 · Demo: la evaluación
+      preparar: () => { estado.guiaAbierta = false; pintarGuia(); },
+      golpes: [async c => {
+        await esperar(c, 900);
+        await llevarCursor(c, $('.escena[data-escena="1"] .chip-peso'));
+        destacar($('.escena[data-escena="1"] .chip-peso'));
+        await esperar(c, 700);
+        await clic(c, btnGuia, { fx: .9, despues: 500 });
+        await llevarCursor(c, $('#guiaTemas .tema:last-child code'));
+      }],
+      completar: () => { estado.guiaAbierta = true; pintarGuia(); reencajar(); }
+    },
+    { // 6 · Demo: el plan
+      preparar: () => {
+        estado.orden = ['guia', 'ejercicios'];
+        estado.hechas = { guia: false, ejercicios: false };
+        pintarBloques(); pintarTareas(); pintarIndicadores();
+      },
+      golpes: [async c => {
+        await esperar(c, 900);
+        await llevarCursor(c, $('.ayer-item.error'), .2, .5);
+        destacar($('.ayer-item.error'));
+        await esperar(c, 1100);
+        await arrastrarEjercicios(c);
+        await llevarCursor(c, $('.bloque[data-id="guia"] .bloque-hora'), .8, .5);
+      }],
+      completar: () => { if (estado.orden[0] !== 'ejercicios') { asegurarEjerciciosPrimero(); destellar(); } }
+    },
+    { // 7 · Demo: el avance
+      preparar: () => {
+        asegurarEjerciciosPrimero();
+        estado.hechas = { guia: false, ejercicios: false };
+        pintarTareas(); pintarIndicadores();
+      },
+      golpes: [async c => {
+        await esperar(c, 900);
+        await clic(c, $('#tareas [data-tarea="ejercicios"]'), { despues: 700 });
+        await llevarCursor(c, $('.resumen-semana .resumen-valor'), .6, .5);
+        destacar($('.resumen-semana'));
+      }],
+      completar: () => { estado.hechas.ejercicios = true; pintarTareas(); pintarIndicadores(); }
+    },
+    { // 8 · Demo: calificaciones
+      preparar: () => { estado.meta = 13; pintarMeta(); },
+      golpes: [async c => {
+        await esperar(c, 900);
+        await llevarCursor(c, $('.calif-pendiente .calif-nota'));
+        destacar($('.calif-pendiente'));
+        await esperar(c, 800);
+        await clic(c, $('[data-meta="1"]'), { despues: 650 });
+        await clic(c, $('[data-meta="1"]'), { despues: 600 });
+        await llevarCursor(c, $('#metaResultado strong'), .5, .5);
+        destacar(metaResultado);
+      }],
+      completar: () => { estado.meta = 15; pintarMeta(); }
+    },
+    { // 9 · Demo: Focus
+      preparar: () => { estado.quiz = { 1: null, 2: null }; pararSesion(true); pintarQuiz(); },
+      golpes: [async c => {
+        await esperar(c, 900);
+        await clic(c, btnSesion, { despues: 700 });
+        await clic(c, $('.q[data-q="1"] [data-r="ok"]'), { despues: 800 });
+        await clic(c, $('.q[data-q="2"] [data-r="final"]'), { despues: 700 });
+        await llevarCursor(c, diagnostico, .3, .4);
+        destacar(diagnostico);
+      }],
+      completar: () => {
+        if (!sesion.activa && sesion.restante === SESION_SEG) btnSesion.click();
+        estado.quiz = { 1: 'ok', 2: 'final' }; pintarQuiz();
+      }
+    },
+    { // 10 · Modelo financiero
+      preparar: () => fijarSim(N_INICIAL, false),
+      golpes: [
+        async c => {
+          await esperar(c, 1000);
+          await clic(c, $('[data-sim="14"]'), { despues: 1500 });
+          await llevarCursor(c, $('#simNeto'), .4, .5);
+          await esperar(c, 900);
+          await clic(c, $('[data-sim="15"]'), { despues: 600 });
+          await llevarCursor(c, $('#simNeto'), .4, .5);
+          destacar($('#simNetoCaja'));
+        },
+        async c => {
+          await deslizarSim(c, 100);
+          await llevarCursor(c, $('#simNeto'), .4, .5);
+          destacar($('#simNetoCaja'));
+        }
+      ],
+      completar: golpe => fijarSim(golpe === 0 ? 15 : 100, false)
+    },
+    { // 11 · Lo que mediría el piloto
+      preparar: () => ocultarPiezas('#modelo .tp, #modelo .decision'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#modelo .tp', 900);
+        await revelarEnOrden(c, '#modelo .decision');
+      }]
+    },
+    { // 12 · Nuestra petición
+      preparar: () => ocultarPiezas('#piloto .peticion, #piloto .comparar, #piloto .comparar-fila, #piloto .estado-actual li'),
+      golpes: [async c => {
+        await esperar(c, 700);
+        await revelarEnOrden(c, '#piloto .peticion', 800);
+        await revelarEnOrden(c, '#piloto .comparar, #piloto .comparar-fila', 450);
+        await esperar(c, 300);
+        await revelarEnOrden(c, '#piloto .estado-actual li', 500);
+      }]
+    },
+    { // 13 · Cierre con Frank
+      preparar: () => { asegurarEjerciciosPrimero(); reiniciarFrank(); ocultarPiezas('#frank .ingles, #frank .gracias'); },
+      golpes: [
+        async c => { await esperar(c, 800); await revelarEnOrden(c, '#frank .ingles'); },
+        async c => {
+          await clic(c, btnFrank, { despues: 1700 });
+          await llevarCursor(c, $('#chatFrank .burbuja:last-child'), .5, .5);
+          await esperar(c, 900);
+          await revelarEnOrden(c, '#frank .gracias');
+        }
+      ],
+      completar: golpe => {
+        if (golpe === 1 && !$('#chatFrank .burbuja.yo')) {
+          conversar(chatFrank, '¿Qué repaso hoy?', respuesta('hoy'), () => { btnFrank.textContent = 'Preguntar de nuevo'; reencajar(); });
+        }
+      }
+    }
+  ];
+
+  function pintarGolpes() {
+    const caja = $('#expoGolpes');
+    const co = expo === null ? null : COREOGRAFIA[expo];
+    const n = autoActivo && co ? co.golpes.length : 0;
+    caja.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<i class="${i < mo.golpe ? 'hecho' : ''}${i === mo.golpe && mo.corriendo ? ' activo' : ''}"></i>`).join('') : '';
+    caja.hidden = n < 2;
+    $('#expoAuto').setAttribute('aria-pressed', String(autoActivo));
+  }
+
+  function detenerAnimacion() {
+    if (!ctl) return;
+    const c = ctl;
+    c.abortado = true;
+    [...c.pendientes].forEach(f => f(true));
+    [...c.anims].forEach(a => a.cancel());
+    ctl = null;
+    mo.corriendo = false;
+    cursorF.classList.remove('presionado');
+    ocultarCursor(0);
+  }
+
+  function acelerar() {
+    if (!ctl) return;
+    const c = ctl;
+    c.rapido = true;
+    [...c.pendientes].forEach(f => f(false));
+    [...c.anims].forEach(a => a.finish());
+  }
+
+  async function correrGolpe() {
+    const co = COREOGRAFIA[expo];
+    if (!co || mo.golpe >= co.golpes.length) return;
+    const c = ctl = { abortado: false, rapido: false, pendientes: new Set(), anims: new Set() };
+    const golpe = mo.golpe;
+    const parada = expo;
+    mo.corriendo = true;
+    pintarGolpes();
+    try {
+      await co.golpes[golpe](c);
+      if (c.rapido && co.completar) co.completar(golpe);
+    } catch (e) {
+      if (e !== ABORTO) console.error(e);
+    }
+    if (ctl !== c || expo !== parada) return;   // otra animación tomó el control o se detuvo
+    ctl = null;
+    mo.corriendo = false;
+    ocultarCursor(1400);
+    mo.golpe = golpe + 1;
+    pintarGolpes();
+  }
+
+  function iniciarParada() {
+    detenerAnimacion();
+    mostrarOcultos();
+    $$('.mo-revela').forEach(el => el.classList.remove('mo-revela'));
+    mo = { parada: expo, golpe: 0, corriendo: false };
+    const co = COREOGRAFIA[expo];
+    if (autoActivo && co) {
+      if (co.preparar) co.preparar();
+      correrGolpe();
+    }
+    pintarGolpes();
+  }
+
+  function avanzar() {
+    if (expo === null) return;
+    const co = COREOGRAFIA[expo];
+    if (mo.corriendo) { acelerar(); return; }
+    if (autoActivo && co && mo.golpe < co.golpes.length) { correrGolpe(); return; }
+    if (expo < PARADAS.length - 1) mostrarParada(expo + 1);
+  }
+
+  function repetirAnimacion() {
+    if (expo === null) return;
+    if (!autoActivo) { autoActivo = true; }
+    iniciarParada();
+    avisar('Animación desde el inicio');
+  }
+
+  function alternarAuto() {
+    autoActivo = !autoActivo;
+    if (!autoActivo) { detenerAnimacion(); mostrarOcultos(); }
+    pintarGolpes();
+    avisar(autoActivo ? 'Animación automática activada' : 'Animación automática desactivada');
+  }
+
+  // Si el presentador interviene con el puntero, la animación le cede el control
+  document.addEventListener('pointerdown', e => {
+    if (!mo.corriendo || !e.isTrusted) return;
+    if (e.target.closest('#expo, #notas')) return;
+    detenerAnimacion();
+    mostrarOcultos();
+    if (expo !== null) { mo.golpe = (COREOGRAFIA[expo] || { golpes: [] }).golpes.length; pintarGolpes(); }
+  }, true);
+
+
   btnPresentar.addEventListener('click', () => (expo === null ? entrarExpo() : salirExpo()));
   $('#expoAnterior').addEventListener('click', () => mostrarParada(expo - 1));
-  $('#expoSiguiente').addEventListener('click', () => mostrarParada(expo + 1));
+  $('#expoSiguiente').addEventListener('click', avanzar);
+  $('#expoRepetir').addEventListener('click', repetirAnimacion);
+  $('#expoAuto').addEventListener('click', alternarAuto);
   $('#expoSalir').addEventListener('click', salirExpo);
   btnNotas.addEventListener('click', alternarNotas);
 
@@ -1371,11 +1842,13 @@
     const escribe = t.closest && t.closest('input, textarea, select, [contenteditable]');
     if (e.key === 'Escape') { e.preventDefault(); salirExpo(); return; }
     if (escribe && t.type !== 'checkbox') return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mostrarParada(expo + 1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); avanzar(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mostrarParada(expo - 1); }
     else if (e.key === 'Home') { e.preventDefault(); mostrarParada(0); }
     else if (e.key === 'End') { e.preventDefault(); mostrarParada(PARADAS.length - 1); }
     else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); alternarNotas(); }
+    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); repetirAnimacion(); }
+    else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); alternarAuto(); }
   });
 
   /* ---------------------------------------------------------
@@ -1461,6 +1934,9 @@
     paradas: () => PARADAS.map(p => p.nombre),
     parada: () => expo,
     escala: () => escala,
-    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarParada, fijarSim
+    animando: () => mo.corriendo,
+    golpe: () => mo.golpe,
+    auto: () => autoActivo,
+    irPaso, irA, abrirVista, reiniciar, entrarExpo, salirExpo, mostrarParada, fijarSim, avanzar
   };
 })();
